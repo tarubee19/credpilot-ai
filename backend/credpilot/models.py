@@ -1,5 +1,5 @@
 """Relational model. Every tenant-owned row carries org_id."""
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Index, Numeric, String, Text, UniqueConstraint
@@ -12,7 +12,7 @@ EMBEDDING_DIM = 384
 
 
 def now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class Base(DeclarativeBase):

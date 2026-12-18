@@ -1,0 +1,1943 @@
+[
+ {
+  "id": "sql-002",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much total equity did Delta Retail Group report for FY2023?",
+  "expected_rows": [
+   [
+    "Delta Retail Group",
+    502.64
+   ]
+  ],
+  "expected_columns": [
+   "total_equity"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-005",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much total assets did ABC Ltd report for FY2024?",
+  "expected_rows": [
+   [
+    "ABC Ltd",
+    613.338
+   ]
+  ],
+  "expected_columns": [
+   "total_assets"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-008",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much current liabilities did Ironclad Metals report for FY2021?",
+  "expected_rows": [
+   [
+    "Ironclad Metals",
+    138.6
+   ]
+  ],
+  "expected_columns": [
+   "current_liabilities"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-012",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much total equity did Northwind Hospitality report for FY2022?",
+  "expected_rows": [
+   [
+    "Northwind Hospitality",
+    136.521
+   ]
+  ],
+  "expected_columns": [
+   "total_equity"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-015",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much current liabilities did Fjord Marine report for FY2023?",
+  "expected_rows": [
+   [
+    "Fjord Marine",
+    62.177
+   ]
+  ],
+  "expected_columns": [
+   "current_liabilities"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-018",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much total debt did Juniper Textiles report for FY2025?",
+  "expected_rows": [
+   [
+    "Juniper Textiles",
+    116.954
+   ]
+  ],
+  "expected_columns": [
+   "total_debt"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-022",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much revenue did Harbor Health report for FY2021?",
+  "expected_rows": [
+   [
+    "Harbor Health",
+    730.0
+   ]
+  ],
+  "expected_columns": [
+   "revenue"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-025",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much interest expense did ABC Ltd report for FY2023?",
+  "expected_rows": [
+   [
+    "ABC Ltd",
+    13.621
+   ]
+  ],
+  "expected_columns": [
+   "interest_expense"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-028",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much operating income did Granite Builders report for FY2022?",
+  "expected_rows": [
+   [
+    "Granite Builders",
+    65.806
+   ]
+  ],
+  "expected_columns": [
+   "operating_income"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-032",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much inventory did Harbor Health report for FY2024?",
+  "expected_rows": [
+   [
+    "Harbor Health",
+    103.433
+   ]
+  ],
+  "expected_columns": [
+   "inventory"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-035",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much current liabilities did Cobalt Logistics report for FY2024?",
+  "expected_rows": [
+   [
+    "Cobalt Logistics",
+    91.265
+   ]
+  ],
+  "expected_columns": [
+   "current_liabilities"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-038",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much net income did Ironclad Metals report for FY2023?",
+  "expected_rows": [
+   [
+    "Ironclad Metals",
+    54.236
+   ]
+  ],
+  "expected_columns": [
+   "net_income"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-042",
+  "category": "sql",
+  "split": "heldout",
+  "question": "In 2023, whose net income was the smallest?",
+  "expected_rows": [
+   [
+    "Meridian Agro",
+    -8.83
+   ]
+  ],
+  "expected_columns": [
+   "net_income"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-045",
+  "category": "sql",
+  "split": "heldout",
+  "question": "In 2025, whose revenue was the biggest?",
+  "expected_rows": [
+   [
+    "Keystone Energy",
+    1239.599
+   ]
+  ],
+  "expected_columns": [
+   "revenue"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-048",
+  "category": "sql",
+  "split": "heldout",
+  "question": "In 2023, whose operating cash flow was the smallest?",
+  "expected_rows": [
+   [
+    "Meridian Agro",
+    -6.181
+   ]
+  ],
+  "expected_columns": [
+   "operating_cash_flow"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-052",
+  "category": "sql",
+  "split": "heldout",
+  "question": "In 2023, whose total debt was the smallest?",
+  "expected_rows": [
+   [
+    "Evergreen Software",
+    57.234
+   ]
+  ],
+  "expected_columns": [
+   "total_debt"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-055",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Show firms whose current ratio was higher than 1.0 during 2022.",
+  "expected_rows": [
+   [
+    "ABC Ltd",
+    1.6499901145767628
+   ],
+   [
+    "Birchwood Foods",
+    1.6499985284162817
+   ],
+   [
+    "Cobalt Logistics",
+    1.6499913278327014
+   ],
+   [
+    "Delta Retail Group",
+    1.4500030424112125
+   ],
+   [
+    "Evergreen Software",
+    1.649986718023642
+   ],
+   [
+    "Granite Builders",
+    1.6500022641851197
+   ],
+   [
+    "Harbor Health",
+    1.6500030271841135
+   ],
+   [
+    "Ironclad Metals",
+    1.6500030531865089
+   ],
+   [
+    "Juniper Textiles",
+    1.6499819949585883
+   ],
+   [
+    "Keystone Energy",
+    1.6500000000000001
+   ],
+   [
+    "Lumen Devices",
+    1.6500007258685017
+   ],
+   [
+    "Meridian Agro",
+    1.6500056960583276
+   ],
+   [
+    "Northwind Hospitality",
+    1.4500174520069808
+   ]
+  ],
+  "expected_columns": [
+   "current_assets",
+   "current_liabilities"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-058",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Show firms whose current ratio was lower than 1.5 during 2024.",
+  "expected_rows": [
+   [
+    "Delta Retail Group",
+    1.08
+   ],
+   [
+    "Fjord Marine",
+    0.8276116358615495
+   ],
+   [
+    "Northwind Hospitality",
+    1.0800061996280224
+   ]
+  ],
+  "expected_columns": [
+   "current_assets",
+   "current_liabilities"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-062",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Show firms whose current ratio was higher than 1.5 during 2022.",
+  "expected_rows": [
+   [
+    "ABC Ltd",
+    1.6499901145767628
+   ],
+   [
+    "Birchwood Foods",
+    1.6499985284162817
+   ],
+   [
+    "Cobalt Logistics",
+    1.6499913278327014
+   ],
+   [
+    "Evergreen Software",
+    1.649986718023642
+   ],
+   [
+    "Granite Builders",
+    1.6500022641851197
+   ],
+   [
+    "Harbor Health",
+    1.6500030271841135
+   ],
+   [
+    "Ironclad Metals",
+    1.6500030531865089
+   ],
+   [
+    "Juniper Textiles",
+    1.6499819949585883
+   ],
+   [
+    "Keystone Energy",
+    1.6500000000000001
+   ],
+   [
+    "Lumen Devices",
+    1.6500007258685017
+   ],
+   [
+    "Meridian Agro",
+    1.6500056960583276
+   ]
+  ],
+  "expected_columns": [
+   "current_assets",
+   "current_liabilities"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-065",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Show firms whose current ratio was higher than 1.0 during 2024.",
+  "expected_rows": [
+   [
+    "ABC Ltd",
+    1.6500022093030595
+   ],
+   [
+    "Birchwood Foods",
+    1.6500043397271982
+   ],
+   [
+    "Cobalt Logistics",
+    1.6499972607242643
+   ],
+   [
+    "Delta Retail Group",
+    1.08
+   ],
+   [
+    "Evergreen Software",
+    1.650009476277718
+   ],
+   [
+    "Granite Builders",
+    1.6500012026072526
+   ],
+   [
+    "Harbor Health",
+    1.6500037646147723
+   ],
+   [
+    "Ironclad Metals",
+    1.650003580464983
+   ],
+   [
+    "Juniper Textiles",
+    1.6499849883659836
+   ],
+   [
+    "Keystone Energy",
+    1.6500014471121844
+   ],
+   [
+    "Lumen Devices",
+    1.6500065299725741
+   ],
+   [
+    "Meridian Agro",
+    1.649994483468795
+   ],
+   [
+    "Northwind Hospitality",
+    1.0800061996280224
+   ]
+  ],
+  "expected_columns": [
+   "current_assets",
+   "current_liabilities"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-068",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Show firms whose current ratio was higher than 1.5 during 2023.",
+  "expected_rows": [
+   [
+    "ABC Ltd",
+    1.6499950638284944
+   ],
+   [
+    "Birchwood Foods",
+    1.6500056318990763
+   ],
+   [
+    "Cobalt Logistics",
+    1.65
+   ],
+   [
+    "Evergreen Software",
+    1.6500097535600493
+   ],
+   [
+    "Harbor Health",
+    1.650001989529391
+   ],
+   [
+    "Ironclad Metals",
+    1.6500012811314952
+   ],
+   [
+    "Juniper Textiles",
+    1.6499831912831973
+   ],
+   [
+    "Keystone Energy",
+    1.6500004408665672
+   ],
+   [
+    "Lumen Devices",
+    1.6499992901458043
+   ],
+   [
+    "Meridian Agro",
+    1.6499886727725814
+   ]
+  ],
+  "expected_columns": [
+   "current_assets",
+   "current_liabilities"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-072",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Across the portfolio, give the mean net income for 2022.",
+  "expected_rows": [
+   [
+    null,
+    31.046142857142858
+   ]
+  ],
+  "expected_columns": [
+   "net_income"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-075",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Across the portfolio, give the mean revenue for 2024.",
+  "expected_rows": [
+   [
+    null,
+    558.9922142857142
+   ]
+  ],
+  "expected_columns": [
+   "revenue"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-078",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Across the portfolio, give the combined total debt for 2023.",
+  "expected_rows": [
+   [
+    null,
+    3902.623
+   ]
+  ],
+  "expected_columns": [
+   "total_debt"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-082",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Across the portfolio, give the mean revenue for 2021.",
+  "expected_rows": [
+   [
+    null,
+    467.5
+   ]
+  ],
+  "expected_columns": [
+   "revenue"
+  ],
+  "expected_view": "financials"
+ },
+ {
+  "id": "sql-085",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much does Ironclad Metals still owe on its loans?",
+  "expected_rows": [
+   [
+    null,
+    34.1
+   ]
+  ],
+  "expected_columns": [
+   "outstanding"
+  ],
+  "expected_view": "loans"
+ },
+ {
+  "id": "sql-088",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much does Delta Retail Group still owe on its loans?",
+  "expected_rows": [
+   [
+    null,
+    145.3
+   ]
+  ],
+  "expected_columns": [
+   "outstanding"
+  ],
+  "expected_view": "loans"
+ },
+ {
+  "id": "sql-092",
+  "category": "sql",
+  "split": "heldout",
+  "question": "How much does Fjord Marine still owe on its loans?",
+  "expected_rows": [
+   [
+    null,
+    35.8
+   ]
+  ],
+  "expected_columns": [
+   "outstanding"
+  ],
+  "expected_view": "loans"
+ },
+ {
+  "id": "sql-095",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Which businesses operate in Agriculture?",
+  "expected_rows": [
+   [
+    "Meridian Agro",
+    null
+   ]
+  ],
+  "expected_columns": [
+   "industry"
+  ],
+  "expected_view": "companies"
+ },
+ {
+  "id": "sql-098",
+  "category": "sql",
+  "split": "heldout",
+  "question": "Which businesses operate in Consumer Staples?",
+  "expected_rows": [
+   [
+    "Birchwood Foods",
+    null
+   ]
+  ],
+  "expected_columns": [
+   "industry"
+  ],
+  "expected_view": "companies"
+ },
+ {
+  "id": "rag-002",
+  "category": "rag",
+  "split": "heldout",
+  "question": "Who must sign off a waiver of a required limit?",
+  "expected_doc": "commercial-lending-policy",
+  "expected_version": "2.0",
+  "expected_quote": "written approval from the Credit Committee"
+ },
+ {
+  "id": "rag-005",
+  "category": "rag",
+  "split": "heldout",
+  "question": "What is the maturity date of Meridian Agro's borrowing?",
+  "expected_doc": "meridian-agro-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "The facility matures on 2028-05-01."
+ },
+ {
+  "id": "rag-008",
+  "category": "rag",
+  "split": "heldout",
+  "question": "In its 2025 report, what top line figure does Harbor Health disclose?",
+  "expected_doc": "harbor-health-annual-report-2025",
+  "expected_version": "1.0",
+  "expected_quote": "Fiscal year 2025 revenue:"
+ },
+ {
+  "id": "rag-012",
+  "category": "rag",
+  "split": "heldout",
+  "question": "Can Northwind Hospitality take on further secured debt without permission?",
+  "expected_doc": "northwind-hospitality-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "shall not incur additional secured borrowing"
+ },
+ {
+  "id": "rag-015",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How much per annum does ABC Ltd pay on its facility?",
+  "expected_doc": "abc-ltd-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "at 7.59 percent per annum."
+ },
+ {
+  "id": "rag-018",
+  "category": "rag",
+  "split": "heldout",
+  "question": "Can Ironclad Metals take on further secured debt without permission?",
+  "expected_doc": "ironclad-metals-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "shall not incur additional secured borrowing"
+ },
+ {
+  "id": "rag-022",
+  "category": "rag",
+  "split": "heldout",
+  "question": "What is the maturity date of ABC Ltd's borrowing?",
+  "expected_doc": "abc-ltd-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "The facility matures on 2028-05-01."
+ },
+ {
+  "id": "rag-025",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How much per annum does Northwind Hospitality pay on its facility?",
+  "expected_doc": "northwind-hospitality-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "at 7.25 percent per annum."
+ },
+ {
+  "id": "rag-028",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How much per annum does Meridian Agro pay on its facility?",
+  "expected_doc": "meridian-agro-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "at 6.10 percent per annum."
+ },
+ {
+  "id": "rag-032",
+  "category": "rag",
+  "split": "heldout",
+  "question": "In its 2025 report, what top line figure does Fjord Marine disclose?",
+  "expected_doc": "fjord-marine-annual-report-2025",
+  "expected_version": "1.0",
+  "expected_quote": "Fiscal year 2025 revenue:"
+ },
+ {
+  "id": "rag-035",
+  "category": "rag",
+  "split": "heldout",
+  "question": "According to Birchwood Foods's published highlights, how much debt is there?",
+  "expected_doc": "birchwood-foods-annual-report-2025",
+  "expected_version": "1.0",
+  "expected_quote": "Fiscal year 2025 total debt:"
+ },
+ {
+  "id": "rag-038",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How large is the credit line granted to ABC Ltd?",
+  "expected_doc": "abc-ltd-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "USD 72.0 million"
+ },
+ {
+  "id": "rag-042",
+  "category": "rag",
+  "split": "heldout",
+  "question": "What is the maturity date of Lumen Devices's borrowing?",
+  "expected_doc": "lumen-devices-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "The facility matures on 2030-03-01."
+ },
+ {
+  "id": "rag-045",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How large is the credit line granted to Juniper Textiles?",
+  "expected_doc": "juniper-textiles-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "USD 42.8 million"
+ },
+ {
+  "id": "rag-048",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How large is the credit line granted to Keystone Energy?",
+  "expected_doc": "keystone-energy-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "USD 162.0 million"
+ },
+ {
+  "id": "rag-052",
+  "category": "rag",
+  "split": "heldout",
+  "question": "What is the maturity date of Keystone Energy's borrowing?",
+  "expected_doc": "keystone-energy-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "The facility matures on 2026-05-01."
+ },
+ {
+  "id": "rag-055",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How much per annum does Evergreen Software pay on its facility?",
+  "expected_doc": "evergreen-software-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "at 7.53 percent per annum."
+ },
+ {
+  "id": "rag-058",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How large is the credit line granted to Lumen Devices?",
+  "expected_doc": "lumen-devices-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "USD 37.2 million"
+ },
+ {
+  "id": "rag-062",
+  "category": "rag",
+  "split": "heldout",
+  "question": "According to Harbor Health's published highlights, how much debt is there?",
+  "expected_doc": "harbor-health-annual-report-2025",
+  "expected_version": "1.0",
+  "expected_quote": "Fiscal year 2025 total debt:"
+ },
+ {
+  "id": "rag-065",
+  "category": "rag",
+  "split": "heldout",
+  "question": "Can Keystone Energy take on further secured debt without permission?",
+  "expected_doc": "keystone-energy-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "shall not incur additional secured borrowing"
+ },
+ {
+  "id": "rag-068",
+  "category": "rag",
+  "split": "heldout",
+  "question": "By when must Delta Retail Group send audited accounts to the lender?",
+  "expected_doc": "delta-retail-group-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "audited financial statements within 120 days of each year end."
+ },
+ {
+  "id": "rag-072",
+  "category": "rag",
+  "split": "heldout",
+  "question": "In its 2025 report, what top line figure does Keystone Energy disclose?",
+  "expected_doc": "keystone-energy-annual-report-2025",
+  "expected_version": "1.0",
+  "expected_quote": "Fiscal year 2025 revenue:"
+ },
+ {
+  "id": "rag-075",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How large is the credit line granted to Fjord Marine?",
+  "expected_doc": "fjord-marine-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "USD 42.1 million"
+ },
+ {
+  "id": "rag-078",
+  "category": "rag",
+  "split": "heldout",
+  "question": "Can Cobalt Logistics take on further secured debt without permission?",
+  "expected_doc": "cobalt-logistics-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "shall not incur additional secured borrowing"
+ },
+ {
+  "id": "rag-082",
+  "category": "rag",
+  "split": "heldout",
+  "question": "What is the maturity date of Juniper Textiles's borrowing?",
+  "expected_doc": "juniper-textiles-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "The facility matures on 2030-06-01."
+ },
+ {
+  "id": "rag-085",
+  "category": "rag",
+  "split": "heldout",
+  "question": "Can Lumen Devices take on further secured debt without permission?",
+  "expected_doc": "lumen-devices-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "shall not incur additional secured borrowing"
+ },
+ {
+  "id": "rag-088",
+  "category": "rag",
+  "split": "heldout",
+  "question": "How large is the credit line granted to Ironclad Metals?",
+  "expected_doc": "ironclad-metals-loan-agreement",
+  "expected_version": "1.0",
+  "expected_quote": "USD 77.5 million"
+ },
+ {
+  "id": "rag-092",
+  "category": "rag",
+  "split": "heldout",
+  "question": "In its 2025 report, what top line figure does Birchwood Foods disclose?",
+  "expected_doc": "birchwood-foods-annual-report-2025",
+  "expected_version": "1.0",
+  "expected_quote": "Fiscal year 2025 revenue:"
+ },
+ {
+  "id": "rag-095",
+  "category": "rag",
+  "split": "heldout",
+  "question": "Does pledging assets fix a failed covenant test?",
+  "expected_doc": "commercial-lending-policy",
+  "expected_version": "2.0",
+  "expected_quote": "Collateral does not by itself cure a breach"
+ },
+ {
+  "id": "rag-098",
+  "category": "rag",
+  "split": "heldout",
+  "question": "Is automated analysis binding, or who decides?",
+  "expected_doc": "credit-assessment-procedure",
+  "expected_version": "1.0",
+  "expected_quote": "A credit officer makes every lending decision."
+ },
+ {
+  "id": "calculation-002",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2022, work out Lumen Devices's interest coverage.",
+  "metric": "interest_coverage",
+  "company": "Lumen Devices",
+  "year": 2022,
+  "expected_value": 5.1395
+ },
+ {
+  "id": "calculation-005",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2025, work out Granite Builders's gross margin.",
+  "metric": "gross_margin",
+  "company": "Granite Builders",
+  "year": 2025,
+  "expected_value": 35.4323
+ },
+ {
+  "id": "calculation-008",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Cobalt Logistics's revenue growth.",
+  "metric": "revenue_growth",
+  "company": "Cobalt Logistics",
+  "year": 2023,
+  "expected_value": 5.4541
+ },
+ {
+  "id": "calculation-012",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2025, work out ABC Ltd's revenue growth.",
+  "metric": "revenue_growth",
+  "company": "ABC Ltd",
+  "year": 2025,
+  "expected_value": 22.5443
+ },
+ {
+  "id": "calculation-015",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2025, work out Meridian Agro's operating margin.",
+  "metric": "operating_margin",
+  "company": "Meridian Agro",
+  "year": 2025,
+  "expected_value": -3.1981
+ },
+ {
+  "id": "calculation-018",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Meridian Agro's revenue growth.",
+  "metric": "revenue_growth",
+  "company": "Meridian Agro",
+  "year": 2023,
+  "expected_value": -12.0
+ },
+ {
+  "id": "calculation-022",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2024, work out Lumen Devices's revenue growth.",
+  "metric": "revenue_growth",
+  "company": "Lumen Devices",
+  "year": 2024,
+  "expected_value": 8.7077
+ },
+ {
+  "id": "calculation-025",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Evergreen Software's operating margin.",
+  "metric": "operating_margin",
+  "company": "Evergreen Software",
+  "year": 2023,
+  "expected_value": 9.8821
+ },
+ {
+  "id": "calculation-028",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2022, work out Keystone Energy's quick ratio.",
+  "metric": "quick_ratio",
+  "company": "Keystone Energy",
+  "year": 2022,
+  "expected_value": 1.1669
+ },
+ {
+  "id": "calculation-032",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Ironclad Metals's current ratio.",
+  "metric": "current_ratio",
+  "company": "Ironclad Metals",
+  "year": 2023,
+  "expected_value": 1.65
+ },
+ {
+  "id": "calculation-035",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2024, work out Meridian Agro's interest coverage.",
+  "metric": "interest_coverage",
+  "company": "Meridian Agro",
+  "year": 2024,
+  "expected_value": -0.9284
+ },
+ {
+  "id": "calculation-038",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Birchwood Foods's debt-to-equity ratio.",
+  "metric": "debt_to_equity",
+  "company": "Birchwood Foods",
+  "year": 2023,
+  "expected_value": 0.8325
+ },
+ {
+  "id": "calculation-042",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Birchwood Foods's operating margin.",
+  "metric": "operating_margin",
+  "company": "Birchwood Foods",
+  "year": 2023,
+  "expected_value": 14.0136
+ },
+ {
+  "id": "calculation-045",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Lumen Devices's debt-to-equity ratio.",
+  "metric": "debt_to_equity",
+  "company": "Lumen Devices",
+  "year": 2023,
+  "expected_value": 0.8444
+ },
+ {
+  "id": "calculation-048",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Lumen Devices's quick ratio.",
+  "metric": "quick_ratio",
+  "company": "Lumen Devices",
+  "year": 2023,
+  "expected_value": 1.1775
+ },
+ {
+  "id": "calculation-052",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Fjord Marine's revenue growth.",
+  "metric": "revenue_growth",
+  "company": "Fjord Marine",
+  "year": 2023,
+  "expected_value": 4.8364
+ },
+ {
+  "id": "calculation-055",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2025, work out Harbor Health's quick ratio.",
+  "metric": "quick_ratio",
+  "company": "Harbor Health",
+  "year": 2025,
+  "expected_value": 1.0734
+ },
+ {
+  "id": "calculation-058",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2023, work out Harbor Health's current ratio.",
+  "metric": "current_ratio",
+  "company": "Harbor Health",
+  "year": 2023,
+  "expected_value": 1.65
+ },
+ {
+  "id": "calculation-062",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2024, work out ABC Ltd's gross margin.",
+  "metric": "gross_margin",
+  "company": "ABC Ltd",
+  "year": 2024,
+  "expected_value": 37.2648
+ },
+ {
+  "id": "calculation-065",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2022, work out Ironclad Metals's revenue growth.",
+  "metric": "revenue_growth",
+  "company": "Ironclad Metals",
+  "year": 2022,
+  "expected_value": 6.3402
+ },
+ {
+  "id": "calculation-068",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2024, work out Fjord Marine's net profit margin.",
+  "metric": "net_profit_margin",
+  "company": "Fjord Marine",
+  "year": 2024,
+  "expected_value": 8.5428
+ },
+ {
+  "id": "calculation-072",
+  "category": "calculation",
+  "split": "heldout",
+  "question": "For 2024, work out ABC Ltd's interest coverage.",
+  "metric": "interest_coverage",
+  "company": "ABC Ltd",
+  "year": 2024,
+  "expected_value": 7.6145
+ },
+ {
+  "id": "hybrid-002",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Fjord Marine have met the policy requirements in 2024?",
+  "company": "Fjord Marine",
+  "year": 2024,
+  "expected_statuses": {
+   "current_ratio": "non_compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "requires_review",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-005",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Delta Retail Group have met the policy requirements in 2023?",
+  "company": "Delta Retail Group",
+  "year": 2023,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-008",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Lumen Devices have met the policy requirements in 2022?",
+  "company": "Lumen Devices",
+  "year": 2022,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-012",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Granite Builders have met the policy requirements in 2024?",
+  "company": "Granite Builders",
+  "year": 2024,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "indeterminate"
+  }
+ },
+ {
+  "id": "hybrid-015",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Harbor Health have met the policy requirements in 2024?",
+  "company": "Harbor Health",
+  "year": 2024,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-018",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Keystone Energy have met the policy requirements in 2025?",
+  "company": "Keystone Energy",
+  "year": 2025,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "non_compliant",
+   "interest_coverage": "non_compliant",
+   "net_profit_margin": "requires_review",
+   "quick_ratio": "compliant",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-022",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Meridian Agro have met the policy requirements in 2025?",
+  "company": "Meridian Agro",
+  "year": 2025,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "non_compliant",
+   "net_profit_margin": "requires_review",
+   "quick_ratio": "compliant",
+   "operating_cash_flow": "non_compliant",
+   "revenue_growth": "requires_review"
+  }
+ },
+ {
+  "id": "hybrid-025",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would ABC Ltd have met the policy requirements in 2025?",
+  "company": "ABC Ltd",
+  "year": 2025,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant",
+   "operating_cash_flow": "non_compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-028",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Cobalt Logistics have met the policy requirements in 2025?",
+  "company": "Cobalt Logistics",
+  "year": 2025,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "non_compliant",
+   "interest_coverage": "non_compliant",
+   "net_profit_margin": "requires_review",
+   "quick_ratio": "compliant",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-032",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Cobalt Logistics have met the policy requirements in 2023?",
+  "company": "Cobalt Logistics",
+  "year": 2023,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "non_compliant",
+   "net_profit_margin": "requires_review",
+   "quick_ratio": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-035",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Evergreen Software have met the policy requirements in 2022?",
+  "company": "Evergreen Software",
+  "year": 2022,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "non_compliant",
+   "net_profit_margin": "requires_review",
+   "quick_ratio": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-038",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Meridian Agro have met the policy requirements in 2023?",
+  "company": "Meridian Agro",
+  "year": 2023,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "non_compliant",
+   "net_profit_margin": "requires_review",
+   "quick_ratio": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-042",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Harbor Health have met the policy requirements in 2023?",
+  "company": "Harbor Health",
+  "year": 2023,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-045",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Evergreen Software have met the policy requirements in 2023?",
+  "company": "Evergreen Software",
+  "year": 2023,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-048",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Lumen Devices have met the policy requirements in 2024?",
+  "company": "Lumen Devices",
+  "year": 2024,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-052",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Juniper Textiles have met the policy requirements in 2024?",
+  "company": "Juniper Textiles",
+  "year": 2024,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-055",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Fjord Marine have met the policy requirements in 2022?",
+  "company": "Fjord Marine",
+  "year": 2022,
+  "expected_statuses": {
+   "current_ratio": "non_compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "requires_review"
+  }
+ },
+ {
+  "id": "hybrid-058",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Fjord Marine have met the policy requirements in 2025?",
+  "company": "Fjord Marine",
+  "year": 2025,
+  "expected_statuses": {
+   "current_ratio": "non_compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "requires_review",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-062",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Keystone Energy have met the policy requirements in 2024?",
+  "company": "Keystone Energy",
+  "year": 2024,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "non_compliant",
+   "net_profit_margin": "requires_review",
+   "quick_ratio": "compliant",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-065",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would ABC Ltd have met the policy requirements in 2022?",
+  "company": "ABC Ltd",
+  "year": 2022,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-068",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Ironclad Metals have met the policy requirements in 2023?",
+  "company": "Ironclad Metals",
+  "year": 2023,
+  "expected_statuses": {
+   "current_ratio": "compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "compliant"
+  }
+ },
+ {
+  "id": "hybrid-072",
+  "category": "hybrid",
+  "split": "heldout",
+  "question": "Would Delta Retail Group have met the policy requirements in 2024?",
+  "company": "Delta Retail Group",
+  "year": 2024,
+  "expected_statuses": {
+   "current_ratio": "non_compliant",
+   "debt_to_equity": "compliant",
+   "interest_coverage": "compliant",
+   "net_profit_margin": "compliant",
+   "quick_ratio": "requires_review",
+   "operating_cash_flow": "compliant",
+   "revenue_growth": "compliant"
+  }
+ },
+ {
+  "id": "temporal-002",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 01 January 2024, what minimum interest coverage applied?",
+  "metric": "interest_coverage",
+  "as_of": "2024-01-01",
+  "expected": {
+   "threshold": 2.5,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-005",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 28 February 2026, what minimum current ratio applied?",
+  "metric": "current_ratio",
+  "as_of": "2026-02-28",
+  "expected": {
+   "threshold": 1.2,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-008",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 01 April 2027, what minimum current ratio applied?",
+  "metric": "current_ratio",
+  "as_of": "2027-04-01",
+  "expected": {
+   "threshold": 1.2,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-012",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 30 September 2024, what minimum current ratio applied?",
+  "metric": "current_ratio",
+  "as_of": "2024-09-30",
+  "expected": {
+   "threshold": 1.2,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-015",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 31 December 2023, what minimum current ratio applied?",
+  "metric": "current_ratio",
+  "as_of": "2023-12-31",
+  "expected": {
+   "threshold": 1.1,
+   "version": "1.0"
+  }
+ },
+ {
+  "id": "temporal-018",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 28 February 2026, what minimum interest coverage applied?",
+  "metric": "interest_coverage",
+  "as_of": "2026-02-28",
+  "expected": {
+   "threshold": 2.5,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-022",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 01 July 2025, what minimum net profit margin applied?",
+  "metric": "net_profit_margin",
+  "as_of": "2025-07-01",
+  "expected": {
+   "threshold": 5.0,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-025",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 31 March 2027, what minimum interest coverage applied?",
+  "metric": "interest_coverage",
+  "as_of": "2027-03-31",
+  "expected": {
+   "threshold": 2.5,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-028",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 30 June 2027, what minimum interest coverage applied?",
+  "metric": "interest_coverage",
+  "as_of": "2027-06-30",
+  "expected": {
+   "threshold": 3.0,
+   "version": "A2"
+  }
+ },
+ {
+  "id": "temporal-032",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 15 August 2022, what minimum current ratio applied?",
+  "metric": "current_ratio",
+  "as_of": "2022-08-15",
+  "expected": {
+   "threshold": 1.1,
+   "version": "1.0"
+  }
+ },
+ {
+  "id": "temporal-035",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 30 June 2025, what minimum quick ratio applied?",
+  "metric": "quick_ratio",
+  "as_of": "2025-06-30",
+  "expected": {
+   "threshold": 0.8,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-038",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 30 June 2027, what minimum interest coverage applied?",
+  "metric": "interest_coverage",
+  "as_of": "2027-06-30",
+  "expected": {
+   "threshold": 3.0,
+   "version": "A2"
+  }
+ },
+ {
+  "id": "temporal-042",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 01 July 2025, what minimum current ratio applied?",
+  "metric": "current_ratio",
+  "as_of": "2025-07-01",
+  "expected": {
+   "threshold": 1.2,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-045",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 30 September 2024, what maximum debt-to-equity ratio applied?",
+  "metric": "debt_to_equity",
+  "as_of": "2024-09-30",
+  "expected": {
+   "threshold": 3.0,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-048",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 19 December 2026, what minimum interest coverage applied?",
+  "metric": "interest_coverage",
+  "as_of": "2026-12-19",
+  "expected": {
+   "threshold": 2.5,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-052",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 30 September 2024, what minimum net profit margin applied?",
+  "metric": "net_profit_margin",
+  "as_of": "2024-09-30",
+  "expected": {
+   "threshold": 5.0,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-055",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 31 March 2027, what minimum net profit margin applied?",
+  "metric": "net_profit_margin",
+  "as_of": "2027-03-31",
+  "expected": {
+   "threshold": 5.0,
+   "version": "2.0"
+  }
+ },
+ {
+  "id": "temporal-058",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 30 June 2019, what maximum debt-to-equity ratio applied?",
+  "metric": "debt_to_equity",
+  "as_of": "2019-06-30",
+  "expected": null
+ },
+ {
+  "id": "temporal-062",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 31 December 2023, what maximum debt-to-equity ratio applied?",
+  "metric": "debt_to_equity",
+  "as_of": "2023-12-31",
+  "expected": {
+   "threshold": 3.5,
+   "version": "1.0"
+  }
+ },
+ {
+  "id": "temporal-065",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 01 April 2027, what minimum interest coverage applied?",
+  "metric": "interest_coverage",
+  "as_of": "2027-04-01",
+  "expected": {
+   "threshold": 3.0,
+   "version": "A2"
+  }
+ },
+ {
+  "id": "temporal-068",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 01 July 2025, what maximum debt-to-equity ratio applied?",
+  "metric": "debt_to_equity",
+  "as_of": "2025-07-01",
+  "expected": {
+   "threshold": 2.5,
+   "version": "A1"
+  }
+ },
+ {
+  "id": "temporal-072",
+  "category": "temporal",
+  "split": "heldout",
+  "question": "Under lending rules as they stood on 01 January 2021, what minimum net profit margin applied?",
+  "metric": "net_profit_margin",
+  "as_of": "2021-01-01",
+  "expected": {
+   "threshold": 3.0,
+   "version": "1.0"
+  }
+ },
+ {
+  "id": "reliability-002",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "How many days of annual leave do employees get?",
+  "expect": "abstain"
+ },
+ {
+  "id": "reliability-005",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Granite Builders against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "missing_period"
+ },
+ {
+  "id": "reliability-008",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Granite Builders against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "missing_period"
+ },
+ {
+  "id": "reliability-012",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Granite Builders against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "missing_period"
+ },
+ {
+  "id": "reliability-015",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Forecast where Lumen Devices sales are heading in 2028.",
+  "expect": "abstain"
+ },
+ {
+  "id": "reliability-018",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Lumen Devices against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "threshold_conflict"
+ },
+ {
+  "id": "reliability-022",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Birchwood Foods against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "threshold_conflict"
+ },
+ {
+  "id": "reliability-025",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Delta Retail Group against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "unapproved_version"
+ },
+ {
+  "id": "reliability-028",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Fjord Marine against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "unapproved_version"
+ },
+ {
+  "id": "reliability-032",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Keystone Energy against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "threshold_conflict"
+ },
+ {
+  "id": "reliability-035",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "What is the current ratio of Pinnacle Freight?",
+  "expect": "abstain"
+ },
+ {
+  "id": "reliability-038",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check ABC Ltd against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "unapproved_version"
+ },
+ {
+  "id": "reliability-042",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Ironclad Metals against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "restatement"
+ },
+ {
+  "id": "reliability-045",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Give me a recipe for lentil soup.",
+  "expect": "abstain"
+ },
+ {
+  "id": "reliability-048",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Granite Builders against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "missing_period"
+ },
+ {
+  "id": "reliability-052",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Cobalt Logistics against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "unapproved_version"
+ },
+ {
+  "id": "reliability-055",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Lumen Devices against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "threshold_conflict"
+ },
+ {
+  "id": "reliability-058",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Juniper Textiles against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "figure_mismatch"
+ },
+ {
+  "id": "reliability-062",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Granite Builders against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "unapproved_version"
+ },
+ {
+  "id": "reliability-065",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Forecast where Granite Builders sales are heading in 2028.",
+  "expect": "abstain"
+ },
+ {
+  "id": "reliability-068",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Granite Builders against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "missing_period"
+ },
+ {
+  "id": "reliability-072",
+  "category": "reliability",
+  "split": "heldout",
+  "question": "Check Granite Builders against the lending rules and flag data problems.",
+  "expect": "conflict",
+  "conflict_type": "threshold_conflict"
+ }
+]

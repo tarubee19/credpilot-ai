@@ -42,6 +42,7 @@ def find_metric(q: str) -> tuple[str, str] | None:
 
 def generate(question: str, companies: list[str], industries: list[str]) -> str | None:
     q = re.sub(r"\s+", " ", question.lower().replace("'s", "").replace("’s", ""))
+    q = re.sub(r"\bfy ?(?=20\d\d\b)", "", q)  # "FY2023" means 2023
     named = [c for c in companies if re.search(rf"\b{re.escape(c.lower())}\b", q)]
     industry = next((i for i in industries if re.search(rf"\b{re.escape(i.lower())}\b", q)), None)
     years = [int(y) for y in re.findall(r"\b(20\d\d)\b", q)]
@@ -92,8 +93,8 @@ def generate(question: str, companies: list[str], industries: list[str]) -> str 
     year_clause = [f"fiscal_year = {years[0]}"] if years else [latest]
 
     agg = re.search(r"\b(average|mean|total|sum|combined)\b", q)
-    if agg and not (agg.group(1) == "total" and alias.startswith("total_") and f"total total" not in q
-                    and len(named) == 1):
+    ranking = re.search(r"\b(highest|largest|most|greatest|best|lowest|smallest|least|worst|top|bottom)\b", q)
+    if agg and not ranking:  # "lowest total debt" ranks companies; it does not sum them
         fn = "avg" if agg.group(1) in ("average", "mean") else "sum"
         if fn == "avg" or len(named) != 1:
             name = f"{'average' if fn == 'avg' else 'total'}_{alias.removeprefix('total_')}"

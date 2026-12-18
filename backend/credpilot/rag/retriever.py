@@ -60,6 +60,21 @@ def candidates(db: Session, org_id: int, *, company_id: int | None = None,
     return stmt
 
 
+def keyword_ranking(query: str, ids: list, texts: list[str]) -> list:
+    """Ids ordered by BM25, omitting those sharing no term with the query."""
+    bm25 = BM25Okapi([content_tokens(t) or ["-"] for t in texts]).get_scores(content_tokens(query) or ["-"])
+    return [i for s, i in sorted(zip(bm25, ids), key=lambda p: (-p[0], p[1])) if s > 0][:POOL]
+
+
+def fuse(*rankings: list) -> dict:
+    """Reciprocal rank fusion."""
+    fused: dict = {}
+    for ranking in rankings:
+        for rank, ident in enumerate(ranking):
+            fused[ident] = fused.get(ident, 0.0) + 1.0 / (RRF_K + rank + 1)
+    return fused
+
+
 def search(db: Session, org_id: int, query: str, k: int | None = None, **filters) -> list[Hit]:
     settings = get_settings()
     k = k or settings.retrieval_top_k
@@ -71,15 +86,9 @@ def search(db: Session, org_id: int, query: str, k: int | None = None, **filters
     vector_ids = [r[0].id for r in db.execute(
         base.order_by(Chunk.embedding.cosine_distance(qvec)).limit(POOL)).all()]
     ids = list(rows)
-    corpus = [content_tokens(f"{rows[i][2].title} {rows[i][0].section} {rows[i][0].text}") or ["-"]
-              for i in ids]
-    bm25 = BM25Okapi(corpus).get_scores(content_tokens(query) or ["-"])
-    keyword_ids = [i for s, i in sorted(zip(bm25, ids), key=lambda p: (-p[0], p[1])) if s > 0][:POOL]
-
-    fused: dict[int, float] = {}
-    for ranking in (vector_ids, keyword_ids):
-        for rank, cid in enumerate(ranking):
-            fused[cid] = fused.get(cid, 0.0) + 1.0 / (RRF_K + rank + 1)
+    keyword_ids = keyword_ranking(
+        query, ids, [f"{rows[i][2].title} {rows[i][0].section} {rows[i][0].text}" for i in ids])
+    fused = fuse(vector_ids, keyword_ids)
     pool = sorted(fused, key=lambda i: (-fused[i], i))[:POOL]
     passages = [f"{rows[i][2].title}. {rows[i][0].section}. {rows[i][0].text}" for i in pool]
     scores = rerank(query, passages)

@@ -1,9 +1,10 @@
 """Pure functions: no database."""
+import io
 from datetime import date
 from decimal import Decimal
 
+import pandas as pd
 import pytest
-
 from credpilot.agents.report import numbers_in
 from credpilot.agents.understand import classify, find_companies, parse_date, refusal
 from credpilot.data import render, sec, synthetic
@@ -97,6 +98,13 @@ def test_sql_parser_quotes_names_and_refuses_unknown_questions():
     assert generate("What colour is the logo?", ["ABC Ltd"], []) is None
 
 
+def test_fiscal_year_prefix_and_checking_against_rules():
+    sql = generate("Total equity of ABC Ltd for FY2023", ["ABC Ltd"], [])
+    assert "fiscal_year = 2023" in sql
+    assert classify("Check ABC Ltd against the lending rules", True) == "compliance"
+    assert "order by total_debt asc" in generate("Which company had the lowest total debt in 2025?", [], [])
+
+
 def test_understanding():
     known = ["ABC Ltd", "Juniper Textiles"]
     assert find_companies("How is juniper doing?", known) == ["Juniper Textiles"]
@@ -155,3 +163,10 @@ def test_sec_normalisation():
 
 def test_number_extraction():
     assert numbers_in("revenue 1,234.50 rose 5%") == {"1234.5", "5"}
+
+
+def test_excel_ingestion():
+    buffer = io.BytesIO()
+    pd.DataFrame({"year": [2024], "revenue": [10]}).to_excel(buffer, index=False, sheet_name="P and L")
+    pages, warnings = extract_pages("figures.xlsx", buffer.getvalue())
+    assert "Sheet P and L" in pages[0] and "revenue: 10" in pages[0] and not warnings

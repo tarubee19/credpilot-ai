@@ -1,0 +1,9 @@
+{
+ "split": "dev",
+ "n": 200,
+ "embedding": "fastembed",
+ "reranker": "fastembed",
+ "recall_at_3": 0.7319,
+ "recall_at_5": 0.8429,
+ "mrr": 0.8064
+}

@@ -1,0 +1,56 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env: {POSTGRES_PASSWORD: ci-only, POSTGRES_DB: credpilot_test}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 20
+    env:
+      CREDPILOT_TEST_DATABASE_URL: postgresql+psycopg://postgres:ci-only@localhost:5432/credpilot_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -e ".[dev,llm]"
+      - run: ruff check backend tests evaluation migrations
+      - run: pytest -q
+      - name: Benchmark
+        env:
+          CREDPILOT_DATABASE_URL: ${{ env.CREDPILOT_TEST_DATABASE_URL }}
+          CREDPILOT_DEMO_PASSWORD: ci-only-password
+        run: |
+          python evaluation/generate_benchmark.py
+          git diff --exit-code evaluation/benchmark
+          python evaluation/run_eval.py --out /tmp/eval.json
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run: {working-directory: frontend}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci
+      - run: npm run build
+
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and smoke-test the compose stack
+        env:
+          POSTGRES_PASSWORD: ci-only-db
+          CREDPILOT_JWT_SECRET: ci-only-secret-ci-only-secret-ci-only
+          CREDPILOT_DEMO_PASSWORD: ci-only-password
+        run: |
+          docker compose up -d --build --wait --wait-timeout 300
+          curl -fsS http://127.0.0.1:8080/health/ready

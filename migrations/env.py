@@ -1,5 +1,4 @@
 from alembic import context
-
 from credpilot import db
 from credpilot.models import Base
 

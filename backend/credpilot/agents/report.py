@@ -9,11 +9,11 @@ from decimal import Decimal
 
 from sqlalchemy.orm import Session
 
+from ..documents.rules import METRIC_PHRASES, sentences
 from ..finance import calc
 from ..models import Chunk, DocumentVersion
 from ..policy.temporal import covers
 from ..rag.embeddings import content_tokens
-from ..documents.rules import METRIC_PHRASES, sentences
 
 STATUS_WORDS = {"compliant": "Compliant", "non_compliant": "Non-compliant",
                 "indeterminate": "Indeterminate", "requires_review": "Requires review"}
@@ -75,7 +75,6 @@ def build(state: dict) -> dict:
     """claims + citations for whatever the workflow gathered."""
     c = Claims()
     intent = state["intent"]
-    company = (state.get("company") or {}).get("name")
 
     if state.get("abstain_reason"):
         c.add("Answer", "limitation", state["abstain_reason"])
@@ -115,7 +114,7 @@ def build(state: dict) -> dict:
 
     if intent == "assessment" and ok:
         growth, cash = ok.get("revenue_growth"), ok.get("operating_cash_flow_growth")
-        if growth and cash and Decimal(growth["value"]) > 0 and Decimal(cash["value"]) < 0:
+        if growth and cash and Decimal(growth["value"]) > 0 and Decimal(cash["value"]) <= -10:
             c.add("Observations", "observation",
                   f"Revenue grew {calc.display(growth['value'], 'percent')} while operating cash flow fell "
                   f"{calc.display(abs(Decimal(cash['value'])), 'percent')}: growth is not converting to cash.",
@@ -141,6 +140,11 @@ def build(state: dict) -> dict:
         if not evaluation["findings"]:
             c.add("Policy compliance", "limitation",
                   f"No approved lending policy applies on {evaluation['as_of']}; compliance is indeterminate.")
+
+    if evaluation and state["company"].get("is_synthetic") is False:
+        c.add("Policy compliance", "limitation",
+              "These figures come from SEC filings but the lending policies are synthetic test documents, "
+              "so this compliance result is illustrative only.")
 
     resolved = state.get("resolved")
     if intent == "policy_question" and resolved:

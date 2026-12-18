@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: credpilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: credpilot
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U credpilot"]
+      interval: 5s
+      retries: 20
+
+  backend:
+    build: {context: ., dockerfile: docker/backend.Dockerfile}
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      CREDPILOT_ENV: production
+      CREDPILOT_DATABASE_URL: postgresql://credpilot:${POSTGRES_PASSWORD}@db:5432/credpilot
+      CREDPILOT_JWT_SECRET: ${CREDPILOT_JWT_SECRET:?set CREDPILOT_JWT_SECRET (32+ chars) in .env}
+      CREDPILOT_DEMO_PASSWORD: ${CREDPILOT_DEMO_PASSWORD:?set CREDPILOT_DEMO_PASSWORD in .env}
+      CREDPILOT_SEED_DEMO: ${CREDPILOT_SEED_DEMO:-true}
+      CREDPILOT_LLM_PROVIDER: ${CREDPILOT_LLM_PROVIDER:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CREDPILOT_OPENAI_MODEL: ${CREDPILOT_OPENAI_MODEL:-}
+      CREDPILOT_EMBEDDING_PROVIDER: ${CREDPILOT_EMBEDDING_PROVIDER:-hash}
+      CREDPILOT_RERANKER: ${CREDPILOT_RERANKER:-lexical}
+    volumes: [appvar:/app/var]
+
+  frontend:
+    build: {context: ., dockerfile: docker/frontend.Dockerfile}
+    depends_on:
+      backend: {condition: service_healthy}
+    ports: ["127.0.0.1:8080:80"]
+
+volumes:
+  pgdata:
+  appvar:

@@ -33,3 +33,9 @@ filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
 line-length = 110
+
+[tool.ruff.lint]
+# Explicit so that a newer ruff does not silently change what CI enforces.
+select = ["E", "F", "W", "I", "B", "UP"]
+# B023: the closure in chunk_pages is only called inside its own iteration.
+ignore = ["B007", "B008", "B023", "B905", "E501", "E731", "E741"]

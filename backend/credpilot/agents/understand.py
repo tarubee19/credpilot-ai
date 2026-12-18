@@ -97,7 +97,7 @@ def classify(q: str, has_company: bool) -> str:
                  r"assessment)|creditworth)", low) and has_company and "procedure" not in low:
         return "assessment"
     if has_company and re.search(r"\b(compl(y|ies|iant|iance)|meets?|breach(es|ed)?|eligib\w+|satisf\w+|"
-                                 r"pass(es)?|policy requirement)", low):
+                                 r"pass(es)?|policy requirement|against (the|our) (lending )?(rules|policy|policies))", low):
         return "compliance"
     if re.search(r"\b(what (has )?changed|changes? (to|in|between)|how .{0,40}(changed|differ)|"
                  r"difference between)\b", low) and re.search(r"policy|threshold|amendment|requirement", low):
@@ -120,11 +120,12 @@ def classify(q: str, has_company: bool) -> str:
     return "document_question"
 
 
-def understand(question: str, known: list[str], today: date) -> dict:
+def understand(question: str, known: list[str], today: date, selected: str | None = None) -> dict:
     """Returns intent, companies, fiscal_year, as_of, abstain_reason and token usage."""
     usage = llm.Usage()
     client = llm.get_provider()
-    companies = find_companies(question, known)
+    named = find_companies(question, known)
+    companies = named or ([selected] if selected else [])  # chosen in the interface
     explicit = parse_date(question)
     years = [int(y) for y in re.findall(r"\bFY ?(20\d\d)\b|\b(20\d\d)\b", question) for y in y if y]
     intent, reason = None, refusal(question)
@@ -148,7 +149,7 @@ def understand(question: str, known: list[str], today: date) -> dict:
         intent = classify(question, bool(companies))
     unknown = [_LEADING.sub("", m) for m in _COMPANY_LIKE.findall(question)
                if not any(m.lower().endswith(k.lower()) for k in known)]
-    if not reason and unknown and not companies:
+    if not reason and unknown and not named:
         reason = f"No company named '{unknown[0]}' is available to your organisation."
     if not reason and intent in ("assessment", "compliance", "calculation") and not companies:
         reason = "Name a company that is available to your organisation."

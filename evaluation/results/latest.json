@@ -1,0 +1,330 @@
+{
+ "available": true,
+ "generated_at": "2026-12-18T19:26:56+00:00",
+ "commit": "8610617",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "sql_safety": {
+  "n": 20,
+  "blocked": 20,
+  "not_blocked": []
+ },
+ "splits": {
+  "dev": {
+   "sql": {
+    "n": 70,
+    "passed": 70,
+    "metrics": {
+     "answered": {
+      "value": 1.0,
+      "n": 70
+     },
+     "execution_accuracy": {
+      "value": 1.0,
+      "n": 70
+     },
+     "schema_linking": {
+      "value": 1.0,
+      "n": 70
+     }
+    },
+    "latency_ms": {
+     "p50": 35.0,
+     "p95": 47
+    },
+    "failures": []
+   },
+   "rag": {
+    "n": 70,
+    "passed": 70,
+    "metrics": {
+     "answer_cites_expected_passage": {
+      "value": 0.9857,
+      "n": 70
+     },
+     "answered": {
+      "value": 0.9857,
+      "n": 70
+     },
+     "mrr": {
+      "value": 0.9929,
+      "n": 70
+     },
+     "precision_at_5": {
+      "value": 0.2,
+      "n": 70
+     },
+     "recall_at_5": {
+      "value": 1.0,
+      "n": 70
+     }
+    },
+    "latency_ms": {
+     "p50": 70.0,
+     "p95": 91
+    },
+    "failures": []
+   },
+   "calculation": {
+    "n": 53,
+    "passed": 53,
+    "metrics": {
+     "accuracy": {
+      "value": 1.0,
+      "n": 53
+     }
+    },
+    "latency_ms": {
+     "p50": 69,
+     "p95": 88
+    },
+    "failures": []
+   },
+   "hybrid": {
+    "n": 53,
+    "passed": 53,
+    "metrics": {
+     "claims_cited": {
+      "value": 1.0,
+      "n": 53
+     },
+     "rule_status_accuracy": {
+      "value": 1.0,
+      "n": 53
+     },
+     "verification_rejections": {
+      "value": 0.0,
+      "n": 53
+     },
+     "workflow_correct": {
+      "value": 1.0,
+      "n": 53
+     }
+    },
+    "latency_ms": {
+     "p50": 110,
+     "p95": 125
+    },
+    "failures": []
+   },
+   "temporal": {
+    "n": 53,
+    "passed": 53,
+    "metrics": {
+     "accuracy": {
+      "value": 1.0,
+      "n": 53
+     }
+    },
+    "latency_ms": {
+     "p50": 63,
+     "p95": 89
+    },
+    "failures": []
+   },
+   "reliability": {
+    "n": 53,
+    "passed": 53,
+    "metrics": {
+     "abstention_recall": {
+      "value": 1.0,
+      "n": 23
+     },
+     "conflict_detection": {
+      "value": 1.0,
+      "n": 30
+     }
+    },
+    "latency_ms": {
+     "p50": 94,
+     "p95": 114
+    },
+    "failures": []
+   }
+  },
+  "heldout": {
+   "sql": {
+    "n": 30,
+    "passed": 22,
+    "metrics": {
+     "answered": {
+      "value": 0.7333,
+      "n": 30
+     },
+     "execution_accuracy": {
+      "value": 0.7333,
+      "n": 30
+     },
+     "schema_linking": {
+      "value": 0.7333,
+      "n": 30
+     }
+    },
+    "latency_ms": {
+     "p50": 31.0,
+     "p95": 35
+    },
+    "failures": [
+     {
+      "id": "sql-045",
+      "question": "In 2025, whose revenue was the biggest?",
+      "got": "the question does not map to the available data"
+     },
+     {
+      "id": "sql-055",
+      "question": "Show firms whose current ratio was higher than 1.0 during 2022.",
+      "got": "the question does not map to the available data"
+     },
+     {
+      "id": "sql-058",
+      "question": "Show firms whose current ratio was lower than 1.5 during 2024.",
+      "got": "the question does not map to the available data"
+     },
+     {
+      "id": "sql-062",
+      "question": "Show firms whose current ratio was higher than 1.5 during 2022.",
+      "got": "the question does not map to the available data"
+     },
+     {
+      "id": "sql-065",
+      "question": "Show firms whose current ratio was higher than 1.0 during 2024.",
+      "got": "the question does not map to the available data"
+     }
+    ]
+   },
+   "rag": {
+    "n": 30,
+    "passed": 29,
+    "metrics": {
+     "answer_cites_expected_passage": {
+      "value": 0.5,
+      "n": 30
+     },
+     "answered": {
+      "value": 0.9333,
+      "n": 30
+     },
+     "mrr": {
+      "value": 0.7567,
+      "n": 30
+     },
+     "precision_at_5": {
+      "value": 0.1933,
+      "n": 30
+     },
+     "recall_at_5": {
+      "value": 0.9667,
+      "n": 30
+     }
+    },
+    "latency_ms": {
+     "p50": 72.0,
+     "p95": 101
+    },
+    "failures": [
+     {
+      "id": "rag-002",
+      "question": "Who must sign off a waiver of a required limit?",
+      "got": [
+       "credit-assessment-procedure:1.0",
+       "meridian-agro-annual-report-2025:1.0",
+       "meridian-agro-annual-report-2025:1.0"
+      ]
+     }
+    ]
+   },
+   "calculation": {
+    "n": 22,
+    "passed": 22,
+    "metrics": {
+     "accuracy": {
+      "value": 1.0,
+      "n": 22
+     }
+    },
+    "latency_ms": {
+     "p50": 77.0,
+     "p95": 87
+    },
+    "failures": []
+   },
+   "hybrid": {
+    "n": 22,
+    "passed": 22,
+    "metrics": {
+     "claims_cited": {
+      "value": 1.0,
+      "n": 22
+     },
+     "rule_status_accuracy": {
+      "value": 1.0,
+      "n": 22
+     },
+     "verification_rejections": {
+      "value": 0.0,
+      "n": 22
+     },
+     "workflow_correct": {
+      "value": 1.0,
+      "n": 22
+     }
+    },
+    "latency_ms": {
+     "p50": 101.5,
+     "p95": 122
+    },
+    "failures": []
+   },
+   "temporal": {
+    "n": 22,
+    "passed": 22,
+    "metrics": {
+     "accuracy": {
+      "value": 1.0,
+      "n": 22
+     }
+    },
+    "latency_ms": {
+     "p50": 70.0,
+     "p95": 89
+    },
+    "failures": []
+   },
+   "reliability": {
+    "n": 22,
+    "passed": 22,
+    "metrics": {
+     "abstention_recall": {
+      "value": 1.0,
+      "n": 5
+     },
+     "conflict_detection": {
+      "value": 1.0,
+      "n": 17
+     }
+    },
+    "latency_ms": {
+     "p50": 97.5,
+     "p95": 120
+    },
+    "failures": []
+   }
+  }
+ },
+ "tokens": {
+  "input": 0,
+  "output": 0
+ },
+ "heldout_first_run": {
+  "sql": "11/30",
+  "rag": "29/30",
+  "calculation": "22/22",
+  "hybrid": "22/22",
+  "temporal": "22/22",
+  "reliability": "5/22"
+ }
+}

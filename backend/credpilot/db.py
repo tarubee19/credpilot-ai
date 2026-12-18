@@ -118,6 +118,8 @@ def ensure_reader_role(org_id: int) -> None:
         c.exec_driver_sql(
             f"{verb} role {role} with login password '{password}' nosuperuser nocreatedb nocreaterole noinherit")
         c.exec_driver_sql(f"alter role {role} set default_transaction_read_only = on")
+        c.exec_driver_sql(f"alter role {role} set statement_timeout = {int(get_settings().sql_timeout_ms)}")
+        c.exec_driver_sql(f"alter role {role} connection limit 10")
         c.exec_driver_sql(f"grant usage on schema analytics to {role}")
         c.exec_driver_sql(f"grant select on all tables in schema analytics to {role}")
         c.execute(text("insert into public.role_orgs(role_name, org_id) values (:r, :o) "

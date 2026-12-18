@@ -8,7 +8,7 @@ from ..models import Document, DocumentVersion, PolicyRule
 
 
 def _label(v: DocumentVersion) -> dict:
-    iso = lambda d: d.isoformat() if d else None  # noqa: E731
+    iso = lambda d: d.isoformat() if d else None
     return {"version_id": v.id, "doc_key": v.document.doc_key, "doc_type": v.document.doc_type,
             "title": v.document.title, "version": v.version_label, "status": v.approval_status,
             "effective_from": iso(v.effective_from), "effective_to": iso(v.effective_to),
@@ -83,7 +83,7 @@ def resolve(db: Session, org_id: int, day: date) -> dict:
 
     everything = [*base_items, *versions(db, org_id, "policy_amendment")]
     approved = [v for v in everything if v.approval_status == "approved"]
-    latest = lambda items, key: _label(max(items, key=key)) if items else None  # noqa: E731
+    latest = lambda items, key: _label(max(items, key=key)) if items else None
     used = {v.id for v in [*base, *amendments]}
     return {
         "as_of": day.isoformat(),

@@ -40,11 +40,10 @@ def seeded(tmp_path_factory):
         "CREDPILOT_DEMO_PASSWORD": PASSWORD, "CREDPILOT_RATE_LIMIT_PER_MINUTE": "100000",
         "CREDPILOT_JWT_SECRET": "test-secret-" + "x" * 40,
     })
-    from sqlalchemy import select
-
     from credpilot import db as database
     from credpilot.data import load
     from credpilot.models import Company, Organisation, User
+    from sqlalchemy import select
 
     database.reset_caches()
     load.migrate()
@@ -72,9 +71,8 @@ def ask(seeded):
 
 @pytest.fixture(scope="session")
 def client(seeded):
-    from fastapi.testclient import TestClient
-
     from credpilot.api import main
+    from fastapi.testclient import TestClient
 
     with TestClient(main.app) as c:
         yield c

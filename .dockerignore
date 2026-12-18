@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+.venv
+.tools
+var
+data/raw
+credpilot-ai
+**/node_modules
+**/__pycache__
+frontend/dist
+docs/screenshots

@@ -23,8 +23,20 @@ from ..db import LINE_ITEMS
 from ..documents.ingest import DOC_TYPES, IngestError, ingest
 from ..finance import calc
 from ..llm import provider as llm
-from ..models import (AgentTask, AuditEvent, Chunk, Company, CreditAssessment, Document, DocumentVersion,
-                      FinancialStatement, Loan, PolicyRule, User, Workflow)
+from ..models import (
+    AgentTask,
+    AuditEvent,
+    Chunk,
+    Company,
+    CreditAssessment,
+    Document,
+    DocumentVersion,
+    FinancialStatement,
+    Loan,
+    PolicyRule,
+    User,
+    Workflow,
+)
 from ..policy import temporal
 from ..security import ROLES, audit, issue_token, read_token, verify_password
 

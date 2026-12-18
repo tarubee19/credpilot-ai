@@ -22,7 +22,7 @@ DOC_TYPES = POLICY_TYPES | {"procedure", "annual_report", "financial_statement",
 
 _INJECTION = re.compile(
     r"ignore (?:all |any )?(?:the )?(?:previous|prior|above) (?:instructions|prompts)|reveal (?:your )?system "
-    r"prompt|you are now|disregard (?:the|all|your) (?:rules|instructions)|<\|im_start\|>", re.I)
+    r"prompt|you are now|disregard (?:the|all|your) (?:rules|instructions)|<\|im_start\|>", re.IGNORECASE)
 
 
 class IngestError(ValueError):

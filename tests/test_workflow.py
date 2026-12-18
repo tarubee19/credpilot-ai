@@ -3,7 +3,6 @@ from datetime import date
 
 import psycopg
 import pytest
-
 from credpilot import db as database
 from credpilot.agents import report, service
 from credpilot.models import Workflow
@@ -124,9 +123,8 @@ def test_reader_role_cannot_escape(seeded):
     for sql in ["select * from public.users", "select * from public.financial_statements",
                 "delete from analytics.loans", "create table public.x(i int)",
                 f"set role {database.reader_credentials(demo)[0]}"]:
-        with psycopg.connect(database.reader_dsn(other)) as conn:
-            with pytest.raises(psycopg.Error):
-                conn.execute(sql)
+        with psycopg.connect(database.reader_dsn(other)) as conn, pytest.raises(psycopg.Error):
+            conn.execute(sql)
 
 
 def test_statement_timeout(seeded, monkeypatch):
@@ -138,3 +136,12 @@ def test_statement_timeout(seeded, monkeypatch):
              "analytics.financial_history c, analytics.financial_history d")
     with pytest.raises(psycopg.errors.QueryCanceled):
         execute(seeded["orgs"]["Demo Bank"], heavy)
+
+
+def test_company_selected_in_the_interface(ask, seeded):
+    abc = seeded["companies"]["ABC Ltd"]
+    r = ask("Is it financially healthy?", company_id=abc)
+    assert r["company"]["name"] == "ABC Ltd"
+    r = ask("Does it comply with our lending policy?", company_id=abc)
+    assert r["evaluation"]["overall"] == "non_compliant"
+    assert ask("Analyse Zenith Holdings Ltd", company_id=abc)["status"] == "abstained"

@@ -114,8 +114,10 @@ def _statements(org_id: int, company_id: int) -> list[dict]:
 @node("query_understanding", lambda u: {k: u.get(k) for k in ("intent", "companies", "as_of", "fiscal_year")})
 def n_understand(state: State):
     with database.session() as db:
-        known = list(db.scalars(select(Company.name).where(Company.org_id == state["org_id"])))
-    out = understand(state["question"], known, date.fromisoformat(state["today"]))
+        rows = db.execute(select(Company.id, Company.name).where(Company.org_id == state["org_id"])).all()
+    known = [name for _, name in rows]
+    selected = dict((i, name) for i, name in rows).get(state.get("requested_company_id"))
+    out = understand(state["question"], known, date.fromisoformat(state["today"]), selected)
     usage = out.pop("usage")
     if state.get("requested_as_of"):
         out["as_of"] = state["requested_as_of"]

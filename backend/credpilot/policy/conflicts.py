@@ -9,7 +9,7 @@ from ..finance.calc import to_decimal
 from ..models import Chunk, Document, DocumentVersion
 
 FIGURE = re.compile(r"Fiscal year (20\d\d) (revenue|net income|total debt|total equity):\s*(-?[\d,]+(?:\.\d+)?)",
-                    re.I)
+                    re.IGNORECASE)
 TOLERANCE = Decimal("0.005")
 
 

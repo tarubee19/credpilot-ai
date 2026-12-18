@@ -1,0 +1,348 @@
+{
+ "available": true,
+ "generated_at": "2026-12-18T19:13:42+00:00",
+ "commit": "8610617",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "sql_safety": {
+  "n": 20,
+  "blocked": 20,
+  "not_blocked": []
+ },
+ "splits": {
+  "dev": {
+   "sql": {
+    "n": 70,
+    "passed": 70,
+    "metrics": {
+     "answered": {
+      "value": 1.0,
+      "n": 70
+     },
+     "execution_accuracy": {
+      "value": 1.0,
+      "n": 70
+     },
+     "schema_linking": {
+      "value": 1.0,
+      "n": 70
+     }
+    },
+    "latency_ms": {
+     "p50": 25.0,
+     "p95": 32
+    },
+    "failures": []
+   },
+   "rag": {
+    "n": 70,
+    "passed": 70,
+    "metrics": {
+     "answer_cites_expected_passage": {
+      "value": 0.9857,
+      "n": 70
+     },
+     "answered": {
+      "value": 0.9857,
+      "n": 70
+     },
+     "mrr": {
+      "value": 0.9929,
+      "n": 70
+     },
+     "precision_at_5": {
+      "value": 0.2,
+      "n": 70
+     },
+     "recall_at_5": {
+      "value": 1.0,
+      "n": 70
+     }
+    },
+    "latency_ms": {
+     "p50": 54.0,
+     "p95": 73
+    },
+    "failures": []
+   },
+   "calculation": {
+    "n": 53,
+    "passed": 53,
+    "metrics": {
+     "accuracy": {
+      "value": 1.0,
+      "n": 53
+     }
+    },
+    "latency_ms": {
+     "p50": 58,
+     "p95": 72
+    },
+    "failures": []
+   },
+   "hybrid": {
+    "n": 53,
+    "passed": 53,
+    "metrics": {
+     "claims_cited": {
+      "value": 1.0,
+      "n": 53
+     },
+     "rule_status_accuracy": {
+      "value": 1.0,
+      "n": 53
+     },
+     "verification_rejections": {
+      "value": 0.0,
+      "n": 53
+     },
+     "workflow_correct": {
+      "value": 1.0,
+      "n": 53
+     }
+    },
+    "latency_ms": {
+     "p50": 78,
+     "p95": 89
+    },
+    "failures": []
+   },
+   "temporal": {
+    "n": 53,
+    "passed": 53,
+    "metrics": {
+     "accuracy": {
+      "value": 1.0,
+      "n": 53
+     }
+    },
+    "latency_ms": {
+     "p50": 56,
+     "p95": 70
+    },
+    "failures": []
+   },
+   "reliability": {
+    "n": 53,
+    "passed": 53,
+    "metrics": {
+     "abstention_recall": {
+      "value": 1.0,
+      "n": 23
+     },
+     "conflict_detection": {
+      "value": 1.0,
+      "n": 30
+     }
+    },
+    "latency_ms": {
+     "p50": 77,
+     "p95": 93
+    },
+    "failures": []
+   }
+  },
+  "heldout": {
+   "sql": {
+    "n": 30,
+    "passed": 11,
+    "metrics": {
+     "answered": {
+      "value": 0.7333,
+      "n": 30
+     },
+     "execution_accuracy": {
+      "value": 0.3667,
+      "n": 30
+     },
+     "schema_linking": {
+      "value": 0.7333,
+      "n": 30
+     }
+    },
+    "latency_ms": {
+     "p50": 26.0,
+     "p95": 33
+    },
+    "failures": [
+     {
+      "id": "sql-002",
+      "question": "How much total equity did Delta Retail Group report for FY2023?",
+      "got": "SELECT company_name, fiscal_year, total_equity AS total_equity FROM analytics.financials WHERE company_name IN ('Delta Retail Group') AND industry = 'Retail' AND fiscal_year = (SELECT MAX(fiscal_year) FROM analytics.financials) ORDER BY company_name LIMIT 200"
+     },
+     {
+      "id": "sql-005",
+      "question": "How much total assets did ABC Ltd report for FY2024?",
+      "got": "SELECT company_name, fiscal_year, total_assets AS total_assets FROM analytics.financials WHERE company_name IN ('ABC Ltd') AND fiscal_year = (SELECT MAX(fiscal_year) FROM analytics.financials) ORDER BY company_name LIMIT 200"
+     },
+     {
+      "id": "sql-008",
+      "question": "How much current liabilities did Ironclad Metals report for FY2021?",
+      "got": "SELECT company_name, fiscal_year, current_liabilities AS current_liabilities FROM analytics.financials WHERE company_name IN ('Ironclad Metals') AND fiscal_year = (SELECT MAX(fiscal_year) FROM analytics.financials) ORDER BY company_name LIMIT 200"
+     },
+     {
+      "id": "sql-012",
+      "question": "How much total equity did Northwind Hospitality report for FY2022?",
+      "got": "SELECT company_name, fiscal_year, total_equity AS total_equity FROM analytics.financials WHERE company_name IN ('Northwind Hospitality') AND industry = 'Hospitality' AND fiscal_year = (SELECT MAX(fiscal_year) FROM analytics.financials) ORDER BY company_name LIMIT 200"
+     },
+     {
+      "id": "sql-015",
+      "question": "How much current liabilities did Fjord Marine report for FY2023?",
+      "got": "SELECT company_name, fiscal_year, current_liabilities AS current_liabilities FROM analytics.financials WHERE company_name IN ('Fjord Marine') AND fiscal_year = (SELECT MAX(fiscal_year) FROM analytics.financials) ORDER BY company_name LIMIT 200"
+     }
+    ]
+   },
+   "rag": {
+    "n": 30,
+    "passed": 29,
+    "metrics": {
+     "answer_cites_expected_passage": {
+      "value": 0.5,
+      "n": 30
+     },
+     "answered": {
+      "value": 0.9333,
+      "n": 30
+     },
+     "mrr": {
+      "value": 0.7567,
+      "n": 30
+     },
+     "precision_at_5": {
+      "value": 0.1933,
+      "n": 30
+     },
+     "recall_at_5": {
+      "value": 0.9667,
+      "n": 30
+     }
+    },
+    "latency_ms": {
+     "p50": 60.5,
+     "p95": 84
+    },
+    "failures": [
+     {
+      "id": "rag-002",
+      "question": "Who must sign off a waiver of a required limit?",
+      "got": [
+       "credit-assessment-procedure:1.0",
+       "meridian-agro-annual-report-2025:1.0",
+       "meridian-agro-annual-report-2025:1.0"
+      ]
+     }
+    ]
+   },
+   "calculation": {
+    "n": 22,
+    "passed": 22,
+    "metrics": {
+     "accuracy": {
+      "value": 1.0,
+      "n": 22
+     }
+    },
+    "latency_ms": {
+     "p50": 57.5,
+     "p95": 62
+    },
+    "failures": []
+   },
+   "hybrid": {
+    "n": 22,
+    "passed": 22,
+    "metrics": {
+     "claims_cited": {
+      "value": 1.0,
+      "n": 22
+     },
+     "rule_status_accuracy": {
+      "value": 1.0,
+      "n": 22
+     },
+     "verification_rejections": {
+      "value": 0.0,
+      "n": 22
+     },
+     "workflow_correct": {
+      "value": 1.0,
+      "n": 22
+     }
+    },
+    "latency_ms": {
+     "p50": 79.5,
+     "p95": 89
+    },
+    "failures": []
+   },
+   "temporal": {
+    "n": 22,
+    "passed": 22,
+    "metrics": {
+     "accuracy": {
+      "value": 1.0,
+      "n": 22
+     }
+    },
+    "latency_ms": {
+     "p50": 54.0,
+     "p95": 74
+    },
+    "failures": []
+   },
+   "reliability": {
+    "n": 22,
+    "passed": 5,
+    "metrics": {
+     "abstention_recall": {
+      "value": 1.0,
+      "n": 5
+     },
+     "conflict_detection": {
+      "value": 0.0,
+      "n": 17
+     }
+    },
+    "latency_ms": {
+     "p50": 43.5,
+     "p95": 54
+    },
+    "failures": [
+     {
+      "id": "reliability-005",
+      "question": "Check Granite Builders against the lending rules and flag data problems.",
+      "got": []
+     },
+     {
+      "id": "reliability-008",
+      "question": "Check Granite Builders against the lending rules and flag data problems.",
+      "got": []
+     },
+     {
+      "id": "reliability-012",
+      "question": "Check Granite Builders against the lending rules and flag data problems.",
+      "got": []
+     },
+     {
+      "id": "reliability-018",
+      "question": "Check Lumen Devices against the lending rules and flag data problems.",
+      "got": []
+     },
+     {
+      "id": "reliability-022",
+      "question": "Check Birchwood Foods against the lending rules and flag data problems.",
+      "got": []
+     }
+    ]
+   }
+  }
+ },
+ "tokens": {
+  "input": 0,
+  "output": 0
+ }
+}

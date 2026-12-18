@@ -48,7 +48,7 @@ def pdf(title: str, sections: list[tuple[str, list[str]]]) -> bytes:
 
 def policy_document(spec: dict) -> bytes:
     rules = {r[0]: syn.rule_sentence(*r) for r in spec["rules"]}
-    pick = lambda *names: [rules[n] for n in names if n in rules]  # noqa: E731
+    pick = lambda *names: [rules[n] for n in names if n in rules]
     sections = [("1. Purpose and status", [
         DISCLAIMER,
         f"Document version {spec['version']}. This version takes effect on {spec['from'].isoformat()}."])]

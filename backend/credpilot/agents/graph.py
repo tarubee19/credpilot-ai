@@ -355,6 +355,4 @@ def get_graph():
     pool = ConnectionPool(database.libpq_url(), min_size=1, max_size=8, open=True,
                           kwargs={"autocommit": True, "row_factory": dict_row, "prepare_threshold": 0})
     atexit.register(pool.close)
-    saver = PostgresSaver(pool)
-    saver.setup()
-    return build_graph(saver)
+    return build_graph(PostgresSaver(pool))  # tables are created by `migrate`

@@ -9,7 +9,7 @@ from ..db import VIEWS
 _ALLOWED_FUNCS = (
     exp.Sum, exp.Avg, exp.Min, exp.Max, exp.Count, exp.Round, exp.Abs, exp.Coalesce, exp.Nullif, exp.Cast,
     exp.Lag, exp.Lead, exp.RowNumber, exp.FirstValue, exp.LastValue, exp.Upper, exp.Lower, exp.Extract,
-    exp.Case, exp.If, exp.TimestampTrunc, exp.DateTrunc, exp.Greatest, exp.Least, exp.Exists,
+    exp.Case, exp.Rank, exp.DenseRank, exp.If, exp.TimestampTrunc, exp.DateTrunc, exp.Greatest, exp.Least, exp.Exists,
 )
 _ALLOWED_ANON = {"rank", "dense_rank"}
 _FORBIDDEN = (exp.Insert, exp.Update, exp.Delete, exp.Drop, exp.Create, exp.Alter, exp.Command, exp.Merge,

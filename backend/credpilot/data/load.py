@@ -4,6 +4,7 @@ import secrets
 
 from alembic import command
 from alembic.config import Config
+from langgraph.checkpoint.postgres import PostgresSaver
 from sqlalchemy import func, select, text
 
 from .. import db as database
@@ -20,6 +21,10 @@ def migrate() -> None:
     cfg = Config(str(ROOT / "alembic.ini"))
     cfg.set_main_option("script_location", str(ROOT / "migrations"))
     command.upgrade(cfg, "head")
+    # LangGraph's checkpoint tables. setup() builds indexes CONCURRENTLY, which would deadlock
+    # against an open request transaction, so it belongs here and never in a request.
+    with PostgresSaver.from_conn_string(database.libpq_url()) as saver:
+        saver.setup()
 
 
 def demo_password() -> str:

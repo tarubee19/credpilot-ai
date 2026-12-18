@@ -251,9 +251,10 @@ def verify(db: Session, org_id: int, state: dict) -> dict:
                 if kind == "policy" and state["intent"] != "policy_change" and not covers(version, as_of):
                     return "cited policy version does not apply on the date"
             elif cite["type"] == "calculation":
-                fresh = calc.calculate_all(statements, cite["fiscal_year"], [cite["metric"]])[0]
+                current = [s for s in statements if s["is_current"]]
+                fresh = next(iter(calc.calculate_all(current, cite["fiscal_year"], [cite["metric"]])), None)
                 stated = next((x for x in state["calculations"] if x["metric"] == cite["metric"]), None)
-                if fresh.status != "ok" or stated is None or str(fresh.value) != stated["value"]:
+                if fresh is None or fresh.status != "ok" or stated is None or str(fresh.value) != stated["value"]:
                     return "calculation does not reproduce"
         if kind == "policy" and state.get("evaluation") and "status" in claim["check"]:
             finding = next(f for f in state["evaluation"]["findings"]

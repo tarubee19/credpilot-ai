@@ -47,16 +47,16 @@ def _spec(key, type_, title, version, start, end, published, approved, status, s
 
 
 _LP = ("commercial-lending-policy", "lending_policy", "Commercial Lending Policy")
-_AM = ("lending-policy-amendment", "policy_amendment")
+_AM = ("lending-policy-amendment", "policy_amendment", "Commercial Lending Policy Amendment")
 
 POLICY_SPEC = [
     _spec(*_LP, "1.0", date(2021, 1, 1), date(2023, 12, 31), date(2020, 11, 15), date(2020, 12, 10),
           "approved", None, _V1),
     _spec(*_LP, "2.0", date(2024, 1, 1), None, date(2023, 10, 2), date(2023, 11, 20),
           "approved", "1.0", _V2),
-    _spec(*_AM, "Amendment A1 to the Commercial Lending Policy", "A1", date(2025, 7, 1), None,
+    _spec(*_AM, "A1", date(2025, 7, 1), None,
           date(2025, 5, 5), date(2025, 6, 12), "approved", None, [("debt_to_equity", "<=", 2.50, "hard")]),
-    _spec(*_AM, "Amendment A2 to the Commercial Lending Policy", "A2", date(2027, 4, 1), None,
+    _spec(*_AM, "A2", date(2027, 4, 1), None,
           date(2026, 9, 1), date(2026, 10, 15), "approved", None,
           [("interest_coverage", ">=", 3.00, "hard")]),
     _spec(*_LP, "3.0-draft", date(2026, 1, 1), None, date(2026, 11, 30), None, "draft", "2.0",

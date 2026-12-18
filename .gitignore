@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+# local tooling and runtime state
+.venv/
+.tools/
+var/
+data/raw/
+data/generated/
+# nested empty clone of the same repo (left untouched)
+/credpilot-ai/
+# python / node
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.ruff_cache/
+*.egg-info/
+node_modules/
+frontend/dist/

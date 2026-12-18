@@ -1,0 +1,79 @@
+# Evaluation
+
+All numbers below were measured on 2026-12-19 on one Windows laptop. Raw files are in
+`evaluation/results/`. **No language model was used.**
+
+## Method
+
+`evaluation/generate_benchmark.py` creates 500 cases (SQL 100, retrieval/QA 100, calculation 75, hybrid 75,
+temporal 75, conflict/abstention 75). Ground truth is computed from the generator's records with separate
+arithmetic and policy logic. 350 are `dev`, 150 `heldout`; held-out questions use different wording.
+
+**Read with care:** one author wrote the data, the offline parser and the questions. High dev scores show the
+system has not regressed; they are not evidence that it handles arbitrary questions. The calculation,
+temporal and hybrid cases test deterministic logic against a second implementation by the same author.
+
+## Held-out, first run (the only unseen measurement)
+
+| Category | Passed |
+|---|---|
+| SQL | **11/30** |
+| Retrieval | 29/30 |
+| Calculation | 22/22 |
+| Hybrid | 22/22 |
+| Temporal | 22/22 |
+| Conflict and abstention | **5/22** |
+
+Two causes were plain bugs: "FY2023" was not read as 2023, and "check X against the lending rules" was not
+recognised as a compliance question. Both were fixed, so **the split is no longer unseen**.
+
+## Current results (after those fixes)
+
+Offline providers (`hash` embeddings, `lexical` reranker):
+
+| Category | dev | held-out (seen) | Notes |
+|---|---|---|---|
+| SQL execution accuracy | 70/70 | 22/30 (73%) | schema linking equals accuracy |
+| Retrieval Recall@5 | 1.00 | 0.97 | MRR 0.99 / 0.76 |
+| Answer cites expected passage | 0.99 | **0.50** | extraction picks the wrong sentence on paraphrases |
+| Calculation accuracy | 53/53 | 22/22 | |
+| Hybrid workflow | 53/53 | 22/22 | per-rule status 1.0; 0 claims rejected |
+| Temporal policy | 53/53 | 22/22 | |
+| Abstention recall / conflict detection | 53/53 | 22/22 | |
+
+Precision@5 is about 0.2 because each question has one relevant passage, so 0.2 is the maximum for most.
+
+With local models (`bge-small-en-v1.5` + `ms-marco-MiniLM-L-6-v2`), the change is in held-out retrieval:
+MRR 0.76 → **0.97**, Recall@5 unchanged at 0.97, cited-passage still 0.50.
+
+## FinQA dev (external, retrieval only)
+
+Rank a report page's sentences and table rows; compare with the annotated supporting facts.
+
+| Providers | n | Recall@3 | Recall@5 | MRR |
+|---|---|---|---|---|
+| offline | 883 | 0.716 | 0.820 | 0.756 |
+| offline | 200 (seeded sample) | 0.705 | 0.811 | 0.759 |
+| local models | same 200 | 0.732 | 0.843 | 0.806 |
+
+This does not measure question answering.
+
+## Safety, latency, cost
+
+- SQL validator: 20/20 attack statements rejected. Separate tests confirm the database role itself refuses
+  writes and other tables, and that the timeout fires.
+- Abstention was measured only on questions that should be refused; the rate of wrong refusals shows up as
+  unanswered SQL and QA cases.
+- Latency p95: under 130 ms offline; about 2 s for document questions and 1 s for assessments with local
+  models on CPU. Single user, small corpus, no load test.
+- Tokens and cost: zero, because no model was called. Unmeasured with a real provider.
+
+## Not measured
+
+Real-LLM accuracy, narrative quality, concurrent load, large corpora, scanned documents, Spider, Spider 2.0,
+ConvFinQA, FinQA answer accuracy.
+
+## Next step worth taking
+
+Set a model key, run `evaluation/run_eval.py --out evaluation/results/llm.json`, and write a fresh held-out
+set by someone other than the implementer.

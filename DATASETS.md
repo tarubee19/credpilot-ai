@@ -1,0 +1,37 @@
+# Datasets and provenance
+
+Licence files were read from each repository on 2026-12-19. Check them again before redistributing anything.
+No third-party dataset is committed to this repository.
+
+| Source | Licence | Used for | Status |
+|---|---|---|---|
+| [SEC EDGAR Company Facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | US government data; fair-access rules (identify yourself, ≤10 requests/s) | Real statements in the database | **Imported** Apple, Walmart, Caterpillar, 5 years each |
+| [FinQA](https://github.com/czyssrs/FinQA) | MIT | External retrieval benchmark (dev split, 883 questions) | **Run** (retrieval only) |
+| [ConvFinQA](https://github.com/czyssrs/ConvFinQA) | MIT | Multi-turn QA | Not used: needs a language model and multi-turn support |
+| [Spider](https://github.com/taoyds/spider) | Apache-2.0 (repository; check the data download terms) | Text-to-SQL | Not used: needs a language model |
+| [Spider 2.0](https://github.com/xlang-ai/Spider2) | MIT (repository) | Enterprise Text-to-SQL | Not used: needs a language model and cloud warehouses for much of it |
+
+FinQA's test split was not downloaded or touched.
+
+## SEC normalisation
+
+Annual (10-K) USD facts only; quarterly durations are excluded. The latest filing wins for a period, so
+restated values replace originals. Values are converted to millions. `total_debt` is the sum of reported
+long-term, current and short-term debt tags and stays empty when none is reported; this is an approximation
+that can differ from a company's own definition. Missing items stay empty. Source facts, tags, accession
+numbers and filing dates are kept in `sec_facts`. Check imported figures against the filing before relying
+on them.
+
+## Synthetic environment (seed 4387)
+
+`backend/credpilot/data/synthetic.py` and `render.py`; regenerate with `credpilot export-data data/generated`.
+
+- 16 companies (14 in "Demo Bank", 2 in "Other Bank" for isolation tests), FY2021–FY2025, 80 statements.
+- Scenarios: growth with falling cash flow, high leverage, declining liquidity, improving profit, negative
+  working capital, missing year and inputs, restatement, conflicting figures, losses.
+- Loans and past review records.
+- Policies 1.0, 2.0, amendments A1 and A2 (future-dated), an unapproved 3.0 draft, conflicting risk
+  guidelines, a procedure, annual reports, loan agreements, a CSV extract and a memo containing a prompt
+  injection.
+
+The documents are short and uniform. They test mechanics, not the difficulty of real filings.

@@ -3,6 +3,10 @@
 Snapshot: 2026-12-19, commit `8ae2ca3`. An earlier narrative report is in
 [FINAL_IMPLEMENTATION_REPORT.md](../FINAL_IMPLEMENTATION_REPORT.md).
 
+Checks re-run on 19 December after the documentation work (`scripts/ci_local.py`): 160 passed, the live test
+skipped, Ruff and mypy clean, 15/15 end-to-end scenarios, frontend lint, build and audit, benchmark files
+reproduced, secret scan clean.
+
 ## Inventory
 
 ### 1. Implemented and tested

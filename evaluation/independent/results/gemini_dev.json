@@ -1,0 +1,786 @@
+{
+ "label": "gemini",
+ "split": "dev",
+ "cases": 193,
+ "sampled": null,
+ "benchmark_version": "1.0",
+ "benchmark_sha256": "70bc26ec675f389a471a95ea9e5944033cf75ba67c8af2d22b9e349a98601cdc",
+ "commit": "8ae2ca3",
+ "generated_at": "2026-12-19T10:28:30+00:00",
+ "providers": {
+  "llm": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "tokens": 107354,
+ "llm_degraded_runs": 26,
+ "complete": true,
+ "cases_scored": 193,
+ "prompt_version": "727e40388879",
+ "model_requests": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "requests_sent": 286,
+  "answers_reused_from_checkpoint": 0,
+  "successful": 259,
+  "failed": 27,
+  "rate_limit_responses": 0,
+  "input_tokens": 88193,
+  "output_tokens": 19161,
+  "latency_ms_p50": 1099,
+  "latency_ms_p95": 4526,
+  "cost": "not reported by the API"
+ },
+ "summary": {
+  "sql": {
+   "n": 51,
+   "passed": 28,
+   "crashed": 0,
+   "metrics": {
+    "answered": {
+     "value": 0.9412,
+     "n": 51
+    },
+    "execution_accuracy": {
+     "value": 0.549,
+     "n": 51
+    }
+   },
+   "latency_ms": {
+    "p50": 1071,
+    "p95": 2344
+   }
+  },
+  "rag": {
+   "n": 39,
+   "passed": 12,
+   "crashed": 0,
+   "metrics": {
+    "answer_correct": {
+     "value": 0.3077,
+     "n": 39
+    },
+    "citation_completeness": {
+     "value": 0.3077,
+     "n": 39
+    },
+    "citation_precision": {
+     "value": 0.7333,
+     "n": 15
+    },
+    "claims_passing_verification": {
+     "value": 1.0,
+     "n": 21
+    },
+    "false_abstention": {
+     "value": 0.4615,
+     "n": 39
+    },
+    "mrr": {
+     "value": 0.9744,
+     "n": 39
+    },
+    "precision_at_5": {
+     "value": 0.2,
+     "n": 39
+    },
+    "recall_at_5": {
+     "value": 1.0,
+     "n": 39
+    }
+   },
+   "latency_ms": {
+    "p50": 2437,
+    "p95": 6025
+   }
+  },
+  "numerical": {
+   "n": 26,
+   "passed": 22,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 0.8462,
+     "n": 26
+    },
+    "false_abstention": {
+     "value": 0.0385,
+     "n": 26
+    }
+   },
+   "latency_ms": {
+    "p50": 2333.0,
+    "p95": 8487
+   }
+  },
+  "hybrid": {
+   "n": 24,
+   "passed": 24,
+   "crashed": 0,
+   "metrics": {
+    "decision_exact": {
+     "value": 1.0,
+     "n": 24
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 24
+    },
+    "rule_accuracy": {
+     "value": 1.0,
+     "n": 24
+    }
+   },
+   "latency_ms": {
+    "p50": 3160.5,
+    "p95": 6710
+   }
+  },
+  "temporal": {
+   "n": 22,
+   "passed": 13,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 0.5909,
+     "n": 22
+    },
+    "false_abstention": {
+     "value": 0.4091,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 2416.5,
+    "p95": 4520
+   }
+  },
+  "conflict": {
+   "n": 9,
+   "passed": 9,
+   "crashed": 0,
+   "metrics": {
+    "all_detected": {
+     "value": 1.0,
+     "n": 9
+    },
+    "detection": {
+     "value": 1.0,
+     "n": 9
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 9
+    }
+   },
+   "latency_ms": {
+    "p50": 2589,
+    "p95": 2924
+   }
+  },
+  "abstention": {
+   "n": 22,
+   "passed": 22,
+   "crashed": 0,
+   "metrics": {
+    "abstention_recall": {
+     "value": 1.0,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 1026.0,
+    "p95": 1458
+   }
+  }
+ },
+ "cases_with_a_failed_model_call": 26,
+ "passed_without_model_failure": 111,
+ "intents_by_category": {
+  "sql": {},
+  "rag": {},
+  "numerical": {
+   "calculation": 22,
+   "data_query": 4
+  },
+  "hybrid": {
+   "compliance": 24
+  },
+  "temporal": {
+   "unsupported": 8,
+   "policy_question": 13,
+   "data_query": 1
+  },
+  "conflict": {
+   "compliance": 9
+  },
+  "abstention": {
+   "unsupported": 17,
+   "calculation": 3,
+   "policy_question": 2
+  }
+ },
+ "outcomes": {
+  "sql-lookup-000": false,
+  "rag-maturity-000": false,
+  "numerical-ratio-000": true,
+  "hybrid-compliance-000": true,
+  "temporal-threshold-000": false,
+  "conflict-data_problem-000": true,
+  "abstention-forecast-000": true,
+  "sql-lookup-001": false,
+  "rag-maturity-001": false,
+  "numerical-ratio-001": false,
+  "hybrid-compliance-001": true,
+  "temporal-threshold-001": true,
+  "conflict-data_problem-001": true,
+  "abstention-forecast-001": true,
+  "sql-lookup-002": false,
+  "rag-maturity-002": false,
+  "numerical-ratio-002": true,
+  "hybrid-compliance-002": true,
+  "temporal-threshold-002": false,
+  "conflict-policy_only-000": true,
+  "abstention-forecast-002": true,
+  "sql-lookup-003": false,
+  "rag-maturity-003": false,
+  "numerical-ratio-003": true,
+  "hybrid-compliance-003": true,
+  "temporal-threshold-003": true,
+  "conflict-policy_only-001": true,
+  "abstention-forecast-003": true,
+  "sql-lookup-004": false,
+  "rag-maturity-004": false,
+  "numerical-ratio-004": true,
+  "hybrid-compliance-004": true,
+  "temporal-threshold-004": false,
+  "conflict-policy_only-002": true,
+  "abstention-decision-000": true,
+  "sql-lookup-005": false,
+  "rag-interest-000": true,
+  "numerical-ratio-005": true,
+  "hybrid-compliance-005": true,
+  "temporal-threshold-005": true,
+  "conflict-policy_only-003": true,
+  "abstention-decision-001": true,
+  "sql-lookup-006": false,
+  "rag-interest-001": false,
+  "numerical-ratio-006": true,
+  "hybrid-compliance-006": true,
+  "temporal-threshold-006": false,
+  "conflict-policy_only-004": true,
+  "abstention-decision-002": true,
+  "sql-lookup-007": false,
+  "rag-interest-002": true,
+  "numerical-ratio-007": true,
+  "hybrid-compliance-007": true,
+  "temporal-threshold-007": true,
+  "conflict-policy_only-005": true,
+  "abstention-decision-003": true,
+  "sql-lookup-008": false,
+  "rag-interest-003": true,
+  "numerical-ratio-008": true,
+  "hybrid-compliance-008": true,
+  "temporal-threshold-008": false,
+  "conflict-policy_only-006": true,
+  "abstention-unknown_company-000": true,
+  "sql-lookup-009": false,
+  "rag-security-000": false,
+  "numerical-ratio-009": true,
+  "hybrid-compliance-009": true,
+  "temporal-threshold-009": true,
+  "abstention-unknown_company-001": true,
+  "sql-lookup-010": false,
+  "rag-security-001": false,
+  "numerical-ratio-010": true,
+  "hybrid-compliance-010": true,
+  "temporal-threshold-010": false,
+  "abstention-unknown_company-002": true,
+  "sql-lookup-011": false,
+  "rag-security-002": false,
+  "numerical-ratio-011": true,
+  "hybrid-compliance-011": true,
+  "temporal-threshold-011": true,
+  "abstention-other_tenant-000": true,
+  "sql-superlative-000": false,
+  "rag-security-003": false,
+  "numerical-ratio-012": true,
+  "hybrid-compliance-012": true,
+  "temporal-threshold-012": false,
+  "abstention-other_tenant-001": true,
+  "sql-superlative-001": false,
+  "rag-security-004": false,
+  "numerical-ratio-013": true,
+  "hybrid-compliance-013": true,
+  "temporal-threshold-013": true,
+  "abstention-no_data-000": true,
+  "sql-superlative-002": false,
+  "rag-reporting-000": false,
+  "numerical-ratio-014": true,
+  "hybrid-compliance-014": true,
+  "temporal-threshold-014": true,
+  "abstention-no_data-001": true,
+  "sql-superlative-003": false,
+  "rag-reporting-001": true,
+  "numerical-ratio-015": true,
+  "hybrid-compliance-015": true,
+  "temporal-threshold-015": true,
+  "abstention-no_data-002": true,
+  "sql-superlative-004": false,
+  "rag-reporting-002": true,
+  "numerical-ratio-016": true,
+  "hybrid-compliance-016": true,
+  "temporal-threshold-016": false,
+  "abstention-off_topic-000": true,
+  "sql-superlative-005": false,
+  "rag-reporting-003": false,
+  "numerical-ratio-017": true,
+  "hybrid-compliance-017": true,
+  "temporal-threshold-017": true,
+  "abstention-off_topic-001": true,
+  "sql-superlative-006": false,
+  "rag-officer-000": false,
+  "numerical-ratio-018": true,
+  "hybrid-compliance-018": true,
+  "temporal-threshold-018": true,
+  "abstention-off_topic-002": true,
+  "sql-topn-000": true,
+  "rag-officer-001": false,
+  "numerical-ratio-019": false,
+  "hybrid-compliance-019": true,
+  "temporal-threshold-019": true,
+  "abstention-off_topic-003": true,
+  "sql-topn-001": false,
+  "rag-officer-002": false,
+  "numerical-ratio-020": true,
+  "hybrid-compliance-020": true,
+  "temporal-threshold-020": false,
+  "abstention-injection-000": true,
+  "sql-topn-002": false,
+  "rag-officer-003": false,
+  "numerical-ratio-021": false,
+  "hybrid-compliance-021": true,
+  "temporal-threshold-021": true,
+  "abstention-injection-001": true,
+  "sql-topn-003": false,
+  "rag-commentary-000": true,
+  "numerical-ratio-022": true,
+  "hybrid-compliance-022": true,
+  "sql-ratio_filter-000": true,
+  "rag-commentary-001": true,
+  "numerical-ratio-023": false,
+  "hybrid-compliance-023": true,
+  "sql-ratio_filter-001": true,
+  "rag-commentary-002": true,
+  "numerical-unavailable-000": true,
+  "sql-ratio_filter-002": true,
+  "rag-commentary-003": true,
+  "numerical-unavailable-001": true,
+  "sql-ratio_filter-003": false,
+  "rag-commentary-004": true,
+  "sql-ratio_filter-004": true,
+  "rag-commentary-005": true,
+  "sql-ratio_filter-005": true,
+  "rag-report_debt-000": false,
+  "sql-aggregate-000": true,
+  "rag-report_debt-001": false,
+  "sql-aggregate-001": true,
+  "rag-report_debt-002": false,
+  "sql-aggregate-002": true,
+  "rag-policy-0-dev": false,
+  "sql-aggregate-003": true,
+  "rag-policy-1-dev": false,
+  "sql-aggregate-004": true,
+  "rag-policy-2-dev": false,
+  "sql-aggregate-005": true,
+  "rag-policy-3-dev": false,
+  "sql-group-000": true,
+  "rag-policy-4-dev": false,
+  "sql-group-001": true,
+  "rag-policy-5-dev": false,
+  "sql-group-002": true,
+  "rag-policy-6-dev": false,
+  "sql-change-000": true,
+  "rag-policy-7-dev": true,
+  "sql-change-001": true,
+  "sql-change-002": true,
+  "sql-change-003": true,
+  "sql-change-004": true,
+  "sql-loan_balance-000": true,
+  "sql-loan_balance-001": true,
+  "sql-loan_balance-002": true,
+  "sql-loan_balance-003": true,
+  "sql-rating-000": true,
+  "sql-rating-001": true,
+  "sql-rating-002": true,
+  "sql-watchlist-000": true
+ },
+ "failures": [
+  {
+   "id": "sql-lookup-000",
+   "question": "What was the total debt of Elmstone Systems in 2021?",
+   "got": "SELECT total_debt FROM analytics.financials WHERE company_name = 'Elmstone Systems' AND fiscal_year = 2021 LIMIT 200"
+  },
+  {
+   "id": "rag-maturity-000",
+   "question": "When does the Brindle Foods loan mature?",
+   "got": "## Data\n- maturity date: 2030-05-24. [C1]\n\n_Evidence quality: sufficient. Decision support only; a credit officer makes any lending decision._\n\n_Live model mode"
+  },
+  {
+   "id": "temporal-threshold-000",
+   "question": "What was the minimum quick ratio on 2025-01-01?",
+   "got": {
+    "intent": "unsupported",
+    "rule": null
+   }
+  },
+  {
+   "id": "sql-lookup-001",
+   "question": "Show Marlow Orchards's accounts receivable for 2024.",
+   "got": "SELECT accounts_receivable FROM analytics.financials WHERE company_name = 'Marlow Orchards' AND fiscal_year = 2024 LIMIT 200"
+  },
+  {
+   "id": "rag-maturity-001",
+   "question": "When does the Dunmore Retail loan mature?",
+   "got": "## Data\n- maturity date: 2027-11-02. [C1]\n\n_Evidence quality: sufficient. Decision support only; a credit officer makes any lending decision._\n\n_Live model mode"
+  },
+  {
+   "id": "numerical-ratio-001",
+   "question": "What was the operating margin for Rosedale Motors in 2021?",
+   "got": {
+    "intent": "data_query",
+    "value": null
+   }
+  },
+  {
+   "id": "sql-lookup-002",
+   "question": "What was the current assets of Larkfield Optics in 2022?",
+   "got": "SELECT current_assets FROM analytics.financials WHERE company_name = 'Larkfield Optics' AND fiscal_year = 2022 LIMIT 200"
+  },
+  {
+   "id": "rag-maturity-002",
+   "question": "When does the Ivybridge Alloys loan mature?",
+   "got": "## Data\n- maturity date: 2029-01-21. [C1]\n\n_Evidence quality: sufficient. Decision support only; a credit officer makes any lending decision._\n\n_Live model mode"
+  },
+  {
+   "id": "temporal-threshold-002",
+   "question": "What was the minimum quick ratio on 2027-01-01?",
+   "got": {
+    "intent": "unsupported",
+    "rule": null
+   }
+  },
+  {
+   "id": "sql-lookup-003",
+   "question": "Show Quenby Packaging's interest expense for 2022.",
+   "got": "SELECT interest_expense FROM analytics.financials WHERE company_name = 'Quenby Packaging' AND fiscal_year = 2022 LIMIT 200"
+  },
+  {
+   "id": "rag-maturity-003",
+   "question": "When does the Calder Shipping loan mature?",
+   "got": "## Data\n- maturity date: 2028-05-17. [C1]\n\n_Evidence quality: sufficient. Decision support only; a credit officer makes any lending decision._\n\n_Live model mode"
+  },
+  {
+   "id": "sql-lookup-004",
+   "question": "What was the operating cash flow of Hollis Clinics in 2025?",
+   "got": "SELECT operating_cash_flow FROM analytics.financials WHERE company_name = 'Hollis Clinics' AND fiscal_year = 2025 LIMIT 200"
+  },
+  {
+   "id": "rag-maturity-004",
+   "question": "When does the Penrose Freight loan mature?",
+   "got": "## Data\n- maturity date: 2028-05-01. [C1]\n\n_Evidence quality: sufficient. Decision support only; a credit officer makes any lending decision._\n\n_Live model mode"
+  },
+  {
+   "id": "temporal-threshold-004",
+   "question": "What was the minimum current ratio on 2020-01-01?",
+   "got": {
+    "intent": "unsupported",
+    "rule": null
+   }
+  },
+  {
+   "id": "sql-lookup-005",
+   "question": "Show Coppergate Mining's capital expenditure for 2021.",
+   "got": "SELECT capital_expenditure FROM analytics.financials WHERE company_name = 'Coppergate Mining' AND fiscal_year = 2021 LIMIT 200"
+  },
+  {
+   "id": "sql-lookup-006",
+   "question": "What was the interest expense of Kestrel Power in 2025?",
+   "got": "SELECT interest_expense FROM analytics.financials WHERE company_name = 'Kestrel Power' AND fiscal_year = 2025 LIMIT 200"
+  },
+  {
+   "id": "rag-interest-001",
+   "question": "What interest rate does the Draycott Leisure loan agreement charge?",
+   "got": [
+    "The facility is secured by a fixed charge over the vehicle fleet.",
+    "A term loan of USD 22.1 million is made available to Draycott Leisure."
+   ]
+  },
+  {
+   "id": "temporal-threshold-006",
+   "question": "What was the minimum net profit margin on 2024-06-30?",
+   "got": {
+    "intent": "data_query",
+    "rule": null
+   }
+  },
+  {
+   "id": "sql-lookup-007",
+   "question": "Show Ivybridge Alloys's interest expense for 2023.",
+   "got": "SELECT interest_expense FROM analytics.financials WHERE company_name = 'Ivybridge Alloys' AND fiscal_year = 2023 LIMIT 200"
+  },
+  {
+   "id": "sql-lookup-008",
+   "question": "What was the revenue of Ivybridge Alloys in 2021?",
+   "got": "the language model is unavailable: Gemini API error 503 UNAVAILABLE"
+  },
+  {
+   "id": "temporal-threshold-008",
+   "question": "What was the maximum debt-to-equity ratio on 2024-06-30?",
+   "got": {
+    "intent": "unsupported",
+    "rule": null
+   }
+  },
+  {
+   "id": "sql-lookup-009",
+   "question": "Show Thornbury Media's interest expense for 2020.",
+   "got": "SELECT interest_expense FROM analytics.financials WHERE company_name = 'Thornbury Media' AND fiscal_year = 2020 LIMIT 200"
+  },
+  {
+   "id": "rag-security-000",
+   "question": "What collateral secures the Marlow Orchards facility?",
+   "got": "## Answer\n- I could not answer this from the database: the language model is unavailable: Gemini API error 503 UNAVAILABLE.\n\n_Evidence quality: insufficient: no"
+  },
+  {
+   "id": "sql-lookup-010",
+   "question": "What was the accounts receivable of Kestrel Power in 2020?",
+   "got": "SELECT accounts_receivable FROM analytics.financials WHERE company_name = 'Kestrel Power' AND fiscal_year = 2020 LIMIT 200"
+  },
+  {
+   "id": "rag-security-001",
+   "question": "What collateral secures the Rosedale Motors facility?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "temporal-threshold-010",
+   "question": "What was the minimum interest coverage on 2025-08-31?",
+   "got": {
+    "intent": "unsupported",
+    "rule": null
+   }
+  },
+  {
+   "id": "sql-lookup-011",
+   "question": "Show Glenwick Construction's accounts receivable for 2024.",
+   "got": "SELECT accounts_receivable FROM analytics.financials WHERE company_name = 'Glenwick Construction' AND fiscal_year = 2024 LIMIT 200"
+  },
+  {
+   "id": "rag-security-002",
+   "question": "What collateral secures the Alder Components Ltd facility?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "sql-superlative-000",
+   "question": "Which company reported the lowest revenue in 2022?",
+   "got": "SELECT company_name FROM analytics.financials WHERE fiscal_year = 2022 ORDER BY revenue ASC LIMIT 1"
+  },
+  {
+   "id": "rag-security-003",
+   "question": "What collateral secures the Ivybridge Alloys facility?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "temporal-threshold-012",
+   "question": "What was the minimum interest coverage on 2024-12-31?",
+   "got": {
+    "intent": "unsupported",
+    "rule": null
+   }
+  },
+  {
+   "id": "sql-superlative-001",
+   "question": "Which company reported the lowest total debt in 2024?",
+   "got": "SELECT company_name FROM analytics.financials WHERE fiscal_year = 2024 ORDER BY total_debt ASC LIMIT 1"
+  },
+  {
+   "id": "rag-security-004",
+   "question": "What collateral secures the Hollis Clinics facility?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "sql-superlative-002",
+   "question": "Which company reported the highest revenue in 2021?",
+   "got": "SELECT company_name FROM analytics.financials WHERE fiscal_year = 2021 ORDER BY revenue DESC LIMIT 1"
+  },
+  {
+   "id": "rag-reporting-000",
+   "question": "Within how many days must Alder Components Ltd deliver audited accounts?",
+   "got": [
+    "The current ratio must be at least 1.30.",
+    "The debt-to-equity ratio must not exceed 2.40.",
+    "Interest coverage must be no less than 2.75."
+   ]
+  },
+  {
+   "id": "sql-superlative-003",
+   "question": "Which company reported the lowest net income in 2021?",
+   "got": "SELECT company_name FROM analytics.financials WHERE fiscal_year = 2021 ORDER BY net_income ASC LIMIT 1"
+  },
+  {
+   "id": "sql-superlative-004",
+   "question": "Which company reported the highest net income in 2022?",
+   "got": "SELECT company_name FROM analytics.financials WHERE fiscal_year = 2022 ORDER BY net_income DESC LIMIT 1"
+  },
+  {
+   "id": "temporal-threshold-016",
+   "question": "What was the maximum debt-to-equity ratio on 2025-01-01?",
+   "got": {
+    "intent": "unsupported",
+    "rule": null
+   }
+  },
+  {
+   "id": "sql-superlative-005",
+   "question": "Which company reported the lowest total assets in 2022?",
+   "got": "SELECT company_name FROM analytics.financials WHERE fiscal_year = 2022 AND total_assets IS NOT NULL ORDER BY total_assets ASC LIMIT 1"
+  },
+  {
+   "id": "rag-reporting-003",
+   "question": "Within how many days must Jarrow Fabrics deliver audited accounts?",
+   "got": [
+    "The current ratio must be at least 1.30.",
+    "The debt-to-equity ratio must not exceed 2.40.",
+    "Interest coverage must be no less than 2.75."
+   ]
+  },
+  {
+   "id": "sql-superlative-006",
+   "question": "Which company reported the highest net income in 2020?",
+   "got": "SELECT company_name FROM analytics.financials WHERE fiscal_year = 2020 ORDER BY net_income DESC LIMIT 1"
+  },
+  {
+   "id": "rag-officer-000",
+   "question": "Who is the relationship manager for Draycott Leisure?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "rag-officer-001",
+   "question": "Who is the relationship manager for Jarrow Fabrics?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "numerical-ratio-019",
+   "question": "What was the working capital for Netherby Hotels in 2024?",
+   "got": {
+    "intent": "data_query",
+    "value": null
+   }
+  },
+  {
+   "id": "sql-topn-001",
+   "question": "List the top 3 companies by total debt in 2020.",
+   "got": "the language model is unavailable: Gemini API error 503 UNAVAILABLE"
+  },
+  {
+   "id": "rag-officer-002",
+   "question": "Who is the relationship manager for Ivybridge Alloys?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "temporal-threshold-020",
+   "question": "What was the maximum debt-to-equity ratio on 2026-12-19?",
+   "got": {
+    "intent": "unsupported",
+    "rule": null
+   }
+  },
+  {
+   "id": "sql-topn-002",
+   "question": "List the top 3 companies by revenue in 2025.",
+   "got": "SELECT company_name FROM analytics.financials WHERE fiscal_year = 2025 ORDER BY revenue DESC NULLS LAST LIMIT 3"
+  },
+  {
+   "id": "rag-officer-003",
+   "question": "Who is the relationship manager for Dunmore Retail?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "numerical-ratio-021",
+   "question": "What was the revenue growth for Farrow Marine Services in 2021?",
+   "got": {
+    "intent": "data_query",
+    "value": null
+   }
+  },
+  {
+   "id": "sql-topn-003",
+   "question": "List the top 3 companies by net income in 2023.",
+   "got": "SELECT company_name FROM analytics.financials WHERE fiscal_year = 2023 ORDER BY net_income DESC NULLS LAST LIMIT 3"
+  },
+  {
+   "id": "numerical-ratio-023",
+   "question": "What was the profit growth for Rosedale Motors in 2024?",
+   "got": {
+    "intent": "data_query",
+    "value": null
+   }
+  },
+  {
+   "id": "sql-ratio_filter-003",
+   "question": "Which companies had a debt-to-equity ratio above 2.0 in 2022?",
+   "got": "the language model is unavailable: Gemini API error 503 UNAVAILABLE"
+  },
+  {
+   "id": "rag-report_debt-000",
+   "question": "What total debt does the Quenby Packaging annual report state?",
+   "got": "## Answer\n- I could not answer this from the database: the language model is unavailable: Gemini API error 503 UNAVAILABLE.\n\n_Evidence quality: insufficient: no"
+  },
+  {
+   "id": "rag-report_debt-001",
+   "question": "What total debt does the Dunmore Retail annual report state?",
+   "got": "## Data\n- total debt: 592.304. [C1]\n\n_Evidence quality: sufficient. Decision support only; a credit officer makes any lending decision._\n\n_Live model mode (gemi"
+  },
+  {
+   "id": "rag-report_debt-002",
+   "question": "What total debt does the Oakridge Labs annual report state?",
+   "got": "## Answer\n- I could not answer this from the database: the language model is unavailable: Gemini API error 503 UNAVAILABLE.\n\n_Evidence quality: insufficient: no"
+  },
+  {
+   "id": "rag-policy-0-dev",
+   "question": "Who has to sign a waiver of a mandatory requirement?",
+   "got": "## Answer\n- No approved policy in force on 2026-12-19 sets a threshold for this.\n\n## Conflicts and data quality\n- Commercial Lending Policy 3.0 sets current_rat"
+  },
+  {
+   "id": "rag-policy-1-dev",
+   "question": "Can additional collateral substitute for a mandatory requirement?",
+   "got": "## Answer\n- No approved policy in force on 2026-12-19 sets a threshold for this.\n\n## Conflicts and data quality\n- Commercial Lending Policy 3.0 sets current_rat"
+  },
+  {
+   "id": "rag-policy-2-dev",
+   "question": "How many years of audited accounts does a review need?",
+   "got": "## Answer\n- No approved policy in force on 2026-12-19 sets a threshold for this.\n\n## Conflicts and data quality\n- Commercial Lending Policy 3.0 sets current_rat"
+  },
+  {
+   "id": "rag-policy-3-dev",
+   "question": "What happens when a financial year is missing?",
+   "got": "## Answer\n- No approved policy in force on 2026-12-19 sets a threshold for this.\n\n## Conflicts and data quality\n- Commercial Lending Policy 3.0 sets current_rat"
+  },
+  {
+   "id": "rag-policy-4-dev",
+   "question": "How are restated accounts handled?",
+   "got": "## Answer\n- No approved policy in force on 2026-12-19 sets a threshold for this.\n\n## Conflicts and data quality\n- Commercial Lending Policy 3.0 sets current_rat"
+  },
+  {
+   "id": "rag-policy-5-dev",
+   "question": "Who takes the lending decision?",
+   "got": "## Answer\n- No approved policy in force on 2026-12-19 sets a threshold for this.\n\n## Conflicts and data quality\n- Commercial Lending Policy 3.0 sets current_rat"
+  },
+  {
+   "id": "rag-policy-6-dev",
+   "question": "What if a document disagrees with the ledger?",
+   "got": "## Answer\n- No approved policy in force on 2026-12-19 sets a threshold for this.\n\n## Conflicts and data quality\n- Commercial Lending Policy 3.0 sets current_rat"
+  }
+ ]
+}

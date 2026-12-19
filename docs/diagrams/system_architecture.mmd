@@ -1,0 +1,19 @@
+flowchart TB
+  USER["Analyst"]:::human --> UI["React + TypeScript app"]:::det
+  UI -->|JSON over HTTP| API["FastAPI: token, role, organisation, rate limit"]:::det
+  API --> GRAPH["LangGraph workflow"]:::det
+  API --> ING["Document ingestion<br/>parse, OCR, chunk, extract rules"]:::det
+  GRAPH --> ENG
+  subgraph ENG["Deterministic engines"]
+    direction LR
+    SQL["Text-to-SQL<br/>and validator"]:::det ~~~ RAG["Hybrid<br/>retriever"]:::det ~~~ CALC["Decimal<br/>calculations"]:::det ~~~ POL["Policy dates<br/>and conflicts"]:::det ~~~ VER["Claims and<br/>verifier"]:::det
+  end
+  ENG --> PG[("PostgreSQL + pgvector<br/>tables, embeddings, read-only views, checkpoints")]:::store
+  ING --> PG
+  ING --> FILES[("original uploads")]:::store
+  GRAPH -.->|classify, write SQL, summarise| LLM["Optional model<br/>Gemini, Anthropic or OpenAI"]:::llm
+  classDef llm fill:#ede9fe,stroke:#6d28d9,color:#1e1b4b
+  classDef det fill:#e0f2fe,stroke:#0369a1,color:#082f49
+  classDef store fill:#f1f5f9,stroke:#475569,color:#0f172a
+  classDef human fill:#fef3c7,stroke:#b45309,color:#451a03
+  classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a

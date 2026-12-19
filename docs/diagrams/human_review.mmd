@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor Asker
+  participant API
+  participant Graph as LangGraph
+  participant DB as PostgreSQL
+  actor Reviewer as Analyst or admin
+  Asker->>API: POST /api/query with human_review true
+  API->>Graph: run
+  alt compliant result, abstention, or review not requested
+    Graph-->>API: finished
+    API-->>Asker: answered or abstained
+  else non-compliant, indeterminate, requires review, or high-severity conflict
+    Graph->>DB: checkpoint the state
+    Graph-->>API: interrupt with draft, overall status, conflict flag
+    API->>DB: status awaiting_review
+    API-->>Asker: draft awaiting review
+    Reviewer->>API: accept, reject or escalate, with a note
+    API->>DB: claim atomically (awaiting_review to reviewing)
+    API->>Graph: resume from the checkpoint
+    Graph-->>API: answer with the reviewer note appended
+    API->>DB: status answered, plus audit event
+    API-->>Reviewer: result
+  end

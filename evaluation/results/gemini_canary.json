@@ -1,0 +1,20 @@
+{
+ "generated_at": "2026-12-19T09:56:47+00:00",
+ "ok": true,
+ "answer": {
+  "total": 5
+ },
+ "model_version": "gemini-3.5-flash-lite",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "requests_sent": 1,
+ "answers_reused_from_checkpoint": 0,
+ "successful": 1,
+ "failed": 0,
+ "rate_limit_responses": 0,
+ "input_tokens": 25,
+ "output_tokens": 10,
+ "latency_ms_p50": 1203,
+ "latency_ms_p95": 1203,
+ "cost": "not reported by the API"
+}

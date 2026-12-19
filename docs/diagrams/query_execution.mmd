@@ -1,0 +1,22 @@
+flowchart TD
+  Q(["natural-language question"]) --> MODE{"model configured?"}:::det
+  MODE -->|yes| M["model returns sql + answerable<br/>from the view catalogue"]:::llm
+  MODE -->|no| RP["rule-based generator"]:::det
+  M -->|call fails| ERR(["error: model unavailable<br/>no rule fallback"]):::stop
+  M -->|not answerable| NA(["unanswerable"]):::stop
+  RP -->|no match| NA
+  M --> V
+  RP --> V
+  V["SQLGlot validation<br/>one SELECT or UNION, listed views and functions,<br/>row cap 200"]:::det
+  V -->|accepted| X["execute as the organisation's reader role<br/>read-only, 5 s timeout, rollback"]:::det
+  V -->|rejected| FB{"model mode and<br/>retries left (max 2)?"}:::det
+  X -->|database error| FB
+  FB -->|yes, send error back| M
+  FB -->|no| FAIL(["error: last message"]):::stop
+  X --> O["columns and rows"]:::det
+  O --> CL["one claim per row, citing the SQL"]:::det
+  classDef llm fill:#ede9fe,stroke:#6d28d9,color:#1e1b4b
+  classDef det fill:#e0f2fe,stroke:#0369a1,color:#082f49
+  classDef store fill:#f1f5f9,stroke:#475569,color:#0f172a
+  classDef human fill:#fef3c7,stroke:#b45309,color:#451a03
+  classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a

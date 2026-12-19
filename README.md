@@ -1,166 +1,281 @@
 # CredPilot AI
 
-Evidence-backed financial analysis and credit **decision support**. Ask a question in plain English; CredPilot
-works out whether it needs the database, the documents, the calculator, the policy engine or all of them, and
+**Agentic financial intelligence and credit decision support.** Ask a question in plain English; CredPilot
+decides whether it needs the database, the documents, the calculator, the policy engine or all of them, and
 returns claims that each point to evidence, or says it cannot answer.
 
-It does not approve loans or move money. All bundled companies and policies are fictional. It is a
-portfolio-stage project, **not production-ready**.
+It is not a chatbot wrapped around a language model. A fixed **LangGraph** workflow coordinates
+**Text-to-SQL**, **retrieval-augmented generation**, **deterministic financial calculations**, **temporal
+policy reasoning**, **conflict detection**, **claim verification** and **human review**. A model, when
+configured, is used in three narrow places; everything that must be exact is code.
 
-![Assessment](docs/screenshots/01-assessment.png)
+It does not approve loans or move money. All bundled companies and policies are fictional. It is a portfolio
+and research project, **not production-ready**.
+
+![An assessment in the CredPilot interface](docs/screenshots/01-assessment.png)
+
+## Contents
+
+[Problem](#the-problem) · [Solution](#the-solution) · [Capabilities](#key-capabilities) ·
+[Architecture](#system-architecture) · [Workflow](#end-to-end-workflow) · [Technology](#technology-stack) ·
+[Reliability](#reliability-and-engineering) · [Evaluation](#evaluation) · [Quick start](#quick-start) ·
+[Repository](#repository-structure) · [Documentation](#documentation) · [Scope](#scope-and-limitations)
 
 ## The problem
 
-Credit questions mix figures, document clauses, ratios and policy that changes over time. A language model
-alone can invent numbers, apply the wrong policy version or hide a conflict between sources. CredPilot keeps
-those jobs out of the model: **models interpret and coordinate, databases supply facts, Python computes,
-policy documents set the rules, a verifier checks the claims.**
+A credit question such as "Does this borrower comply with our lending policy?" needs figures from a database,
+clauses from documents, ratios computed correctly, the policy version in force on a given date, and a check
+for sources that disagree.
+
+A language model on its own can invent figures, write wrong SQL, miscalculate, state things nothing supports,
+apply an outdated policy, silently pick one of two conflicting sources, leave no trail, and answer when it
+should decline.
+
+## The solution
+
+> Models interpret and coordinate. The database supplies facts. Python computes. Policy documents set the
+> rules. A verifier checks the claims.
+
+| Done by a model (optional) | Done by deterministic software |
+|---|---|
+| Classify the question | Access control and refusal rules |
+| Write SQL for data questions | SQL validation and execution |
+| Summarise already verified statements | Ratios, policy dates, compliance, conflicts |
+| | Building, citing and verifying every claim |
+
+Without a model, rules classify questions and generate SQL, so the whole system runs offline with no key.
 
 ## Key capabilities
 
-- Text-to-SQL behind a syntax-tree allow-list and a read-only database role per organisation
-- Hybrid retrieval (pgvector and BM25) with exact-quote citations and abstention
-- Fourteen financial metrics in `Decimal`, with every input traced
-- Policy versions, amendments and effective dates; conflicting sources are reported
-- LangGraph workflow with PostgreSQL checkpoints and human review of adverse results
-- Claim verification before release
-- OCR for scanned PDFs, draft-then-approve document workflow, roles and per-document permissions
+| Capability | What it does | Why |
+|---|---|---|
+| Natural-language questions | routes each question to the data, documents or both | analysts ask questions, not queries |
+| Text-to-SQL | generates a query, validates its syntax tree, runs it read-only | answers from records without trusting generated SQL |
+| Document ingestion | PDF, XLSX, CSV and text, with local OCR and table reading | much evidence lives in documents |
+| Hybrid retrieval | pgvector and BM25, fused and reranked, with exact-quote citations | find the clause and prove it |
+| Financial calculations | 14 metrics in `Decimal`, every input traced | arithmetic must be exact and auditable |
+| Policy compliance | thresholds extracted from approved documents | rules come from policy, not code or memory |
+| Temporal reasoning | versions, amendments, effective dates, supersession | the latest upload is not necessarily the rule in force |
+| Conflict detection | reports disagreeing figures, thresholds and versions | hiding a conflict is worse than showing it |
+| Claim verification | re-checks quotes and recalculates numbers before release | unsupported statements are removed |
+| Abstention | declines when evidence is missing or the request is out of scope | a wrong answer costs more than none |
+| Human review | pauses adverse or uncertain results when asked | a person decides |
+| Accounts and permissions | roles, organisation isolation, restricted documents | users see only what they may |
 
-## How it works
+## System architecture
 
-```mermaid
-flowchart LR
-  Q[question] --> U[understand] --> P[permission] --> T[policy date]
-  T --> D[(SQL and statements)]
-  T --> R[(document passages)]
-  D --> C[calculate and evaluate policy]
-  R --> C
-  C --> X[detect conflicts] --> S[claims] --> V[verify] --> A[answer or abstain]
-```
+![System architecture](docs/diagrams/rendered/system_architecture.svg)
 
-A model is optional and used in three places at most: classifying the question, writing SQL, and writing a
-short summary of already verified claims. Without one, deterministic rules do the first two.
+One FastAPI process serves the API and runs workflows and ingestion, over PostgreSQL with pgvector. The React
+app holds no business logic. Details: [Architecture](docs/ARCHITECTURE.md).
 
-## Technology
+## End-to-end workflow
 
-Python, FastAPI, PostgreSQL with pgvector, SQLAlchemy and Alembic, LangGraph, SQLGlot, PyMuPDF and RapidOCR,
-React with TypeScript, Vite and Tailwind. Model providers: Gemini (used), Anthropic and OpenAI (written,
-untested live).
+![Agent workflow](docs/diagrams/rendered/agent_workflow.svg)
 
-## Quick start (no Docker, no database server)
+1. **Understand** the question: intent, company, year and date. Refusal rules run first.
+2. **Check permission:** the company must belong to the caller's organisation.
+3. **Resolve policy** in force on the date.
+4. **Gather** records through SQL, passages through retrieval, or both.
+5. **Calculate** ratios and **evaluate** them against thresholds.
+6. **Detect conflicts** between sources.
+7. **Build claims** with citations, then **verify** each one.
+8. **Rate the evidence** and answer or abstain, optionally adding a model summary.
+9. **Pause for review** if requested and the result is adverse or uncertain.
 
-Needs Python 3.11 or later and Node 20 or later.
+Purple nodes can call a model. This is a graph of ordinary functions, not a set of autonomous agents. See
+[Agent workflow](docs/AGENT_WORKFLOW.md).
+
+## Technology stack
+
+| Technology | Responsibility |
+|---|---|
+| Python 3.11+ (developed on 3.13) | backend |
+| FastAPI, Pydantic | HTTP API and validation |
+| LangGraph with the PostgreSQL checkpointer | workflow, interrupt and resume |
+| PostgreSQL, pgvector | records, embeddings, checkpoints, read-only roles |
+| SQLAlchemy 2, Alembic, psycopg 3 | models and migrations |
+| SQLGlot | validating generated SQL |
+| rank-bm25; fastembed (optional) | keyword ranking; local embedding and reranking models |
+| PyMuPDF, pandas, openpyxl | PDF and spreadsheet parsing |
+| RapidOCR on ONNX Runtime | local OCR |
+| `google-genai`; `anthropic`, `openai` | model providers: Gemini exercised live; the other two never run live |
+| React 19, TypeScript, Vite, Tailwind CSS | web interface |
+| pytest, Ruff, mypy, oxlint | tests and static checks |
+
+LangChain is not used. The model interface is a small module of its own
+([`llm/provider.py`](backend/credpilot/llm/provider.py)) with one call that returns schema-checked JSON.
+
+## Reliability and engineering
+
+- **SQL is untrusted input.** It passes a syntax-tree allow-list and then runs as a read-only role that can
+  see only organisation-filtered views ([diagram](docs/diagrams/rendered/query_execution.svg)).
+- **Calculations are code.** A missing input makes a metric "unavailable" with a reason; it never becomes zero.
+- **Versions are explicit.** Uploads are drafts; only approval and effective dates give a document authority.
+- **Citations are checked.** A quote must exist in an approved, in-date passage; a number must reproduce
+  ([diagram](docs/diagrams/rendered/evidence_verification.svg)). This does not prove a quote answers the
+  question.
+- **Conflicts are reported**, not resolved silently.
+- **Abstention is rule-based.** Evidence quality is a category with reasons, never a probability.
+- **No silent fallback.** A rejected key fails the request. A transient model error is labelled *degraded*.
+- **Review is advisory.** A reviewer's decision is recorded as a note; it does not block the answer.
+
+More: [Security and reliability](docs/SECURITY_AND_RELIABILITY.md).
+
+## Evaluation
+
+Each set measures something different. **They are not combined into one score.**
+
+| Evaluation | Result | What it means, and does not |
+|---|---|---|
+| Automated tests | 160 passed, 1 skipped (the opt-in live test) | behaviour matches written expectations; not real-world financial correctness |
+| End-to-end scenarios | 15 of 15, rule mode | the running server does what each scenario expects |
+| mypy | clean on 44 files (reduced from 59 errors) | static types only |
+| Independent benchmark | 489 synthetic cases | machine verified, not human reviewed, not blind |
+| FinQA retrieval, 883 questions | Recall@5 0.82 | **retrieval only**: how often the evidence is found, not answer accuracy |
+| Spider gold queries | all 1,034 execute in the adapter | checks the harness. **No model wrote them**; this is not Text-to-SQL accuracy |
+| OCR, generated pages | 0.99 to 1.00 character accuracy; 26 of 26 table figures | clean synthetic scans; real scans will do worse |
+
+### Independent benchmark, rule mode
+
+| Category | Dev | Test |
+|---|---|---|
+| Text-to-SQL execution accuracy | 51/51 | 17/51 |
+| Document answer cites the right passage | 38/39 | 8/39 |
+| Numerical | 26/26 | 26/26 |
+| Hybrid policy compliance | 24/24 | 8/24 |
+| Temporal policy | 22/22 | 22/22 |
+| Conflicts | 9/9 | 5/9 |
+| Abstention | 22/22 | 16/22 |
+
+Rules were developed against the development split. **The gap to test is the honest measure:** the rule-based
+paths do not generalise well to new wording.
+
+### Live model (Gemini `gemini-3.5-flash-lite`): preliminary
+
+Only the **development** split is complete. The held-out test run is unfinished and no result is reported for
+it; ConvFinQA and Spider have not been run.
+
+| Development split, 193 cases | Rules | Gemini |
+|---|---|---|
+| Text-to-SQL | 51/51 | 28/51 |
+| Document answers | 38/39 | 12/39 |
+| Numerical | 26/26 | 22/26 |
+| Hybrid | 24/24 | 24/24 |
+| Temporal | 22/22 | 13/22 |
+| Conflicts | 9/9 | 9/9 |
+| Abstention | 22/22 | 22/22 |
+
+26 of those cases had a failed model call. The lower scores come largely from routing and result-column
+choices ([analysis](docs/AI_METHODOLOGY.md#observed-behaviour-with-gemini-development-split-interim)). Rules
+had been tuned on this split and the model prompts had not, so it is not a like-for-like comparison.
+
+Method and history: [Evaluation methodology](docs/EVALUATION_METHODOLOGY.md), [EVALUATION.md](EVALUATION.md).
+
+## Quick start
+
+No Docker and no database server needed. Python 3.11 or later; Node 22 for the interface.
 
 ```bash
+git clone https://github.com/tarubee19/credpilot-ai.git
+cd credpilot-ai
 python -m venv .venv
-source .venv/Scripts/activate        # PowerShell: .\.venv\Scripts\activate   Linux: source .venv/bin/activate
-pip install -e ".[dev,llm,local-models,embedded-db,ocr]"
-credpilot seed                       # migrates and generates 16 fictional companies and their documents
+source .venv/Scripts/activate        # PowerShell: .\.venv\Scripts\Activate.ps1   Linux: source .venv/bin/activate
+pip install -e ".[dev,llm,local-models,ocr,embedded-db]"
+cp .env.example .env                 # optional; the defaults need no key
+credpilot seed                       # migrates, then generates fictional companies and documents
 credpilot serve                      # http://127.0.0.1:8000, API docs at /docs
 ```
 
-```bash
-cd frontend && npm ci && npm run dev     # http://localhost:5173
-```
-
-Sign in as `analyst@demo.local` (or `admin@`, `viewer@`); the password is in `var/demo_password.txt`, or set
-`CREDPILOT_DEMO_PASSWORD` before seeding. Docker and HTTPS: [deployment guide](docs/DEPLOYMENT_GUIDE.md)
-(never executed).
-
-### Real models
-
-Set `GEMINI_API_KEY` and `CREDPILOT_LLM_PROVIDER=gemini` in `.env` (never committed). A missing or rejected
-key fails the request; a quota, timeout or server error is labelled **degraded**. Free-tier content may be
-used by Google to improve its products: synthetic or public data only.
-
-### Real company data and accounts
+In a second terminal:
 
 ```bash
-export CREDPILOT_SEC_USER_AGENT="your-app your-contact"   # SEC asks for a contact; send one you are happy to
-credpilot import-sec 320193 104169 18230                  # Apple, Walmart, Caterpillar
-credpilot create-admin --org "Your Org" --email you@example.com   # an installation without demo data
+cd frontend
+npm ci
+npm run dev                          # http://localhost:5173
 ```
 
-Uploads are drafts until an administrator approves them.
+Sign in as `analyst@demo.local` (or `admin@demo.local`, `viewer@demo.local`). The password is in
+`var/demo_password.txt`, or set `CREDPILOT_DEMO_PASSWORD` before seeding. Development has been on Windows; CI
+is configured for Linux but has not run.
+
+### Configuration
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `CREDPILOT_LLM_PROVIDER` | `mock`, `gemini`, `anthropic`, `openai` | `mock` |
+| `GEMINI_API_KEY` | Gemini key, server side only | empty |
+| `CREDPILOT_DATABASE_URL` | PostgreSQL with pgvector | embedded |
+| `CREDPILOT_JWT_SECRET` | required in production, 32+ characters | generated in development |
+
+Full list: [.env.example](.env.example) and [Technical design](docs/TECHNICAL_DESIGN.md#configuration). Free
+model tiers may use submitted content: send synthetic or public data only.
+
+### Real company data and your own organisation
+
+```bash
+export CREDPILOT_SEC_USER_AGENT="your-app your-contact"   # SEC asks for a contact
+credpilot import-sec 320193                               # Apple
+credpilot create-admin --org "Your Org" --email you@example.com
+```
+
+### Tests and checks
+
+```bash
+pytest                               # real PostgreSQL, no model calls
+python evaluation/e2e/run.py         # end-to-end scenarios
+python scripts/ci_local.py           # all local checks
+```
+
+Docker and HTTPS files are provided but **have never been executed**:
+[Deployment guide](docs/DEPLOYMENT_GUIDE.md).
 
 ## Example questions
 
 | Ask | What it shows |
 |---|---|
 | Analyse ABC Ltd. Is it financially healthy and does it comply with our lending policies? | revenue up while operating cash flow turns negative; policy findings |
-| What was the maximum debt-to-equity ratio allowed on 2023-06-30? | policy by date, not by latest upload |
+| What was the maximum debt-to-equity ratio allowed on 2023-06-30? | policy by date |
 | What changed in the lending policy thresholds? | versions and amendments |
 | Does Juniper Textiles comply with our lending policy? | a report that disagrees with the system of record |
 | Which companies have a current ratio below 1.2 in 2025? | Text-to-SQL |
 | Will ABC Ltd revenue grow next year? | abstention |
 
-These are described for rule mode. With a live model, routing can differ (see below). Tick **Pause adverse
-results for review** to see the workflow wait for a person.
-
-## Screenshots
+These are described for rule mode; with a live model, routing can differ.
 
 | Evidence | Policy findings | Human review |
 |---|---|---|
 | ![Evidence](docs/screenshots/02-evidence.png) | ![Policy](docs/screenshots/02-policy.png) | ![Review](docs/screenshots/04-review.png) |
 
-## Evaluation and benchmark status
+## Repository structure
 
-Method: [evaluation methodology](docs/EVALUATION_METHODOLOGY.md). The independent benchmark has 489 synthetic
-cases, **machine verified only, not human reviewed, and not blind** (same author).
-
-Development split (193 cases):
-
-| Measure | Rule-based | Gemini `gemini-3.5-flash-lite` (interim) |
-|---|---|---|
-| SQL execution accuracy | 51/51 | 28/51 |
-| Document answer cites the right passage | 38/39 | 12/39 |
-| Numerical | 26/26 | 22/26 |
-| Hybrid policy compliance | 24/24 | 24/24 |
-| Temporal policy | 22/22 | 13/22 |
-| Conflicts | 9/9 | 9/9 |
-| Abstention | 22/22 | 22/22 |
-
-Rules were developed against this split, so their near-perfect scores **do not show generalisation**: on the
-test split, rules score 17/51 on SQL and 8/39 on document answers. The Gemini test run, ConvFinQA and Spider
-are **still in progress**. Gemini's lower dev scores come largely from routing and result-column choices
-([analysis](docs/AI_METHODOLOGY.md#observed-behaviour-with-gemini-development-split-interim)); 26 of its 193
-cases had a failed model call.
-
-External retrieval (FinQA dev, 883 questions, no model): Recall@5 0.820.
-
-## Test
-
-```bash
-pytest                               # real PostgreSQL, no model calls; latest: 160 passed, 1 skipped
-python evaluation/e2e/run.py         # 15 scenarios against a running server
-python evaluation/run_eval.py        # original benchmark, rule mode by default
-python evaluation/ocr/run.py         # OCR and table extraction
-python scripts/check_secrets.py
-```
-
-Model-backed benchmarks spend quota and refuse to run without an explicit free-tier confirmation.
-
-## Limitations
-
-- Without a model, unfamiliar wording often fails; with Gemini, routing errors cause wrong abstentions.
-- Document answers are extracted sentences, not composed prose.
-- Policy rules are extracted only from sentences shaped like "X must be at least N".
-- OCR was measured on clean synthetic pages only, and runs inside the upload request.
-- Containers and CI have never run; nothing is deployed; no security audit.
-- No licence has been chosen.
-
-## Roadmap
-
-1. Finish the live benchmark and publish test, ConvFinQA and Spider results.
-2. Improve classification and re-measure on a **new** held-out set.
-3. Human review of the 109 queued cases.
-4. First container build and CI run.
-5. Background processing for OCR, metrics, MFA.
+| Path | Contents |
+|---|---|
+| [`backend/credpilot/`](backend/credpilot) | `agents`, `api`, `data`, `documents`, `finance`, `llm`, `policy`, `rag`, `sql` |
+| [`frontend/`](frontend) | React and TypeScript interface |
+| [`migrations/`](migrations) | Alembic revisions |
+| [`tests/`](tests) | test suite |
+| [`evaluation/`](evaluation) | benchmarks, scenarios and result files ([guide](evaluation/README.md)) |
+| [`docker/`](docker), `docker-compose*.yml` | container configuration |
+| [`scripts/`](scripts) | local CI, secret scan, backup and restore, diagram rendering |
+| [`docs/`](docs) | documentation, diagrams and screenshots |
+| [`reports/`](reports) | status reports |
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Technical design](docs/TECHNICAL_DESIGN.md) ·
-[AI methodology](docs/AI_METHODOLOGY.md) · [Evaluation methodology](docs/EVALUATION_METHODOLOGY.md) ·
-[Implementation report](docs/IMPLEMENTATION_REPORT.md) · [Deployment guide](docs/DEPLOYMENT_GUIDE.md) ·
-[Interim status](reports/INTERIM_PROJECT_STATUS.md) · [Results history](EVALUATION.md) ·
-[Datasets](DATASETS.md) · [Security](SECURITY.md) · [Decisions](DECISIONS.md) · [Progress](PROGRESS.md)
+Start at the [documentation index](docs/README.md): [Architecture](docs/ARCHITECTURE.md) ·
+[Agent workflow](docs/AGENT_WORKFLOW.md) · [Technical design](docs/TECHNICAL_DESIGN.md) ·
+[AI methodology](docs/AI_METHODOLOGY.md) · [Data pipeline](docs/DATA_PIPELINE.md) ·
+[Database](docs/DATABASE_DESIGN.md) · [Security](docs/SECURITY_AND_RELIABILITY.md) ·
+[API](docs/API_REFERENCE.md) · [Evaluation](docs/EVALUATION_METHODOLOGY.md) ·
+[Development](docs/DEVELOPMENT_GUIDE.md) · [Deployment](docs/DEPLOYMENT_GUIDE.md) ·
+[Limitations](docs/LIMITATIONS.md)
+
+## Scope and limitations
+
+Built to study how to make model-assisted financial analysis checkable, on synthetic and public data. Unfamiliar
+wording is its weakest point, document answers are extracted sentences, containers and CI have not been run,
+nothing is deployed, and there has been no security audit. Full list: [Limitations](docs/LIMITATIONS.md).
+
+**Licence:** none chosen yet, so no reuse rights are granted. Third-party datasets keep their own licences
+([DATASETS.md](DATASETS.md)).

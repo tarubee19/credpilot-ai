@@ -37,12 +37,14 @@ accumulate.
 | Provider | Status |
 |---|---|
 | `mock` (default) | no model |
-| `gemini` | live calls verified; benchmark in progress |
+| `gemini` | live calls verified; development split measured, rest of the benchmark unfinished |
 | `anthropic`, `openai` | written; never run against the real service |
 
 Gemini uses `generate_content` with `response_mime_type="application/json"`, a response JSON schema and at
 most 8,192 output tokens. The reply is parsed and checked against the schema again in Python. A finish reason
 other than `STOP`, invalid JSON or a schema mismatch is an error. Thinking tokens are counted as output.
+
+LangChain is not used. LangGraph provides the workflow, and the call above is the only model interface.
 
 ## Where prompts are built
 
@@ -101,7 +103,7 @@ question goes unanswered; the summary is dropped. The result's `llm.mode` is the
 
 ## Observed behaviour with Gemini (development split, interim)
 
-From the completed dev stage of the live run (193 cases; test not yet finished):
+From the completed development stage of the live run (193 cases). The held-out test run is unfinished:
 
 - General threshold questions with no company ("What was the minimum quick ratio on 2025-01-01?") were often
   classified `unsupported`, so the system abstained (8 of 9 temporal failures).

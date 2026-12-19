@@ -1,6 +1,6 @@
 # CredPilot AI: system architecture
 
-Describes the code as of commit `8ae2ca3` (branch `dev`). Companion documents:
+Describes the application code as of commit `8ae2ca3`. Companion documents:
 [Technical design](TECHNICAL_DESIGN.md) · [AI methodology](AI_METHODOLOGY.md) ·
 [Evaluation methodology](EVALUATION_METHODOLOGY.md) · [Implementation report](IMPLEMENTATION_REPORT.md) ·
 [Deployment guide](DEPLOYMENT_GUIDE.md)
@@ -29,45 +29,9 @@ policies are fictional.
 
 ## 3. High-level architecture
 
-```mermaid
-flowchart LR
-  subgraph client[Browser]
-    UI[React + TypeScript]
-  end
-  subgraph server[FastAPI process]
-    API[REST API: auth, roles, tenancy]
-    WF[LangGraph workflow]
-    ING[Ingestion: parse, OCR, chunk]
-    CALC[Decimal calculations]
-    POL[Policy and temporal engine]
-    RAG[Hybrid retriever]
-    SQL[Text-to-SQL + validator]
-  end
-  subgraph pg[PostgreSQL + pgvector]
-    T[(tables)]
-    V[(analytics views)]
-    CP[(LangGraph checkpoints)]
-  end
-  FS[(original files under var/)]
-  LLM[[Model provider: Gemini, Anthropic or OpenAI. Optional]]
+![System architecture](diagrams/rendered/system_architecture.svg)
 
-  UI -->|HTTPS or dev proxy| API
-  API --> WF
-  API --> ING
-  WF --> CALC
-  WF --> POL
-  WF --> RAG
-  WF --> SQL
-  RAG --> T
-  POL --> T
-  SQL -->|read-only role| V
-  V --> T
-  WF --> CP
-  ING --> T
-  ING --> FS
-  WF -.-> LLM
-  SQL -.-> LLM
-```
+Source: [`system_architecture.mmd`](diagrams/system_architecture.mmd).
 
 One process serves the API and runs workflows and ingestion. There is no queue or separate worker.
 
@@ -122,16 +86,9 @@ sequenceDiagram
 
 ## 6. Agent workflow (LangGraph)
 
-```mermaid
-flowchart TD
-  S((start)) --> U[understand] --> P[permission] --> R[plan] --> T[temporal]
-  T -->|sql or financial_data| F[financial_data]
-  T -->|retrieval| Q[retrieval]
-  T -->|nothing to gather| SY
-  F --> C[calculate]
-  Q --> C
-  C --> PO[policy] --> X[conflicts] --> SY[synthesize] --> V[verify] --> QC[quality] --> H[human_review] --> E((end))
-```
+![Agent workflow](diagrams/rendered/agent_workflow.svg)
+
+Source: [`agent_workflow.mmd`](diagrams/agent_workflow.mmd).
 
 Each node is wrapped to time itself and append a trace entry. A step that raises an unexpected error records
 it and the answer says which output is missing. Model configuration errors, interrupts and database
@@ -152,19 +109,9 @@ This is a graph of mostly deterministic functions. It is not a set of autonomous
 
 ## 7. Text-to-SQL
 
-```mermaid
-flowchart LR
-  Q[question] --> G{model configured?}
-  G -->|yes| M[model writes SQL from view catalogue]
-  G -->|no| R[rule parser]
-  M --> V[SQLGlot allow-list]
-  R --> V
-  V -->|accepted| X[execute as read-only role with timeout]
-  V -->|rejected| F[feed error back, at most 2 retries]
-  X -->|database error| F
-  F --> M
-  X --> O[rows]
-```
+![Text-to-SQL execution](diagrams/rendered/query_execution.svg)
+
+Source: [`query_execution.mmd`](diagrams/query_execution.mmd).
 
 Accepted: one `SELECT` or `UNION`, allow-listed functions, only the views `analytics.companies`,
 `financials`, `financial_history`, `loans` and `credit_assessments`, with a row limit of 200. The rule parser
@@ -172,27 +119,9 @@ returns nothing rather than guessing.
 
 ## 8. Document ingestion and retrieval
 
-```mermaid
-flowchart TD
-  subgraph ingest
-    A[upload] --> B[type, content and size checks] --> C{hash already stored?}
-    C -->|yes| D[return existing version]
-    C -->|no| E[per page: text layer, or OCR] --> F[table rows to candidate figures]
-    F --> G[chunk, embed, flag injection] --> H[extract policy rules] --> I[(draft version + original file)]
-    I --> J{administrator approves?}
-  end
-  subgraph retrieve
-    Q[query] --> FL[filter: org, permission, approval, date, type, company]
-    FL --> VS[pgvector cosine top 30]
-    FL --> BM[BM25 top 30]
-    VS --> RF[reciprocal rank fusion]
-    BM --> RF
-    RF --> RR[rerank] --> TH{score above floor and not flagged?}
-    TH -->|yes| HIT[evidence]
-    TH -->|no| AB[abstain]
-  end
-  J -->|approved| FL
-```
+![Ingestion and retrieval](diagrams/rendered/rag_pipeline.svg)
+
+Source: [`rag_pipeline.mmd`](diagrams/rag_pipeline.mmd).
 
 ## 9. Financial calculations
 
@@ -242,16 +171,9 @@ Abstention happens when a refusal rule matches (approve or move money, forecasts
 company is unknown or not the caller's, SQL cannot answer, no passage clears the relevance floor, or no
 supported claim remains.
 
-```mermaid
-flowchart TD
-  Q[query with human_review=true] --> W[workflow]
-  W --> C{non-compliant, indeterminate, requires review, or high-severity conflict?}
-  C -->|no| A[answered]
-  C -->|yes| I[interrupt, state saved in PostgreSQL, status awaiting_review]
-  I --> R[analyst or admin: accept, reject or escalate with a note]
-  R -->|claimed atomically, once| RS[resume: note appended to the answer]
-  RS --> A
-```
+![Human review](diagrams/rendered/human_review.svg)
+
+Source: [`human_review.mmd`](diagrams/human_review.mmd).
 
 Two limits: the decision only appends a note (a rejected draft still ends with status `answered`), and
 nothing stops the person who asked from being the reviewer.
@@ -260,27 +182,7 @@ A second control point sits in ingestion: a document has no effect until an admi
 
 ## 14. Data model
 
-```mermaid
-erDiagram
-  organisations ||--o{ users : has
-  organisations ||--o{ companies : has
-  organisations ||--o{ role_orgs : "reader role"
-  companies ||--o{ financial_statements : "versioned per year"
-  companies ||--o{ sec_facts : provenance
-  companies ||--o{ loans : has
-  companies ||--o{ credit_assessments : has
-  companies |o--o{ documents : "optional owner"
-  documents ||--o{ document_versions : has
-  document_versions |o--o| document_versions : supersedes
-  document_versions ||--o{ chunks : contains
-  document_versions ||--o{ policy_rules : yields
-  chunks ||--o{ policy_rules : "source quote"
-  documents ||--o{ document_access : "restricted to"
-  users ||--o{ document_access : granted
-  users ||--o{ workflows : asks
-  workflows ||--o{ agent_tasks : trace
-  organisations ||--o{ audit_events : logs
-```
+The entity-relationship diagram and table list are in [Database design](DATABASE_DESIGN.md).
 
 ## 15. API and frontend
 
@@ -325,8 +227,7 @@ metrics, tracing, alerting, error reporting.
 - BM25 is rebuilt per query over every candidate chunk loaded into memory, so it will not scale to a large
   corpus.
 - OCR runs inside the upload request.
-- Without a model, unfamiliar wording often fails. With Gemini, the development run so far scored **lower**
-  than rules in several categories, largely through routing
-  ([interim status](../reports/INTERIM_PROJECT_STATUS.md)).
+- Without a model, unfamiliar wording often fails. With Gemini, the development split scored **lower**
+  than rules in several categories, largely through routing ([evaluation](../README.md#evaluation)).
 - Document answers are extracted sentences, not composed prose.
 - Containers and CI have never run; nothing is deployed.

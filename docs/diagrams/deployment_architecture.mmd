@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph DEV["Local development: verified"]
+    VITE["Vite dev server :5173"]:::det -->|proxies /api and /health| UV["credpilot serve :8000"]:::det
+    UV --> EPG[("embedded PostgreSQL + pgvector")]:::store
+    UV --> VAR[("var/: uploads, keys, models")]:::store
+  end
+  subgraph DOCKER["Docker Compose: configured, never executed"]
+    CADDY["Caddy :80 and :443<br/>production overlay only"]:::det --> NG
+    NG["frontend: nginx, built app<br/>127.0.0.1:8080"]:::det -->|/api and /health| BE["backend: uvicorn :8000<br/>migrates on start"]:::det
+    BE --> DB[("db: pgvector/pgvector:pg16")]:::store
+    BE --> AV[("appvar volume")]:::store
+  end
+  BE -.->|optional| LLM["model provider"]:::llm
+  UV -.->|optional| LLM
+  classDef llm fill:#ede9fe,stroke:#6d28d9,color:#1e1b4b
+  classDef det fill:#e0f2fe,stroke:#0369a1,color:#082f49
+  classDef store fill:#f1f5f9,stroke:#475569,color:#0f172a
+  classDef human fill:#fef3c7,stroke:#b45309,color:#451a03
+  classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a

@@ -1,0 +1,24 @@
+flowchart TD
+  S(["question"]) --> U["understand<br/>intent, company, date, plan"]:::llm
+  U --> P["permission<br/>company belongs to organisation"]:::det
+  P --> PL["plan<br/>record the capabilities"]:::det
+  PL --> T["temporal<br/>rules in force on the date"]:::det
+  T -->|plan has sql or financial_data| F["financial_data<br/>statements, or Text-to-SQL"]:::llm
+  T -->|plan has retrieval| Q["retrieval<br/>approved, permitted passages"]:::det
+  T -->|nothing to gather| SY
+  F --> C["calculate<br/>financial metrics"]:::det
+  Q --> C
+  C --> PO["policy<br/>metrics against thresholds"]:::det
+  PO --> X["conflicts<br/>disagreeing sources"]:::det
+  X --> SY["synthesize<br/>claims and citations"]:::det
+  SY --> V["verify<br/>re-check every claim"]:::det
+  V --> QC["quality<br/>evidence level, optional summary, render"]:::llm
+  QC --> H{"review requested and<br/>adverse or uncertain?"}:::det
+  H -->|no| E(["answered or abstained"])
+  H -->|yes| R["human_review<br/>interrupt and wait"]:::human
+  R --> E2(["answered, with reviewer note"])
+  classDef llm fill:#ede9fe,stroke:#6d28d9,color:#1e1b4b
+  classDef det fill:#e0f2fe,stroke:#0369a1,color:#082f49
+  classDef store fill:#f1f5f9,stroke:#475569,color:#0f172a
+  classDef human fill:#fef3c7,stroke:#b45309,color:#451a03
+  classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a

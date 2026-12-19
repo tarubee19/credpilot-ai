@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph INDEX["Indexing, at upload"]
+    UP["file"]:::human --> CHK["type, content and size checks"]:::det
+    CHK --> PARSE["page text, or OCR for scanned pages"]:::det
+    PARSE --> CH["chunks of about 900 characters<br/>with page and section"]:::det
+    CH --> EMB["384-dimension embedding<br/>hash by default, or bge-small"]:::det
+    EMB --> DB[("chunks: pgvector")]:::store
+  end
+  subgraph QUERY["Retrieval, at question time"]
+    QQ["question"]:::det --> FIL["filter: organisation, permission, approval,<br/>type, company, date"]:::det
+    FIL --> VS["cosine distance, top 30"]:::det
+    FIL --> BM["BM25 with query expansion, top 30"]:::det
+    VS --> RRF["reciprocal rank fusion"]:::det
+    BM --> RRF
+    RRF --> RR["rerank<br/>lexical score, or cross-encoder"]:::det
+    RR --> TOP["top 6"]:::det
+    TOP --> FLOOR{"above score floor and<br/>not flagged as injection?"}:::det
+    FLOOR -->|yes| EV["evidence passages"]:::det
+    FLOOR -->|none| AB(["abstain"]):::stop
+  end
+  DB --> FIL
+  classDef llm fill:#ede9fe,stroke:#6d28d9,color:#1e1b4b
+  classDef det fill:#e0f2fe,stroke:#0369a1,color:#082f49
+  classDef store fill:#f1f5f9,stroke:#475569,color:#0f172a
+  classDef human fill:#fef3c7,stroke:#b45309,color:#451a03
+  classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a

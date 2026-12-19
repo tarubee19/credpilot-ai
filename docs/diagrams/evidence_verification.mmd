@@ -1,0 +1,22 @@
+flowchart TD
+  G["gathered results: rows, metrics,<br/>passages, policy findings, conflicts"]:::det --> B["build discrete claims with citations"]:::det
+  B --> K{"claim kind"}:::det
+  K -->|document or policy| D["quote is in the chunk, version approved,<br/>policy covers the date"]:::det
+  K -->|calculation or observation| C["recalculate and compare"]:::det
+  K -->|data row| Q["a citation exists<br/>rows are not queried again"]:::det
+  K -->|conflict or limitation| N["passed through unverified"]:::det
+  D --> OK{"holds?"}:::det
+  C --> OK
+  Q --> OK
+  OK -->|no| REJ["moved to rejected_claims"]:::stop
+  OK -->|yes| KEEP["kept claims"]:::det
+  N --> KEEP
+  KEEP --> QL{"any supported claim<br/>and no abstain reason?"}:::det
+  REJ --> QL
+  QL -->|no| AB(["abstained: insufficient"]):::stop
+  QL -->|yes| LV(["answered: sufficient, or partial with reasons"])
+  classDef llm fill:#ede9fe,stroke:#6d28d9,color:#1e1b4b
+  classDef det fill:#e0f2fe,stroke:#0369a1,color:#082f49
+  classDef store fill:#f1f5f9,stroke:#475569,color:#0f172a
+  classDef human fill:#fef3c7,stroke:#b45309,color:#451a03
+  classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a

@@ -1,0 +1,27 @@
+flowchart TB
+  subgraph SYN["Synthetic environment: credpilot seed"]
+    GEN["seeded generator<br/>fictional companies and documents"]:::det
+  end
+  subgraph SEC["Real company data: credpilot import-sec"]
+    EDGAR["SEC EDGAR company facts"]:::store --> NORM["10-K values only,<br/>normalised to USD millions"]:::det
+  end
+  subgraph UPL["Uploads: POST /api/documents"]
+    FILE["PDF, XLSX, CSV, TXT, MD"]:::human --> EXT["extract text, OCR if scanned"]:::det
+    EXT --> FIG["candidate figures from tables"]:::det
+  end
+  GEN --> REC[("companies, statements,<br/>loans, assessments")]:::store
+  NORM --> REC
+  NORM --> FACT[("sec_facts: tag, accession")]:::store
+  GEN --> ING["ingest: chunk, embed, flag injection,<br/>extract policy rules"]:::det
+  EXT --> ING
+  ING --> DOCS[("document versions,<br/>chunks, policy rules")]:::store
+  FIG --> DOCS
+  DOCS --> APP{"administrator approves?<br/>synthetic documents arrive with a status"}:::human
+  APP -->|approved| USE["used as evidence and as rules"]:::det
+  APP -->|draft or rejected| IGN["listed, never applied"]:::stop
+  REC --> VIEWS[("analytics views")]:::store
+  classDef llm fill:#ede9fe,stroke:#6d28d9,color:#1e1b4b
+  classDef det fill:#e0f2fe,stroke:#0369a1,color:#082f49
+  classDef store fill:#f1f5f9,stroke:#475569,color:#0f172a
+  classDef human fill:#fef3c7,stroke:#b45309,color:#451a03
+  classDef stop fill:#fee2e2,stroke:#b91c1c,color:#450a0a

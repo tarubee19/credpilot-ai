@@ -23,4 +23,7 @@ python scripts/ci_local.py
 ```
 
 ## Exact next task
-Run the model benchmarks (EVALUATION.md, "Model-backed evaluation"), dev first, once billing is confirmed off.
+Finish the live Gemini run after the quota reset (test remainder, ConvFinQA, Spider), then record the results.
+
+**19 Dec, documentation for publication:** new documents under `docs/`, eight diagrams with rendered SVGs,
+README rewritten; full local CI passed. Nothing pushed. Gemini benchmark still paused until the quota reset.

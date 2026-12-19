@@ -43,7 +43,7 @@ are in `gemini_test_partial.json`; they are not final results and nothing is tun
 
 ### Dev split, interim
 
-From `evaluation/independent/results/gemini_dev.json` (to be committed with the final results).
+From `evaluation/independent/results/gemini_dev.json` (committed).
 
 | Category | Rule-based | Gemini |
 |---|---|---|

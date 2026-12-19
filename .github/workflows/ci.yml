@@ -1,5 +1,5 @@
 name: ci
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 
@@ -21,6 +21,9 @@ jobs:
         with: {python-version: "3.13", cache: pip}
       - run: pip install -e ".[dev,llm]"
       - run: ruff check backend tests evaluation migrations
+      - name: Type check (report only until the existing errors are fixed)
+        run: mypy backend/credpilot --ignore-missing-imports
+        continue-on-error: true
       - run: pytest -q
       - name: Benchmark
         env:
@@ -30,6 +33,31 @@ jobs:
           python evaluation/generate_benchmark.py
           git diff --exit-code evaluation/benchmark
           python evaluation/run_eval.py --out /tmp/eval.json
+      - name: Independent benchmark ground truth and rule-based run
+        env:
+          CREDPILOT_DATABASE_URL: postgresql+psycopg://postgres:ci-only@localhost:5432/credpilot_indep
+        run: |
+          createdb() { PGPASSWORD=ci-only psql -h localhost -U postgres -c "create database $1"; }
+          createdb credpilot_indep
+          python evaluation/independent/build.py --check
+          PGPASSWORD=ci-only psql -h localhost -U postgres -c "drop database credpilot_indep with (force)"
+          createdb credpilot_indep
+          python evaluation/independent/run.py --split dev --label ci
+
+  # Opt-in: run by hand from the Actions tab, and only if the repository secret exists.
+  live-llm:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CREDPILOT_LIVE_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -e ".[dev,llm]"
+      - if: env.GEMINI_API_KEY != ''
+        run: pytest -q tests/test_live_llm.py
 
   frontend:
     runs-on: ubuntu-latest

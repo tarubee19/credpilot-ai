@@ -118,3 +118,17 @@ means the system now often abstains where it previously cited something irreleva
 The test split was run twice after the fixes (totals only). The second run followed one more change (matching
 "interest rate" to "per annum"), which came from a regression on the original benchmark's dev cases; the test
 totals did not change. Original benchmark: no category got worse. FinQA retrieval: unchanged (Recall@5 0.82).
+
+## Public benchmark adapters (no model results yet)
+
+Each keeps its own metric and official split; scores are never combined. Data is downloaded to `data/raw/`
+(git-ignored).
+
+| Adapter | Measures | Does not measure | Full dev run |
+|---|---|---|---|
+| `convfinqa.py` | Per-turn accuracy (relative tolerance 0.1%); the model writes arithmetic, Python computes it | Retrieval (the page is supplied) | 1,490 calls, about 1.4M input tokens (estimate) |
+| `spider.py` | Result-set equality with the gold query on read-only SQLite | The official Spider exact-match score; CredPilot's PostgreSQL permissions | 1,034 calls |
+
+Spider limitations: any single SELECT or set operation is allowed; row order counts only when the gold query
+orders; column order matters.
+

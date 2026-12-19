@@ -7,8 +7,8 @@ No third-party dataset is committed to this repository.
 |---|---|---|---|
 | [SEC EDGAR Company Facts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) | US government data; fair-access rules (identify yourself, ≤10 requests/s) | Real statements in the database | **Imported** Apple, Walmart, Caterpillar, 5 years each |
 | [FinQA](https://github.com/czyssrs/FinQA) | MIT | External retrieval benchmark (dev split, 883 questions) | **Run** (retrieval only) |
-| [ConvFinQA](https://github.com/czyssrs/ConvFinQA) | MIT | Multi-turn QA | Not used: needs a language model and multi-turn support |
-| [Spider](https://github.com/taoyds/spider) | Apache-2.0 (repository; check the data download terms) | Text-to-SQL | Not used: needs a language model |
+| [ConvFinQA](https://github.com/czyssrs/ConvFinQA) | MIT | Multi-turn numerical reasoning (official dev split, 421 dialogues) | Adapter ready (`evaluation/public/convfinqa.py`); **not yet run with a model** |
+| [Spider 1.0](https://yale-lily.github.io/spider) | Data CC BY-SA 4.0; code Apache-2.0 | Text-to-SQL (official dev split, 1,034 questions) | Adapter ready (`evaluation/public/spider.py`); all gold queries execute; **not yet run with a model** |
 | [Spider 2.0](https://github.com/xlang-ai/Spider2) | MIT (repository) | Enterprise Text-to-SQL | Not used: needs a language model and cloud warehouses for much of it |
 
 FinQA's test split was not downloaded or touched.

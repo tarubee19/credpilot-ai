@@ -1,12 +1,12 @@
 # CredPilot AI: interim project status
 
-As of **19 December 2026, about 16:00 IST**. Branch `dev`, nothing pushed. Code under test: commit `8ae2ca3`.
+As of **19 December 2026, 16:25 IST**. Branch `dev`, nothing pushed. Code under test: commit `8ae2ca3`.
 
 ## In one paragraph
 
-The application works end to end locally and its tests pass. The first real-model benchmark is running. The
+The application works end to end locally and its tests pass. The first real-model benchmark is paused on a quota limit. The
 development split is finished and Gemini scored **lower** than the rule-based baseline on it; the held-out
-test split is in progress. Containers and CI have never run and nothing is deployed.
+test split is partly run. Containers and CI have never run and nothing is deployed.
 
 ## Implemented
 
@@ -31,15 +31,15 @@ running process.
 | Model | `gemini-3.5-flash-lite`, free tier per the AI Studio dashboard (15 RPM, 250,000 TPM, 500 requests/day) |
 | Canary | passed: 1 request, correct answer, 25 input / 10 output tokens, 1.2 s |
 | Dev stage | **finished**, 193/193 cases |
-| Test stage | **running**, started 15:58 IST |
+| Test stage | **paused** partway (about 125 of 193 cases scored), stopped 16:22 IST |
 | ConvFinQA, Spider | not started |
-| Requests used | 314 of 775 at 16:01 IST |
-| Rate-limit or billing responses | none so far |
-| Failed requests | 503 "unavailable" errors; 27 in dev, 1 more early in test |
+| Requests used | 496 of 775; 279 left |
+| Rate-limit or billing responses | one `429 RESOURCE_EXHAUSTED` at 496 requests; no billing message |
+| Failed requests | 40 `503 unavailable` (27 in dev, 13 in test) and the one 429 |
 
-**Schedule (estimate):** the 500-per-day limit is reached around 16:25 IST today; the driver then sleeps until
-the quota resets and resumes about 13:35 IST on 20 December. It depends on the machine staying awake. The
-775 cap may be reached before ConvFinQA and Spider finish; unfinished cases will be reported.
+**Schedule:** one automatic resume after the quota reset, about 13:35 IST on 20 December. Completed requests
+are replayed from the cache and are not sent again. It depends on the machine staying on. Partial test totals
+are in `gemini_test_partial.json`; they are not final results and nothing is tuned on them.
 
 ### Dev split, interim
 
@@ -84,7 +84,7 @@ Test, ConvFinQA and Spider results; final update of `EVALUATION.md`, `PROGRESS.m
 
 ## Next steps
 
-1. Let the run finish; do not change code, prompts or data until then.
+1. Let the resumed run finish; do not change code, prompts or data until then.
 2. Publish the results, including failures and unfinished cases.
 3. Treat any routing fix as a new experiment with a new held-out set.
 4. Human review, then container build and CI.

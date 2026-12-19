@@ -132,3 +132,66 @@ Each keeps its own metric and official split; scores are never combined. Data is
 Spider limitations: any single SELECT or set operation is allowed; row order counts only when the gold query
 orders; column order matters.
 
+## Final run after the completion work (2026-12-19, no model)
+
+Two later changes affect results: a tokenizer fix (the possessive "s" matched unrelated words; found by an
+end-to-end scenario, not by a benchmark) and storage and permission plumbing. Raw files:
+`evaluation/independent/results/final_rules_*.json`, `evaluation/results/latest.json`.
+
+| Independent benchmark | Dev | Validation | Test |
+|---|---|---|---|
+| SQL execution accuracy | 51/51 | 27/27 | 17/51 |
+| Document answer cites the right passage | 38/39 | 19/22 | 8/39 |
+| Retrieval Recall@5 / MRR | 1.00 / 0.97 | 1.00 / 0.97 | 0.74 / 0.45 |
+| Precision@5 (one relevant passage, so 0.2 is the usual ceiling) | 0.20 | 0.20 | 0.15 |
+| Citation precision | 0.90 | 0.88 | 0.38 |
+| Claims passing verification | 1.00 | 1.00 | 1.00 |
+| Numerical | 26/26 | 14/14 | 26/26 |
+| Policy compliance (SQL + documents + calculation) | 24/24 | 12/12 | 8/24 |
+| Policy date and version | 22/22 | 11/11 | 22/22 |
+| All expected conflicts reported | 9/9 | 5/6 | 5/9 |
+| Correct abstention | 22/22 | 11/11 | 16/22 |
+
+Original benchmark: unchanged except held-out "answer cites the expected passage", 0.57 to 0.73 (MRR 0.83 to
+0.92). SQL safety 20/20 rejected. FinQA retrieval unchanged (Recall@5 0.820, n=883).
+
+"Claims passing verification" checks quotes and figures against sources; it does not judge whether a sentence
+answers the question. There is no separate measure of faithfulness for model-written text, because no model
+was run. Schema linking is reported only by the original benchmark (73% held-out, 100% dev), and routing is
+not scored separately.
+
+## OCR and table extraction (synthetic, clean fonts)
+
+`python evaluation/ocr/run.py`; RapidOCR 3.10.1.
+
+| Document | Character accuracy | Table figures |
+|---|---|---|
+| Digital text and tables | 1.000 | 26/26 |
+| Scanned text; low-resolution | 1.000 | — |
+| Noisy and blurred | 0.993 | — |
+| Rotated 90° and 180° | 1.000 | — |
+| Scanned two-page statement | 1.000 | 26/26 |
+| Mixed digital and scanned report | 1.000 | 26/26 |
+
+No wrong figures were extracted. These pages are far easier than real scans: no handwriting, stamps, skew,
+photographs, merged cells or multi-column layouts. Table parsing needs a row of years and one label per row.
+
+## Model-backed evaluation: not run
+
+The model was confirmed available through metadata calls; **no benchmark request was sent**, because whether
+the account can be charged cannot be read with an API key. To run it after checking that no billing account is
+linked to the project (Google AI Studio), in Git Bash:
+
+```bash
+export CREDPILOT_FREE_TIER_CONFIRMED=1 CREDPILOT_LLM_PROVIDER=gemini
+python evaluation/independent/run.py --split dev --label gemini     # about 320 requests (estimate)
+python evaluation/independent/run.py --split test --label gemini    # about 320, run once
+python evaluation/public/convfinqa.py --limit 25 --pause 4.5        # 85
+python evaluation/public/spider.py --limit 50 --pause 4.5           # 50
+```
+
+Requests are spaced 4.5 s apart and saved in `evaluation/cache/`. A rate-limit response stops the run and
+writes a `_partial` result; running the same command later continues without repeating completed calls. This
+was tested against a local fake endpoint, not Google. Daily free limits are not published reliably, so the run
+may take more than one day. Do not change prompts after looking at test results.
+

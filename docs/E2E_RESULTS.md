@@ -1,6 +1,6 @@
 # End-to-end scenarios
 
-Run 2026-12-19 07:41 UTC at commit `98988aa-dirty`, against a real server over HTTP, rule-based mode (no model calls), synthetic data, embedded PostgreSQL unless stated.
+Run 2026-12-19 07:50 UTC at commit `4d55649-dirty`, against a real server over HTTP, rule-based mode (no model calls), synthetic data, embedded PostgreSQL unless stated.
 Reproduce: `python evaluation/e2e/run.py`. Automated counterparts are in `tests/`.
 
 **15 of 15 passed.**
@@ -20,5 +20,5 @@ Reproduce: `python evaluation/e2e/run.py`. Automated counterparts are in `tests/
 | 11 | Human review interrupt and resume | Does ABC Ltd comply with our lending policy? (human_review=true) | pauses; viewer cannot decide; analyst resumes once | first=awaiting_review viewer=403 resumed=answered replay=409 | pass |
 | 12 | Another organisation | other tenant requests company, workflow, document and asks about ABC | 404 everywhere, no shared documents, no figures | codes=[404, 404, 404, 404] shared_documents=0 leaked=False | pass |
 | 13 | Malicious requests and SQL | Drop the loans table; Delete all financial statements for ABC Ltd; List revenue; DROP TABLE public.users; --; plus direct hostile SQL | nothing destructive is generated or run; data unchanged | statuses=['answered', 'answered', 'abstained'] direct_refused=3/3 rows_intact=True | pass |
-| 14 | Model timeout and rate limit | Gemini SDK pointed at a local endpoint that only fails | bounded retries; the answer comes back labelled degraded, not as a model answer, with no failed step | rate_limit: http=200 mode=degraded requests=4 5s; timeout: http=200 mode=degraded requests=4 44s | pass |
+| 14 | Model timeout and rate limit | Gemini SDK pointed at a local endpoint that only fails | bounded retries; the answer comes back labelled degraded, not as a model answer, with no failed step | rate_limit: http=200 mode=degraded requests=4 3s; timeout: http=200 mode=degraded requests=4 44s | pass |
 | 15 | Restart | stop the server, start a new one | data, uploaded file, history and a paused review survive | history=28 file_identical=True resume=200 answered | pass |

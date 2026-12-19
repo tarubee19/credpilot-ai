@@ -1,83 +1,150 @@
 # Final implementation report (2026-12-19)
 
-**The project is not complete against every acceptance criterion.** The application works locally end to end
-without a language model. Docker Compose (criterion 18) and real-model behaviour are untested.
+## Honest assessment
 
-## 1. Implemented
-FastAPI backend, PostgreSQL/pgvector schema and migrations, synthetic and SEC data, document ingestion and
-versioning, hybrid retrieval, Text-to-SQL, Decimal calculation engine, policy and temporal engine, conflict
-detection, LangGraph workflow with checkpoints and human review, claim verification, React dashboard,
-500-case benchmark, tests, Docker and CI files, documentation.
+The application is **feature-complete for a local demonstration** and tested in rule-based mode. It is **not
+production-ready**: accuracy with a real model has not been measured, the containers and CI have never run,
+nothing is deployed, no person has reviewed the benchmark, and there has been no security audit.
 
-## 2–3. Structure and architecture
-[ARCHITECTURE.md](ARCHITECTURE.md).
+## Status by area
 
-## 4. Working end to end
-Verified by tests or a browser run: login and roles, organisation isolation, assessment with citations,
-data questions, document questions, policy-by-date and change questions, abstention, conflicts, upload →
-draft → approve, pause and resume for review, dashboard pages, SEC import.
+### Implemented and tested
+FastAPI backend and PostgreSQL/pgvector schema with migrations (upgrade of a populated database tested);
+synthetic and SEC data; ingestion, versioning, approval and effective dates; hybrid retrieval with citations
+and abstention; Text-to-SQL behind a validator and per-organisation read-only roles; Decimal calculations;
+policy and temporal engine; conflict detection; LangGraph workflow with checkpoints and human review; claim
+verification; user management, sessions, lockout and per-document permissions; OCR for scanned, rotated and
+mixed PDFs; table-figure extraction; Gemini provider (live calls checked in the previous session, failure
+paths tested against mocks and a local fake endpoint); React interface; secret scan; mypy and Ruff clean.
 
-## 5. Datasets and licences
-[DATASETS.md](DATASETS.md). SEC (US government data) imported; FinQA dev (MIT) used for retrieval.
+### Implemented but not executed
+Docker images, both compose files, nginx configuration as a container, TLS overlay, backup and restore
+scripts, the GitHub Actions workflow, `import-sec` in this session, Anthropic and OpenAI providers,
+model-backed benchmarks (independent, ConvFinQA, Spider).
 
-## 6. Synthetic data
-16 fictional companies, 80 statements, 48 document versions, 158 chunks, 16 loans.
+### Partially implemented
+| Area | What is missing |
+|---|---|
+| Understanding without a model | Unseen wording fails often (see results) |
+| Evaluation | Model results, human review, faithfulness of model text, separate routing score |
+| OCR | Only clean synthetic pages measured; runs inside the request |
+| Error reporting and monitoring | Structured logs with request ids only; no metrics or alerting |
 
-## 7–9. Database, start, tests
-[README.md](README.md). Tests: `pytest`.
+### Blocked
+| Item | Blocker |
+|---|---|
+| Model benchmarks | Confirmation that the Google project cannot be charged |
+| Container build and tests | Docker is not installed (system install needs your approval) |
+| CI run | Nothing has been pushed |
+| Deployment | No host, domain or approval |
 
-## 10. Test results
-75 passed (43 unit, 23 workflow, 9 API), 0 failed. Browser smoke passed. Migrations upgrade/downgrade/upgrade
-with no model drift. Ruff clean.
+### Not implemented
+MFA, self-service password reset, virus scanning, background job queue, frontend unit tests, load testing,
+encryption of stored files, Spider 2.0.
 
-## 11. Benchmark results
-[EVALUATION.md](EVALUATION.md). The honest headline: on first sight of differently worded questions, the
-offline parser scored **11/30 on SQL and 5/22 on conflict/abstention**. After fixing two bugs: 22/30 and
-22/22, but those cases are no longer unseen. Document answers cite the right passage only 50% of the time on
-paraphrases. FinQA retrieval Recall@5: 0.82 offline (n=883), 0.84 with local models (n=200).
+## Test results
 
-## 12. Docker
-`docker compose up -d --build --wait` — see [DEPLOYMENT.md](DEPLOYMENT.md). Never executed.
+`python scripts/ci_local.py`: **154 passed, 0 failed**; the opt-in live test was not run.
 
-## 13. Deployment
-Not deployed. No credentials or approval for any hosting.
+| Part | Tests |
+|---|---|
+| Units, adapters, pacing, upgrade and operator commands | 64 |
+| Workflow and original benchmark check | 24 |
+| Model provider and API | 37 |
+| Accounts, permissions, isolation | 16 |
+| Documents and OCR | 13 |
 
-## 14. Missing credentials
-`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`. Optional SEC contact User-Agent (a generic one was accepted).
+Also passing: Ruff, mypy (44 files; it was 59 errors at the start of this run, no ignore comments added),
+backend wheel build, frontend lint, type check and build, benchmark ground truth reproduction, secret scan.
 
-## 15. Known limitations
-README "Main limitations" and EVALUATION.md "Not measured".
+End-to-end scenarios: **15/15** ([details](docs/E2E_RESULTS.md)). Browser test: passed, with the production
+Content-Security-Policy applied. `pip-audit` and `npm audit`: no known vulnerabilities.
 
-## 16. Incomplete
-Real-LLM verification; Docker and CI runs; deployment; OCR test; Redis/Celery (deliberately omitted);
-monitoring/LangSmith; user management; ConvFinQA/Spider/Spider 2.0; frontend unit tests; load testing.
+The scenario run found two real defects that the unit tests had missed, both fixed with tests:
 
-## 17. Security
-[SECURITY.md](SECURITY.md), including the gaps.
+1. Gemini timeouts were never recognised, because the Google SDK raises `httpx2` errors.
+2. The word "executive's" produced a token "s" that matched "lender's", so an unanswerable question was
+   answered with an unrelated loan clause.
 
-## 18. Commands to run next
+A benchmark run also found that two processes saving the same upload could crash; fixed.
+
+## Measured results
+
+Without a model ([full tables](EVALUATION.md)):
+
+| Independent benchmark | Dev | Test |
+|---|---|---|
+| SQL execution accuracy | 51/51 | 17/51 |
+| Document answer cites the right passage | 38/39 | 8/39 |
+| Policy compliance | 24/24 | 8/24 |
+| Correct abstention | 22/22 | 16/22 |
+| Retrieval Recall@5 | 1.00 | 0.74 |
+
+The test split is not blind (same author) and development gains largely do not transfer. FinQA retrieval
+Recall@5 0.820 (n=883). OCR: 0.99–1.00 character accuracy and 26/26 table figures on synthetic documents.
+
+## Live model
+
+Provider Gemini, model `gemini-3.5-flash-lite`, confirmed available today by metadata calls. **No generation
+request was sent in this run**, so there are no new token counts, latencies or errors. From the previous
+session's few live calls, tokens per question (input / output): assessment about 1,000 / 280, data query
+1,030 / 260 (before its summary was removed), policy question 305 / 137, refusal 0. An invalid key failed
+visibly.
+
+## Known limitations
+
+- A document question about something absent can still be answered with a loosely related passage.
+- A destructive request such as "Drop the loans table" runs nothing, but may get an unrelated answer instead
+  of a refusal.
+- With default settings, a model outage can hold a request for minutes (45 s × 3 attempts per call), close to
+  the proxy's 300 s limit.
+- Everything in [SECURITY.md](SECURITY.md) "Known gaps" and README "Main limitations".
+
+## Commands for you
 
 ```powershell
+# Run locally (PowerShell)
 cd E:\credpilot-ai
 .\.venv\Scripts\activate
+credpilot migrate          # applies the new 0002 migration to your existing data
 credpilot serve
 # second terminal
 cd E:\credpilot-ai\frontend
 $env:PATH = "E:\credpilot-ai\.tools\node-v22.24.0-win-x64;$env:PATH"
 npm run dev
 ```
-Password: `var\demo_password.txt`.
 
-## 19. Before pushing to GitHub
-1. `git log --stat` and read the diff; check the screenshots contain nothing you mind publishing.
-2. `git status` shows no `.env` or `var/`.
-3. Choose a licence; none has been added.
-4. Commits carry your Git name and email; confirm that is what you want public.
-5. The work is on `dev`; the repository has no `main` commit yet. `git push -u origin dev` (CI will run;
-   the image job is the first real test of the Docker files).
-6. Decide what to do with the nested empty `credpilot-ai\` folder (ignored by Git, left untouched).
+```powershell
+# Model benchmarks, only after checking billing is off for the key's project
+$env:CREDPILOT_FREE_TIER_CONFIRMED="1"; $env:CREDPILOT_LLM_PROVIDER="gemini"
+python evaluation\independent\run.py --split dev --label gemini
+python evaluation\independent\run.py --split test --label gemini
+python evaluation\public\convfinqa.py --limit 25 --pause 4.5
+python evaluation\public\spider.py --limit 50 --pause 4.5
+```
 
-## Notes on the environment
-Built without Docker, Node or PostgreSQL installed. Local tools are in `.tools\` and runtime data in `var\`,
-both ignored by Git. No system settings were changed. The test run used a generic SEC client name; your email
-was not sent anywhere.
+Containers and hosting: [DEPLOYMENT.md](DEPLOYMENT.md). Human review: fill in
+`evaluation/independent/review_queue.csv`. Before pushing: read the diff, check the screenshots, choose a
+licence, then `git push -u origin dev`, which starts CI for the first time.
+
+## Project overview
+
+- **Purpose:** credit decision support that answers with evidence or abstains. It never approves or moves money.
+- **Architecture, workflow, ER diagram, retrieval, SQL, providers, ingestion, review:** [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Security:** [SECURITY.md](SECURITY.md) · **Datasets and licences:** [DATASETS.md](DATASETS.md) ·
+  **Method and results:** [EVALUATION.md](EVALUATION.md) · **Setup:** [README.md](README.md)
+- **Screens:** [docs/screenshots](docs/screenshots)
+
+Demo walkthrough: sign in as analyst; ask the assessment question in the README; open Evidence, SQL, Ratios
+and Conflicts; ask a question with no answer; tick "Pause adverse results for review"; sign in as admin,
+upload a scanned PDF, check the OCR confidence, approve it and ask about it.
+
+## CV description
+
+> Built CredPilot AI, a credit decision-support application (FastAPI, PostgreSQL/pgvector, LangGraph, React)
+> that answers financial and policy questions with cited evidence or abstains. Calculations, policy rules and
+> permissions are deterministic; a language model is optional and confined to interpretation, with SQL limited
+> by a validator and per-tenant read-only database roles. Added OCR ingestion, human-in-the-loop review,
+> role-based access, and an evaluation suite that reports held-out results alongside development results.
+
+Do not add accuracy figures to this without saying they are rule-based and synthetic.

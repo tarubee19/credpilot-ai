@@ -8,7 +8,10 @@ flowchart LR
   G --> DB[(PostgreSQL + pgvector)]
   G --> CALC[Decimal calculation engine]
   G --> POL[Policy + temporal engine]
-  G -.optional.-> LLM[Anthropic / OpenAI]
+  G -.optional.-> LLM[Gemini / Anthropic / OpenAI]
+  API --> ING[Ingestion: text, OCR, tables]
+  ING --> DB
+  ING --> FS[(original files)]
 ```
 
 ## Workflow
@@ -72,12 +75,53 @@ erDiagram
   document_versions ||--o{ policy_rules : "extracted thresholds"
   chunks ||--o{ policy_rules : "source quote"
   users ||--o{ workflows : asks
+  documents ||--o{ document_access : "restricted to"
+  users ||--o{ document_access : granted
   workflows ||--o{ agent_tasks : trace
   organisations ||--o{ audit_events : logs
 ```
 
 Policies are documents of type `lending_policy`, `policy_amendment` or `risk_guideline`; their versions are
 `document_versions`. Metrics are calculated on demand rather than stored.
+
+## Retrieval and Text-to-SQL
+
+Retrieval filters by organisation, user permissions, approval status and effective date **before** ranking;
+ranks by pgvector similarity and BM25 (with a small lending-term expansion), fuses the two by reciprocal rank,
+reranks, and abstains below a floor. Passages flagged as prompt injection are never used.
+
+Text-to-SQL produces one statement (rules, or a model given the view catalogue), which must pass a SQLGlot
+allow-list and then runs as the organisation's read-only PostgreSQL role with a timeout and row cap. A rejected
+or failing statement is retried a bounded number of times, then reported.
+
+## Model providers
+
+`llm/provider.py` is the only place that talks to a model. Gemini uses `generate_content` with a JSON schema;
+the response is validated again in code. Configuration and key errors are fatal (503); quota, timeout and
+server errors fall back to rules and are labelled **degraded**. Company, year and date suggested by a model are
+accepted only if the question supports them. There is no free-form tool calling: the graph decides which tools
+run, and the model never receives a tool that writes.
+
+## Ingestion and OCR
+
+```mermaid
+flowchart LR
+  F[upload] --> V[type, content and size checks] --> H{same hash?}
+  H -->|yes| D[return existing]
+  H -->|no| P[per page: text layer, or OCR if scanned] --> T[table rows -> candidate figures]
+  T --> C[chunk, embed, flag injection] --> R[extract policy rules] --> S[(draft version + original file)]
+  S --> AP{admin approves?}
+```
+
+Candidate table figures are never written into the financial statements. Approved ones that disagree with the
+database are reported as conflicts. OCR is RapidOCR (PaddleOCR models on ONNX Runtime), run locally; a page
+that reads badly is retried at other rotations.
+
+## Human in the loop
+
+Two points: a draft document has no effect until an administrator approves it; and a run with
+`human_review=true` whose result is adverse stops at a LangGraph interrupt until an analyst accepts, rejects or
+escalates it, once. The pause survives a server restart.
 
 ## Policy precedence
 
@@ -90,17 +134,21 @@ Drafts, rejected, expired and future versions are listed as not applied. Upload 
 
 ## API
 
-Interactive reference at `/docs`. All routes except health and login need a bearer token.
+Interactive reference at `/docs` (disabled in production). All routes except health and login need a bearer token.
 
 | Route | Role |
 |---|---|
 | `POST /api/auth/login`, `GET /api/me` | any |
+| `POST /api/auth/logout`, `/api/auth/password` | signed in |
+| `GET/POST /api/users`, `PATCH /api/users/{id}` | admin |
 | `GET /api/companies`, `/api/companies/{id}/financials` | viewer |
 | `POST /api/query`, `GET /api/workflows[/{id}]` | viewer |
 | `POST /api/workflows/{id}/review` | analyst |
 | `GET /api/documents`, `/api/document-versions/{id}/chunks`, `/api/chunks/{id}`, `/api/policy` | viewer |
 | `POST /api/documents` (always creates a draft) | analyst |
 | `PATCH /api/document-versions/{id}` (approve/reject) | admin |
+| `PUT /api/documents/{id}/access` | admin |
+| `GET /api/document-versions/{id}/file` (original) | viewer with access |
 | `GET /api/audit` | admin |
 | `GET /api/evaluation`, `/health`, `/health/ready` | viewer / public |
 

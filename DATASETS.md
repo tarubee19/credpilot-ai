@@ -35,3 +35,21 @@ on them.
   injection.
 
 The documents are short and uniform. They test mechanics, not the difficulty of real filings.
+
+## Independent benchmark world (seed 90210)
+
+26 fictional companies with their own policies and documents, separate from the demo data. 489 cases in dev,
+validation and test splits, machine-verified, **none reviewed by a person**. See
+[evaluation/independent/README.md](evaluation/independent/README.md); the review queue is
+`evaluation/independent/review_queue.csv` (109 cases).
+
+## Synthetic scan collection
+
+`evaluation/ocr/collection.py` generates 11 PDFs from constants: digital, scanned, low-resolution,
+noisy and blurred, rotated 90° and 180°, multi-page statements, a mixed report and two policy versions.
+No external documents or personal data are used.
+
+## OCR models
+
+RapidOCR ships PaddleOCR detection and recognition models (Apache-2.0) inside its Python package; check the
+package's licence files before redistribution.

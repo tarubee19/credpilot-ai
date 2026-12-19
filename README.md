@@ -13,11 +13,16 @@ policy documents set the rules; a verifier checks the claims.
 
 ## Status
 
-Works with **no API key** (rule-based mode, the default) or with **Gemini** (live mode, checked with a few
-real calls; no benchmark has been run with a model yet). The Anthropic and OpenAI providers are implemented
-but **have never been run against a real API**.
-Docker files and CI are written but **have never been executed**. See
-[FINAL_IMPLEMENTATION_REPORT.md](FINAL_IMPLEMENTATION_REPORT.md).
+| | |
+|---|---|
+| Rule-based mode (default, no API key) | Works end to end; tested |
+| Gemini live mode | Works; checked with a few real calls. **No accuracy benchmark has been run with a model** |
+| Anthropic / OpenAI providers | Written; never run against a real API |
+| Docker Compose and CI | Written and statically checked; **never executed** |
+| Deployment | Not deployed |
+
+Full detail: [FINAL_IMPLEMENTATION_REPORT.md](FINAL_IMPLEMENTATION_REPORT.md) ·
+[end-to-end scenarios](docs/E2E_RESULTS.md) · [screens](docs/screenshots).
 
 ## Quick start (no Docker, no database server)
 
@@ -26,7 +31,7 @@ Needs Python 3.11–3.13 and Node 20+. PostgreSQL with pgvector comes from a Pyt
 ```bash
 python -m venv .venv
 .venv/Scripts/activate            # Linux/macOS: source .venv/bin/activate
-pip install -e ".[dev,llm,local-models,embedded-db]"
+pip install -e ".[dev,llm,local-models,embedded-db,ocr]"
 credpilot seed                    # migrates, generates 16 companies and 48 documents
 credpilot serve                   # API on http://127.0.0.1:8000  (docs at /docs)
 ```
@@ -85,18 +90,30 @@ fails the request; a quota, timeout or server error is shown as **degraded** in 
 On Google's free tier, submitted content may be used to improve their products. Use synthetic or public data
 only. Changing the embedding provider requires `credpilot seed --reset` (**this deletes all data**).
 
+## Users and documents
+
+Administrators create accounts on the **Users** page (or `POST /api/users`); there is no self-registration.
+For a real installation with no demo data: `credpilot create-admin --org "Your Org" --email you@example.com`.
+
+Uploads are drafts until an administrator approves them. Scanned PDF pages are read with OCR (locally),
+labelled with a confidence, and should be checked against the stored original. An administrator can restrict a
+non-policy document to named users (`PUT /api/documents/{id}/access`).
+
 ## Test and evaluate
 
 ```bash
-pytest                                   # real PostgreSQL, a throwaway database; no model calls
-CREDPILOT_LIVE_TESTS=1 pytest tests/test_live_llm.py   # one real Gemini call
-python evaluation/generate_benchmark.py
-python evaluation/run_eval.py            # 500 cases
+pytest                                   # real PostgreSQL, throwaway databases; no model calls
+python scripts/ci_local.py               # everything CI checks except containers
+python evaluation/e2e/run.py             # 15 scenarios against a real server
+python evaluation/run_eval.py            # original benchmark, 500 cases
+python evaluation/independent/run.py --split dev --label mine
+python evaluation/ocr/run.py             # OCR and table extraction accuracy
 python evaluation/finqa_retrieval.py     # external retrieval benchmark
-python tests/e2e/browser_smoke.py http://127.0.0.1:5173   # needs playwright + both servers
+CREDPILOT_LIVE_TESTS=1 pytest tests/test_live_llm.py   # one real Gemini call
 ```
 
-Results and their limits: [EVALUATION.md](EVALUATION.md).
+Model-backed benchmarks refuse to run unless `CREDPILOT_FREE_TIER_CONFIRMED=1`; see
+[EVALUATION.md](EVALUATION.md). Results and their limits are there too.
 
 ## Documentation
 
@@ -106,8 +123,10 @@ Results and their limits: [EVALUATION.md](EVALUATION.md).
 
 ## Main limitations
 
-- Without a language model, only the supported question shapes are understood (held-out SQL: 73%).
+- Without a language model, only familiar phrasings work. On unseen wording: SQL 17/51, document answers 8/39.
+- Real-model accuracy is unmeasured.
 - Document answers are extracted sentences, not composed prose.
 - Policy rules are extracted only from sentences shaped like "X must be at least N".
-- OCR runs only if Tesseract is installed and is untested.
-- Uploads are processed synchronously; there is no background queue.
+- OCR was measured on clean synthetic pages only. It runs inside the upload request (several seconds a page,
+  at most 20 scanned pages).
+- Containers and CI have never run; nothing is deployed.

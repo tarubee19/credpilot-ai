@@ -96,3 +96,25 @@ before any change made in response to it:
 | Correct abstention | 22/22 | 11/11 | 11/22 |
 
 The test column shows how much the deterministic parser depends on familiar wording.
+
+### After the rule-based fixes (2026-12-19, no model)
+
+Fixes were chosen from dev and validation failures only: SQL grouping, year-over-year and "three largest";
+initials no longer end a sentence; related lending terms match; only the best-matching sentences are cited.
+
+| Measure | Dev before → after | Validation before → after | Test before → after |
+|---|---|---|---|
+| SQL execution accuracy | 43 → 51 /51 | 21 → 27 /27 | 14 → 17 /51 |
+| Document answer cites the right passage | 19 → 38 /39 | 8 → 19 /22 | 7 → 8 /39 |
+| Policy compliance, exact | 24 → 24 /24 | 12 → 12 /12 | 8 → 8 /24 |
+| All expected conflicts reported | 9 → 9 /9 | 5 → 5 /6 | 5 → 5 /9 |
+| Correct abstention | 22 → 22 /22 | 11 → 11 /11 | 11 → 16 /22 |
+| Citation precision (documents) | 0.25 → 0.90 | 0.20 → 0.88 | 0.09 → 0.38 |
+| Wrongly abstained on document questions | 0.15 → 0.00 | 0.18 → 0.05 | 0.15 → 0.38 |
+
+**The gains mostly do not carry over to unseen wording.** On the test split, citing fewer weak sentences
+means the system now often abstains where it previously cited something irrelevant.
+
+The test split was run twice after the fixes (totals only). The second run followed one more change (matching
+"interest rate" to "per annum"), which came from a regression on the original benchmark's dev cases; the test
+totals did not change. Original benchmark: no category got worse. FinQA retrieval: unchanged (Recall@5 0.82).

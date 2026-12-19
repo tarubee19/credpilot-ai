@@ -14,6 +14,7 @@ from ..finance import calc
 from ..models import Chunk, DocumentVersion
 from ..policy.temporal import covers
 from ..rag.embeddings import content_tokens
+from ..rag.terms import expand
 
 STATUS_WORDS = {"compliant": "Compliant", "non_compliant": "Non-compliant",
                 "indeterminate": "Indeterminate", "requires_review": "Requires review"}
@@ -52,8 +53,11 @@ def _metric_in(question: str) -> str | None:
     return next((m for p, m in METRIC_PHRASES if re.search(p, low)), None)
 
 
-def best_sentences(question: str, hits: list[dict], limit: int = 3) -> list[tuple[dict, str]]:
-    q = set(content_tokens(question))
+def best_sentences(question: str, hits: list[dict], limit: int = 2,
+                   ignore: str = "") -> list[tuple[dict, str]]:
+    """The sentences that match the question best. The company's name is ignored: it
+    occurs in most of a company's sentences and so says nothing about which one answers."""
+    q = set(content_tokens(expand(question))) - set(content_tokens(ignore))
     scored = []
     for rank, hit in enumerate(hits):
         for pos, s in enumerate(sentences(hit["text"])):
@@ -64,7 +68,9 @@ def best_sentences(question: str, hits: list[dict], limit: int = 3) -> list[tupl
                 scored.append((-overlap, rank, pos, hit, s))
     scored.sort(key=lambda t: t[:3])
     out, seen = [], set()
-    for _, _, _, hit, s in scored:
+    for score, _, _, hit, s in scored:
+        if score != scored[0][0]:  # weaker matches would be cited without answering
+            break
         if s not in seen:
             seen.add(s)
             out.append((hit, s))
@@ -163,7 +169,8 @@ def build(state: dict) -> dict:
         _changes(c, state)
 
     if intent == "document_question":
-        chosen = best_sentences(state["question"], state.get("evidence") or [])
+        chosen = best_sentences(state["question"], state.get("evidence") or [],
+                                ignore=(state.get("company") or {}).get("name", ""))
         for hit, sentence in chosen:
             cite = _doc_citation(c, hit["chunk_id"], sentence, hit["title"], hit["version"], hit["page"])
             c.add("Answer", "document", f"{hit['title']} ({hit['version']}): {sentence}", [cite],

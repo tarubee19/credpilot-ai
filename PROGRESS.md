@@ -15,6 +15,10 @@ Gemini `gemini-3.5-flash-lite` through the real workflow. Tokens per question (i
 about 1,000 / 280; data query 1,030 / 260 (before its summary was removed); policy question 305 / 137;
 refusal 0. Invalid key: request fails visibly. Free-tier rate limits are not published; check AI Studio.
 
+## Continuation phases 2 and 3 (2026-12-19)
+Independent benchmark (489 cases) built and verified; rule-based baseline and fixes measured (EVALUATION.md).
+Tests now 107 passed (49 unit, 25 LLM, 23 workflow, 9 API, 1 benchmark), 1 opt-in live test.
+
 ## Blockers
 No Docker. A model-backed benchmark needs approval first.
 
@@ -33,5 +37,4 @@ cd frontend && npm run dev      # terminal 2
 ```
 
 ## Exact next task
-Phase 2: build the independent benchmark (dev / validation / held-out) in a new directory, with ground truth
-computed or verified without the model.
+Run the independent benchmark with Gemini (needs approval), then phases 4 (public benchmarks) and 5 (CI).

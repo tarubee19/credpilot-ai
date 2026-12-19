@@ -30,7 +30,8 @@ class Extracted:
 
 def sentences(text: str) -> list[str]:
     flat = re.sub(r"\s+", " ", text)
-    return [s.strip() for s in re.split(r"(?<=[.;])\s+(?=[A-Z])", flat) if s.strip()]
+    # A single capital before the full stop is an initial ("J. Whitfield"), not the end of a sentence.
+    return [s.strip() for s in re.split(r"(?<=[.;])(?<!\b[A-Z]\.)\s+(?=[A-Z])", flat) if s.strip()]
 
 
 def extract_rules(text: str) -> list[Extracted]:

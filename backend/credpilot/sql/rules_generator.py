@@ -2,6 +2,7 @@
 shapes. It returns None rather than guessing when a question is not understood."""
 import re
 
+from ..db import LINE_ITEMS
 from .catalog import TERMS
 
 RATIOS = {
@@ -16,6 +17,9 @@ RATIOS = {
 }
 _COMPARE = {"above": ">", "over": ">", "greater than": ">", "more than": ">", "exceeding": ">",
             "below": "<", "under": "<", "less than": "<", "at least": ">=", "at most": "<="}
+
+
+_NUMBERS = {"two": "2", "three": "3", "four": "4", "five": "5", "ten": "10"}
 
 
 def quote(value: str) -> str:
@@ -43,6 +47,7 @@ def find_metric(q: str) -> tuple[str, str] | None:
 def generate(question: str, companies: list[str], industries: list[str]) -> str | None:
     q = re.sub(r"\s+", " ", question.lower().replace("'s", "").replace("’s", ""))
     q = re.sub(r"\bfy ?(?=20\d\d\b)", "", q)  # "FY2023" means 2023
+    q = re.sub(rf"\b({'|'.join(_NUMBERS)})\b", lambda m: _NUMBERS[m[1]], q)
     named = [c for c in companies if re.search(rf"\b{re.escape(c.lower())}\b", q)]
     industry = next((i for i in industries if re.search(rf"\b{re.escape(i.lower())}\b", q)), None)
     years = [int(y) for y in re.findall(r"\b(20\d\d)\b", q)]
@@ -92,6 +97,21 @@ def generate(question: str, companies: list[str], industries: list[str]) -> str 
 
     year_clause = [f"fiscal_year = {years[0]}"] if years else [latest]
 
+    if re.search(r"\b(by|per|each) (industry|sector)\b", q):
+        fn = "avg" if re.search(r"\b(average|mean)\b", q) else "sum"
+        return select(f"industry, round({fn}({expr}), 4) as {alias}", year_clause,
+                      " group by industry order by industry")
+
+    moved = re.search(r"\b(fell|fall|declined|decreased|dropped|rose|grew|increased)\b", q)
+    if moved and len(set(years)) == 2 and re.search(r"\b(which|list|whose)\b", q) and not named:
+        op = ">" if moved[1] in ("rose", "grew", "increased") else "<"
+        now, before = (re.sub(rf"\b({'|'.join(LINE_ITEMS)})\b", rf"{t}.\1", expr) for t in ("c", "p"))
+        conds = [f"c.fiscal_year = {max(years)}", f"p.fiscal_year = {min(years)}", f"{now} {op} {before}"]
+        if industry:
+            conds.append(f"c.industry = {quote(industry)}")
+        return ("select c.company_name from analytics.financials c join analytics.financials p "
+                f"on p.company_id = c.company_id where {' and '.join(conds)} order by c.company_name")
+
     agg = re.search(r"\b(average|mean|total|sum|combined)\b", q)
     ranking = re.search(r"\b(highest|largest|most|greatest|best|lowest|smallest|least|worst|top|bottom)\b", q)
     if agg and not ranking:  # "lowest total debt" ranks companies; it does not sum them
@@ -111,11 +131,12 @@ def generate(question: str, companies: list[str], industries: list[str]) -> str 
         return select(f"company_name, {expr} as {alias}", year_clause + [f"{expr} < 0"],
                       " order by company_name")
 
-    top = re.search(r"\b(?:top|bottom) (\d+)\b", q)
+    top = re.search(r"\b(?:top|bottom) (\d+)\b|\b(\d+) (?=largest|highest|biggest|smallest|lowest)|"
+                    r"\bwhich (\d+) compan", q)
     superlative = re.search(r"\b(highest|largest|most|greatest|best|lowest|smallest|least|worst)\b", q)
     if top or superlative:
         low = bool(re.search(r"\b(lowest|smallest|least|worst|bottom)\b", q))
-        n = int(top.group(1)) if top else 1
+        n = int(next(g for g in top.groups() if g)) if top else 1
         columns = f"company_name, {expr} as {alias}"
         if len(named) == 1 and "year" in q:
             columns = f"fiscal_year, {expr} as {alias}"

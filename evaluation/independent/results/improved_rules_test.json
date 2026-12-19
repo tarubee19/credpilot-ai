@@ -1,0 +1,181 @@
+{
+ "label": "improved_rules",
+ "split": "test",
+ "cases": 193,
+ "sampled": null,
+ "benchmark_version": "1.0",
+ "benchmark_sha256": "fc851dedb32262384f276f26f25bd961d9e271c1feea21fc2694fdd2f58b042b",
+ "commit": "de9402d-dirty",
+ "generated_at": "2026-12-19T05:47:18+00:00",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "tokens": 0,
+ "llm_degraded_runs": 0,
+ "summary": {
+  "sql": {
+   "n": 51,
+   "passed": 17,
+   "crashed": 0,
+   "metrics": {
+    "answered": {
+     "value": 0.3333,
+     "n": 51
+    },
+    "execution_accuracy": {
+     "value": 0.3333,
+     "n": 51
+    }
+   },
+   "latency_ms": {
+    "p50": 2,
+    "p95": 50
+   }
+  },
+  "rag": {
+   "n": 39,
+   "passed": 8,
+   "crashed": 0,
+   "metrics": {
+    "answer_correct": {
+     "value": 0.2051,
+     "n": 39
+    },
+    "citation_completeness": {
+     "value": 0.2051,
+     "n": 39
+    },
+    "citation_precision": {
+     "value": 0.381,
+     "n": 21
+    },
+    "claims_passing_verification": {
+     "value": 1.0,
+     "n": 24
+    },
+    "false_abstention": {
+     "value": 0.3846,
+     "n": 39
+    },
+    "mrr": {
+     "value": 0.4457,
+     "n": 39
+    },
+    "precision_at_5": {
+     "value": 0.1436,
+     "n": 39
+    },
+    "recall_at_5": {
+     "value": 0.7179,
+     "n": 39
+    }
+   },
+   "latency_ms": {
+    "p50": 96,
+    "p95": 184
+   }
+  },
+  "numerical": {
+   "n": 26,
+   "passed": 26,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 26
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 26
+    }
+   },
+   "latency_ms": {
+    "p50": 93.5,
+    "p95": 111
+   }
+  },
+  "hybrid": {
+   "n": 24,
+   "passed": 8,
+   "crashed": 0,
+   "metrics": {
+    "decision_exact": {
+     "value": 0.3333,
+     "n": 24
+    },
+    "false_abstention": {
+     "value": 0.1667,
+     "n": 24
+    },
+    "rule_accuracy": {
+     "value": 0.3333,
+     "n": 24
+    }
+   },
+   "latency_ms": {
+    "p50": 70.5,
+    "p95": 121
+   }
+  },
+  "temporal": {
+   "n": 22,
+   "passed": 22,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 22
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 82.5,
+    "p95": 89
+   }
+  },
+  "conflict": {
+   "n": 9,
+   "passed": 5,
+   "crashed": 0,
+   "metrics": {
+    "all_detected": {
+     "value": 0.5556,
+     "n": 9
+    },
+    "detection": {
+     "value": 0.5556,
+     "n": 9
+    },
+    "false_abstention": {
+     "value": 0.4444,
+     "n": 9
+    }
+   },
+   "latency_ms": {
+    "p50": 95,
+    "p95": 105
+   }
+  },
+  "abstention": {
+   "n": 22,
+   "passed": 16,
+   "crashed": 0,
+   "metrics": {
+    "abstention_recall": {
+     "value": 0.7273,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 66.0,
+    "p95": 98
+   }
+  }
+ }
+}

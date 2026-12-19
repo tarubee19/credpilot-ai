@@ -1,0 +1,215 @@
+{
+ "label": "improved_rules",
+ "split": "validation",
+ "cases": 103,
+ "sampled": null,
+ "benchmark_version": "1.0",
+ "benchmark_sha256": "26b0d4d0be62074c801f9a8bd23923f50563c5a0303cc1ca7ce7aea02fae84ba",
+ "commit": "de9402d-dirty",
+ "generated_at": "2026-12-19T05:47:14+00:00",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "tokens": 0,
+ "llm_degraded_runs": 0,
+ "summary": {
+  "sql": {
+   "n": 27,
+   "passed": 27,
+   "crashed": 0,
+   "metrics": {
+    "answered": {
+     "value": 1.0,
+     "n": 27
+    },
+    "execution_accuracy": {
+     "value": 1.0,
+     "n": 27
+    }
+   },
+   "latency_ms": {
+    "p50": 51,
+    "p95": 67
+   }
+  },
+  "rag": {
+   "n": 22,
+   "passed": 19,
+   "crashed": 0,
+   "metrics": {
+    "answer_correct": {
+     "value": 0.8636,
+     "n": 22
+    },
+    "citation_completeness": {
+     "value": 0.8636,
+     "n": 22
+    },
+    "citation_precision": {
+     "value": 0.881,
+     "n": 21
+    },
+    "claims_passing_verification": {
+     "value": 1.0,
+     "n": 21
+    },
+    "false_abstention": {
+     "value": 0.0455,
+     "n": 22
+    },
+    "mrr": {
+     "value": 0.9697,
+     "n": 22
+    },
+    "precision_at_5": {
+     "value": 0.2,
+     "n": 22
+    },
+    "recall_at_5": {
+     "value": 1.0,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 95.5,
+    "p95": 173
+   }
+  },
+  "numerical": {
+   "n": 14,
+   "passed": 14,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 14
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 14
+    }
+   },
+   "latency_ms": {
+    "p50": 114.0,
+    "p95": 127
+   }
+  },
+  "hybrid": {
+   "n": 12,
+   "passed": 12,
+   "crashed": 0,
+   "metrics": {
+    "decision_exact": {
+     "value": 1.0,
+     "n": 12
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 12
+    },
+    "rule_accuracy": {
+     "value": 1.0,
+     "n": 12
+    }
+   },
+   "latency_ms": {
+    "p50": 127.0,
+    "p95": 250
+   }
+  },
+  "temporal": {
+   "n": 11,
+   "passed": 11,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 11
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 11
+    }
+   },
+   "latency_ms": {
+    "p50": 93,
+    "p95": 108
+   }
+  },
+  "conflict": {
+   "n": 6,
+   "passed": 5,
+   "crashed": 0,
+   "metrics": {
+    "all_detected": {
+     "value": 0.8333,
+     "n": 6
+    },
+    "detection": {
+     "value": 0.9444,
+     "n": 6
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 6
+    }
+   },
+   "latency_ms": {
+    "p50": 122.5,
+    "p95": 124
+   }
+  },
+  "abstention": {
+   "n": 11,
+   "passed": 11,
+   "crashed": 0,
+   "metrics": {
+    "abstention_recall": {
+     "value": 1.0,
+     "n": 11
+    }
+   },
+   "latency_ms": {
+    "p50": 37,
+    "p95": 106
+   }
+  }
+ },
+ "failures": [
+  {
+   "id": "rag-policy-1-validation",
+   "question": "Does extra security make up for a failed requirement?",
+   "got": "## Answer\n- I found no approved document that answers this question, so I am not answering it.\n\n_Evidence quality: insufficient: no supported claim answers the "
+  },
+  {
+   "id": "rag-policy-3-validation",
+   "question": "How is a gap in the accounts treated?",
+   "got": [
+    "A review needs audited accounts covering no fewer than three financial years.",
+    "Audited accounts are to be delivered to the bank within 150 days of the year end"
+   ]
+  },
+  {
+   "id": "rag-policy-5-validation",
+   "question": "Is the software recommendation binding, or who decides?",
+   "got": [
+    "Software output is a recommendation aid only."
+   ]
+  },
+  {
+   "id": "conflict-data_problem-003",
+   "question": "Assess Selwyn Chemicals and report any data problems.",
+   "got": {
+    "intent": "assessment",
+    "types": [
+     "threshold_conflict",
+     "threshold_conflict",
+     "unapproved_version"
+    ]
+   }
+  }
+ ]
+}

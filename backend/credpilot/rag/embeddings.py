@@ -10,6 +10,7 @@ from functools import lru_cache
 
 from ..config import get_settings
 from ..models import EMBEDDING_DIM
+from .terms import variants
 
 STOP = frozenset(["a", "an", "and", "are", "as", "at", "be", "been", "by", "can", "did", "do", "does", "for", "from", "had", "has", "have", "how", "in", "is", "it", "its", "may", "must", "no", "not", "of", "on", "or", "our", "shall", "should", "than", "that", "the", "their", "there", "this", "to", "was", "were", "what", "when", "which", "who", "will", "with", "would", "you", "your", "we", "about", "any", "all", "after", "before", "during", "into", "over", "under", "me", "my", "tell", "give", "show", "please", "policy", "company", "document"])
 
@@ -76,10 +77,13 @@ def rerank(query: str, passages: list[str]) -> list[float]:
     q = set(content_tokens(query))
     if not q:
         return [0.0] * len(passages)
+    forms = {t: variants(t) for t in q}
+    wanted = set().union(*forms.values())
     scores = []
     for p in passages:
         toks = content_tokens(p)
-        coverage = len(q & set(toks)) / len(q)
-        density = sum(t in q for t in toks) / (len(toks) + 10)
+        found = set(toks)
+        coverage = sum(bool(forms[t] & found) for t in q) / len(q)
+        density = sum(t in wanted for t in toks) / (len(toks) + 10)
         scores.append(round(0.85 * coverage + 0.15 * min(1.0, density * 3), 6))
     return scores

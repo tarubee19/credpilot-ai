@@ -1,0 +1,191 @@
+{
+ "label": "improved_rules",
+ "split": "dev",
+ "cases": 193,
+ "sampled": null,
+ "benchmark_version": "1.0",
+ "benchmark_sha256": "70bc26ec675f389a471a95ea9e5944033cf75ba67c8af2d22b9e349a98601cdc",
+ "commit": "de9402d-dirty",
+ "generated_at": "2026-12-19T05:47:20+00:00",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "tokens": 0,
+ "llm_degraded_runs": 0,
+ "summary": {
+  "sql": {
+   "n": 51,
+   "passed": 51,
+   "crashed": 0,
+   "metrics": {
+    "answered": {
+     "value": 1.0,
+     "n": 51
+    },
+    "execution_accuracy": {
+     "value": 1.0,
+     "n": 51
+    }
+   },
+   "latency_ms": {
+    "p50": 50,
+    "p95": 62
+   }
+  },
+  "rag": {
+   "n": 39,
+   "passed": 38,
+   "crashed": 0,
+   "metrics": {
+    "answer_correct": {
+     "value": 0.9744,
+     "n": 39
+    },
+    "citation_completeness": {
+     "value": 0.9744,
+     "n": 39
+    },
+    "citation_precision": {
+     "value": 0.8974,
+     "n": 39
+    },
+    "claims_passing_verification": {
+     "value": 1.0,
+     "n": 39
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 39
+    },
+    "mrr": {
+     "value": 0.9744,
+     "n": 39
+    },
+    "precision_at_5": {
+     "value": 0.2,
+     "n": 39
+    },
+    "recall_at_5": {
+     "value": 1.0,
+     "n": 39
+    }
+   },
+   "latency_ms": {
+    "p50": 96,
+    "p95": 207
+   }
+  },
+  "numerical": {
+   "n": 26,
+   "passed": 26,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 26
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 26
+    }
+   },
+   "latency_ms": {
+    "p50": 86.0,
+    "p95": 95
+   }
+  },
+  "hybrid": {
+   "n": 24,
+   "passed": 24,
+   "crashed": 0,
+   "metrics": {
+    "decision_exact": {
+     "value": 1.0,
+     "n": 24
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 24
+    },
+    "rule_accuracy": {
+     "value": 1.0,
+     "n": 24
+    }
+   },
+   "latency_ms": {
+    "p50": 105.5,
+    "p95": 129
+   }
+  },
+  "temporal": {
+   "n": 22,
+   "passed": 22,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 22
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 94.0,
+    "p95": 106
+   }
+  },
+  "conflict": {
+   "n": 9,
+   "passed": 9,
+   "crashed": 0,
+   "metrics": {
+    "all_detected": {
+     "value": 1.0,
+     "n": 9
+    },
+    "detection": {
+     "value": 1.0,
+     "n": 9
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 9
+    }
+   },
+   "latency_ms": {
+    "p50": 111,
+    "p95": 115
+   }
+  },
+  "abstention": {
+   "n": 22,
+   "passed": 22,
+   "crashed": 0,
+   "metrics": {
+    "abstention_recall": {
+     "value": 1.0,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 38.5,
+    "p95": 86
+   }
+  }
+ },
+ "failures": [
+  {
+   "id": "rag-interest-001",
+   "question": "What interest rate does the Draycott Leisure loan agreement charge?",
+   "got": [
+    "The facility is secured by a fixed charge over the vehicle fleet.",
+    "A term loan of USD 22.1 million is made available to Draycott Leisure."
+   ]
+  }
+ ]
+}

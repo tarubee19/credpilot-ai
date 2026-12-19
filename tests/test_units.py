@@ -170,3 +170,29 @@ def test_excel_ingestion():
     pd.DataFrame({"year": [2024], "revenue": [10]}).to_excel(buffer, index=False, sheet_name="P and L")
     pages, warnings = extract_pages("figures.xlsx", buffer.getvalue())
     assert "Sheet P and L" in pages[0] and "revenue: 10" in pages[0] and not warnings
+
+
+def test_sentences_keep_initials_together():
+    from credpilot.documents.rules import sentences
+
+    assert sentences("The manager is J. Whitfield. Reviews are annual.") == [
+        "The manager is J. Whitfield.", "Reviews are annual."]
+
+
+@pytest.mark.parametrize("question,expected", [
+    ("Break down 2022 revenue by industry.", "group by industry"),
+    ("Which three companies had the largest net income in 2024?", "limit 3"),
+    ("List companies where net income fell from 2020 to 2021.", "c.net_income < p.net_income"),
+    ("Which companies' total debt rose between 2024 and 2025?", "c.total_debt > p.total_debt"),
+])
+def test_grouped_ranked_and_year_over_year_sql(question, expected):
+    sql = generate(question, ["ABC Ltd"], ["Retail"])
+    assert expected in sql
+    validate(sql, 100)
+
+
+def test_lending_vocabulary_matches_different_wording():
+    from credpilot.rag.embeddings import rerank
+
+    repay, other = rerank("When does the loan mature?", ["Repayment of the loan is due in May.", "The loan is large."])
+    assert repay > other

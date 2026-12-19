@@ -109,7 +109,9 @@ def classify(q: str, has_company: bool) -> str:
                                  r"free cash flow|cash conversion)\b", low):
         return "calculation"
     documentish = re.search(r"\b(policy|policies|amendment|guideline|procedure|agreement|covenant|report|memo|"
-                            r"commentary|exception|collateral|facility|matur\w+|why|describe|explain|who)\b", low)
+                            r"commentary|exception|collateral|facility|matur\w+|why|describe|explain|who|secur\w+|repay\w*|"
+                            r"undertaking|audited|accounting|accounts(?! receivable| payable)|relationship manager|"
+                            r"directors|waiv\w+|ledger)\b", low)
     dataish = find_metric(low) or re.search(r"\b(how many|list|loans?|outstanding|rating|which compan)", low)
     if dataish and not documentish:
         return "data_query"

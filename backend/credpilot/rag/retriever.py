@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from ..config import get_settings
 from ..models import Chunk, Document, DocumentVersion
 from .embeddings import content_tokens, embed_query, rerank
+from .terms import expand
 
 POOL = 30
 RRF_K = 60
@@ -62,7 +63,7 @@ def candidates(db: Session, org_id: int, *, company_id: int | None = None,
 
 def keyword_ranking(query: str, ids: list, texts: list[str]) -> list:
     """Ids ordered by BM25, omitting those sharing no term with the query."""
-    bm25 = BM25Okapi([content_tokens(t) or ["-"] for t in texts]).get_scores(content_tokens(query) or ["-"])
+    bm25 = BM25Okapi([content_tokens(t) or ["-"] for t in texts]).get_scores(content_tokens(expand(query)) or ["-"])
     return [i for s, i in sorted(zip(bm25, ids), key=lambda p: (-p[0], p[1])) if s > 0][:POOL]
 
 

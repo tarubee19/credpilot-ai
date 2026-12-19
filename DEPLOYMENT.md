@@ -1,5 +1,7 @@
 # Deployment
 
+> Step-by-step commands: [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md). This file adds hosting notes.
+
 **Not deployed. The containers have never been built or run** (Docker is not installed on the build machine).
 The compose files parse, every `COPY` source exists and the shell scripts pass a syntax check. That is all.
 Expect to fix something on first build.

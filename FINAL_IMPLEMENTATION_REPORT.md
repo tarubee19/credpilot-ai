@@ -1,5 +1,8 @@
 # Final implementation report (2026-12-19)
 
+> 19 December 2026: a live Gemini run is in progress, so statements below that no model benchmark has run are
+> out of date. See [reports/INTERIM_PROJECT_STATUS.md](reports/INTERIM_PROJECT_STATUS.md).
+
 ## Honest assessment
 
 The application is **feature-complete for a local demonstration** and tested in rule-based mode. It is **not

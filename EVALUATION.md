@@ -1,5 +1,8 @@
 # Evaluation
 
+> 19 December 2026: a live Gemini run is in progress, so statements below that no model benchmark has run are
+> out of date. See [reports/INTERIM_PROJECT_STATUS.md](reports/INTERIM_PROJECT_STATUS.md).
+
 All numbers below were measured on 2026-12-19 on one Windows laptop. Raw files are in
 `evaluation/results/`. **No language model was used.**
 

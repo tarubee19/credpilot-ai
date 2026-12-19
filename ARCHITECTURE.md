@@ -1,5 +1,8 @@
 # Architecture
 
+> Fuller, current version: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Note: a failed model call during SQL
+> generation is **not** replaced by rules; the question goes unanswered.
+
 ```mermaid
 flowchart LR
   UI[React dashboard] --> API[FastAPI: auth, roles, tenancy]

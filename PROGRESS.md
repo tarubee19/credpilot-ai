@@ -1,5 +1,8 @@
 # Progress
 
+> 19 December 2026: a live Gemini run is in progress, so statements below that no model benchmark has run are
+> out of date. See [reports/INTERIM_PROJECT_STATUS.md](reports/INTERIM_PROJECT_STATUS.md).
+
 Last updated 2026-12-19. Branch `dev`, local commits only; nothing pushed.
 
 ## Done

@@ -203,3 +203,23 @@ def test_api_rejects_the_request_when_the_key_is_refused(client, tokens, live):
                            headers=tokens["analyst"])
     assert response.status_code == 503
     assert "No rule-based answer was substituted" in response.json()["detail"]
+
+
+@pytest.mark.parametrize("error,kind", [("ReadTimeout", "timeout"), ("ConnectError", "network")])
+def test_the_sdk_transport_errors_are_recognised(error, kind):
+    """google-genai raises httpx2 errors; found by an end-to-end run that mocked httpx had missed."""
+    httpx2 = pytest.importorskip("httpx2")
+    provider = llm.GeminiProvider.__new__(llm.GeminiProvider)
+
+    def fail():
+        raise getattr(httpx2, error)("boom")
+
+    with pytest.raises(llm.LLMError) as caught:
+        provider._request(fail)
+    assert caught.value.kind == kind
+
+
+def test_a_possessive_does_not_match_other_words():
+    from credpilot.rag.embeddings import content_tokens
+
+    assert "s" not in content_tokens("the lender's consent and the executive's salary")

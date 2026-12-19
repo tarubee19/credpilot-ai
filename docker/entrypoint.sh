@@ -1,6 +1,7 @@
 #!/bin/sh
 set -e
 credpilot migrate
+# Demo accounts share one password; they have no place in production unless asked for.
 if [ "${CREDPILOT_SEED_DEMO:-false}" = "true" ]; then
   credpilot seed
 fi

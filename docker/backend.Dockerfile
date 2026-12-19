@@ -1,10 +1,12 @@
 FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 WORKDIR /app
+# Needed by the OCR engine's image library.
+RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 && rm -rf /var/lib/apt/lists/*
 COPY pyproject.toml ./
 COPY backend ./backend
 # Editable install keeps the project root (migrations, evaluation results) resolvable.
-RUN pip install -e ".[llm,local-models]"
+RUN pip install -e ".[llm,local-models,ocr]"
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY evaluation ./evaluation

@@ -84,6 +84,32 @@ def main() -> int:
         page.get_by_placeholder("Title").fill("Browser test note")
         page.get_by_role("button", name="Upload").click()
         expect(page.get_by_role("status")).to_be_visible(timeout=20000)
+        with page.expect_download() as saved:
+            page.get_by_role("button", name="Original").first.click()
+        assert saved.value.path().stat().st_size > 0
+
+        nav.get_by_role("button", name="Users").click()
+        email = f"ui-{os.getpid()}@demo.local"
+        page.get_by_label("New user email").fill(email)
+        page.get_by_label("Initial password").fill("browser-test-pass-42")
+        page.get_by_role("button", name="Create").click()
+        expect(page.get_by_text(f"Created {email}")).to_be_visible(timeout=20000)
+        shot("06-users")
+        page.get_by_role("button", name="Sign out").click()
+        expect(page.get_by_role("button", name="Sign in")).to_be_visible(timeout=20000)
+
+        page.get_by_label("Email", exact=True).fill(email)
+        page.get_by_label("Password").fill("browser-test-pass-42")
+        page.get_by_role("button", name="Sign in").click()
+        nav = page.get_by_role("navigation").first
+        expect(nav.get_by_role("button", name="Account")).to_be_visible(timeout=20000)
+        expect(nav.get_by_role("button", name="Users")).to_have_count(0)  # viewers do not manage users
+        nav.get_by_role("button", name="Account").click()
+        page.get_by_label("Current password").fill("browser-test-pass-42")
+        page.get_by_label("New password").fill("browser-test-pass-43")
+        page.get_by_role("button", name="Change").click()
+        expect(page.get_by_text("Password changed")).to_be_visible(timeout=20000)
+        shot("07-account")
         browser.close()
     if problems:
         print("page errors:", problems)

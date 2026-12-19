@@ -23,6 +23,8 @@ def main(argv: list[str] | None = None) -> int:
                            "password from CREDPILOT_ADMIN_PASSWORD or a prompt")
     admin.add_argument("--org", required=True)
     admin.add_argument("--email", required=True)
+    sub.add_parser("ensure-roles", help="recreate the read-only database roles (after a restore or a "
+                   "secret rotation)")
     export = sub.add_parser("export-data", help="write the synthetic documents and records to a folder")
     export.add_argument("directory")
     args = parser.parse_args(argv)
@@ -87,6 +89,14 @@ def main(argv: list[str] | None = None) -> int:
             org_id = organisation.id
         database.ensure_reader_role(org_id)
         print(f"administrator created for {args.org}")
+    elif args.command == "ensure-roles":
+        from .models import Organisation
+
+        with database.session() as db:
+            ids = list(db.scalars(select(Organisation.id)))
+        for ident in ids:
+            database.ensure_reader_role(ident)
+        print(f"read-only roles ensured for {len(ids)} organisation(s)")
     elif args.command == "ask":
         from .agents import service
         from .models import User

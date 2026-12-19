@@ -5,8 +5,8 @@
  "sampled": null,
  "benchmark_version": "1.0",
  "benchmark_sha256": "fc851dedb32262384f276f26f25bd961d9e271c1feea21fc2694fdd2f58b042b",
- "commit": "72f95bb-dirty",
- "generated_at": "2026-12-19T07:35:33+00:00",
+ "commit": "98988aa-dirty",
+ "generated_at": "2026-12-19T07:44:23+00:00",
  "providers": {
   "llm": "mock",
   "model": "none",
@@ -35,8 +35,8 @@
     }
    },
    "latency_ms": {
-    "p50": 1,
-    "p95": 30
+    "p50": 3,
+    "p95": 311
    }
   },
   "rag": {
@@ -65,21 +65,21 @@
      "n": 39
     },
     "mrr": {
-     "value": 0.4457,
+     "value": 0.4509,
      "n": 39
     },
     "precision_at_5": {
-     "value": 0.1436,
+     "value": 0.1487,
      "n": 39
     },
     "recall_at_5": {
-     "value": 0.7179,
+     "value": 0.7436,
      "n": 39
     }
    },
    "latency_ms": {
-    "p50": 57,
-    "p95": 139
+    "p50": 620,
+    "p95": 1479
    }
   },
   "numerical": {
@@ -97,8 +97,8 @@
     }
    },
    "latency_ms": {
-    "p50": 65.0,
-    "p95": 75
+    "p50": 480.0,
+    "p95": 795
    }
   },
   "hybrid": {
@@ -120,8 +120,8 @@
     }
    },
    "latency_ms": {
-    "p50": 55.5,
-    "p95": 96
+    "p50": 487.0,
+    "p95": 668
    }
   },
   "temporal": {
@@ -139,8 +139,8 @@
     }
    },
    "latency_ms": {
-    "p50": 78.0,
-    "p95": 96
+    "p50": 527.0,
+    "p95": 757
    }
   },
   "conflict": {
@@ -162,8 +162,8 @@
     }
    },
    "latency_ms": {
-    "p50": 82,
-    "p95": 89
+    "p50": 390,
+    "p95": 519
    }
   },
   "abstention": {
@@ -177,8 +177,8 @@
     }
    },
    "latency_ms": {
-    "p50": 55.5,
-    "p95": 85
+    "p50": 436.0,
+    "p95": 679
    }
   }
  }

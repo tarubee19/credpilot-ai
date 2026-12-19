@@ -1,0 +1,22 @@
+# Public HTTPS overlay. Use together with the base file, on a host whose DNS name points to it:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build --wait
+services:
+  db:
+    restart: unless-stopped
+  backend:
+    restart: unless-stopped
+    environment:
+      CREDPILOT_SEED_DEMO: "false"
+      CREDPILOT_CORS_ORIGINS: https://${CREDPILOT_DOMAIN:?set CREDPILOT_DOMAIN}
+  frontend:
+    restart: unless-stopped
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${CREDPILOT_DOMAIN} --to frontend:80
+    depends_on: [frontend]
+    ports: ["80:80", "443:443"]
+    volumes: [caddydata:/data]
+
+volumes:
+  caddydata:

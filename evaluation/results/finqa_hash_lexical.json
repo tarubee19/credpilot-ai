@@ -3,7 +3,7 @@
  "n": 883,
  "embedding": "hash",
  "reranker": "lexical",
- "recall_at_3": 0.7163,
+ "recall_at_3": 0.714,
  "recall_at_5": 0.8204,
- "mrr": 0.7562
+ "mrr": 0.7531
 }

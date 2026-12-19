@@ -12,7 +12,8 @@ from ..config import get_settings
 from ..models import EMBEDDING_DIM
 from .terms import variants
 
-STOP = frozenset(["a", "an", "and", "are", "as", "at", "be", "been", "by", "can", "did", "do", "does", "for", "from", "had", "has", "have", "how", "in", "is", "it", "its", "may", "must", "no", "not", "of", "on", "or", "our", "shall", "should", "than", "that", "the", "their", "there", "this", "to", "was", "were", "what", "when", "which", "who", "will", "with", "would", "you", "your", "we", "about", "any", "all", "after", "before", "during", "into", "over", "under", "me", "my", "tell", "give", "show", "please", "policy", "company", "document"])
+STOP = frozenset(["s",  # left over from a possessive
+                  "a", "an", "and", "are", "as", "at", "be", "been", "by", "can", "did", "do", "does", "for", "from", "had", "has", "have", "how", "in", "is", "it", "its", "may", "must", "no", "not", "of", "on", "or", "our", "shall", "should", "than", "that", "the", "their", "there", "this", "to", "was", "were", "what", "when", "which", "who", "will", "with", "would", "you", "your", "we", "about", "any", "all", "after", "before", "during", "into", "over", "under", "me", "my", "tell", "give", "show", "please", "policy", "company", "document"])
 
 
 def tokens(text: str) -> list[str]:

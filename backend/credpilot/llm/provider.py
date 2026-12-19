@@ -10,6 +10,7 @@ import logging
 import time
 from dataclasses import asdict, dataclass
 from functools import lru_cache
+from importlib.util import find_spec
 from typing import Any
 
 from ..config import get_settings
@@ -67,6 +68,14 @@ class MockProvider:
         raise LLMError("no language model is configured")
 
 
+def _transports() -> list:
+    """The HTTP libraries an SDK may raise from. google-genai 3.x uses httpx2 when it is installed, and
+    its exceptions do not inherit from httpx's."""
+    import importlib
+
+    return [importlib.import_module(name) for name in ("httpx", "httpx2") if find_spec(name)]
+
+
 class GeminiProvider:
     name = "gemini"
 
@@ -113,9 +122,9 @@ class GeminiProvider:
         return _checked(response.text or "", schema), usage
 
     def _request(self, call):
-        import httpx
         from google.genai import errors
 
+        transports = _transports()
         try:
             return call()
         except errors.APIError as exc:
@@ -132,9 +141,9 @@ class GeminiProvider:
                 raise LLMError("Gemini request timed out", "timeout") from None
             kind = "server" if code >= 500 else "bad_request"
             raise LLMError(f"Gemini API error {code} {status}".strip(), kind) from None
-        except httpx.TimeoutException:
+        except tuple(t.TimeoutException for t in transports):
             raise LLMError("Gemini request timed out", "timeout") from None
-        except httpx.HTTPError:
+        except tuple(t.HTTPError for t in transports):
             raise LLMError("could not reach the Gemini API", "network") from None
 
 

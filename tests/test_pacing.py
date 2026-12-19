@@ -67,3 +67,29 @@ def test_the_request_cap_holds_across_runners_and_counts_failures(tmp_path, monk
     with pytest.raises(llm.LLMError, match="cap"):
         second.structured("s", "two", {})
     assert second.quota_hit and second.structured("s", "one", {})[0] == {"ok": 1}  # reuse is free
+
+
+def test_the_daily_limit_stops_before_sending_and_frees_up_the_next_day(tmp_path, monkeypatch):
+    monkeypatch.setenv("CREDPILOT_DAILY_CAP", "1")
+    monkeypatch.setattr(pacing, "quota_day", lambda: "2026-01-01")
+    paced = pacing.Paced(_client([{"ok": 1}]), "run", 0, tmp_path)
+    paced.structured("s", "one", {})
+    with pytest.raises(llm.LLMError, match="daily"):
+        paced.structured("s", "two", {})
+    assert pacing.read_ledger(tmp_path)["stop"] == "daily" and pacing.read_ledger(tmp_path)["sent"] == 1
+    monkeypatch.setattr(pacing, "quota_day", lambda: "2026-01-02")
+    pacing.Paced(_client([{"ok": 2}]), "run", 0, tmp_path).structured("s", "two", {})
+    assert pacing.read_ledger(tmp_path)["days"] == {"2026-01-01": 1, "2026-01-02": 1}
+
+
+def test_repeated_failures_stop_the_run_and_bad_answers_are_not_asked_again(tmp_path):
+    replies = [llm.LLMError("bad", "invalid_response") for _ in range(pacing.MAX_FAILURES)]
+    paced = pacing.Paced(_client(replies), "run", 0, tmp_path)
+    for number in range(pacing.MAX_FAILURES):
+        with pytest.raises(llm.LLMError):
+            paced.structured("s", str(number), {})
+    assert paced.quota_hit and pacing.read_ledger(tmp_path)["stop"] == "failures"
+    resumed = pacing.Paced(_client([]), "run", 0, tmp_path)
+    with pytest.raises(llm.LLMError, match="already failed"):
+        resumed.structured("s", "0", {})
+    assert resumed.report()["requests_sent"] == 0

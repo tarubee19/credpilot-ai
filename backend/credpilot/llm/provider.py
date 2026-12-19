@@ -135,6 +135,9 @@ class GeminiProvider:
                 raise LLMConfigError("Gemini rejected the API key or its permissions", "auth") from None
             if code == 402:  # never carry on, or fall back, when the provider asks for payment
                 raise LLMConfigError("Gemini requires payment for this request", "billing") from None
+            if code == 400 and (status == "FAILED_PRECONDITION" or "billing" in str(exc.message).lower()):
+                raise LLMConfigError("Gemini says the free tier is unavailable or billing is required",
+                                     "billing") from None
             if code == 404:
                 raise LLMConfigError(f"Gemini model '{self.model}' is not available", "model") from None
             if code == 429:

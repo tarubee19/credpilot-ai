@@ -15,6 +15,7 @@ import statistics
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -24,8 +25,9 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 TODAY = date(2026, 12, 19)
 
-import build  # noqa: E402
 import load_world  # noqa: E402
+
+import build  # noqa: E402
 
 
 def run_workflow(ctx, case):
@@ -172,6 +174,9 @@ def main():
             random.Random(build.SEED).shuffle(group)
             sample += group[:args.per_category]
         cases = sample
+    # Interleave the categories, so a run that stops early has still sampled each of them.
+    by_category = [[c for c in cases if c["category"] == name] for name in EVALUATORS]
+    cases = [group[i] for i in range(max(map(len, by_category))) for group in by_category if i < len(group)]
 
     ctx = load_world.prepare(f"credpilot_indep_{args.split}")
     from credpilot import db as database
@@ -194,7 +199,8 @@ def main():
                llm_modes=[], extra_tokens=0)
     results, stopped = [], False
     for case in cases:
-        started = time.perf_counter()
+        started, waited, seen = time.perf_counter(), paced.waited if paced else 0.0, len(ctx["llm_modes"])
+        failed_before = sum("error" in e for e in paced.log) if paced else 0
         try:
             metrics, passed, got = EVALUATORS[case["category"]](case, ctx)
         except Exception as exc:  # noqa: BLE001 - a crash is a failed case, and is counted
@@ -206,9 +212,14 @@ def main():
         if paced and paced.quota_hit:  # this case was answered without the model; do not score it
             stopped = True
             break
-        results.append({"id": case["id"], "category": case["category"], "subtype": case["subtype"],
+        slept = paced.waited - waited if paced else 0.0
+        degraded = "degraded" in ctx["llm_modes"][seen:] or bool(
+            paced and sum("error" in e for e in paced.log) > failed_before)
+        results.append({"degraded": degraded,
+                        "intent": got.get("intent") if isinstance(got, dict) else None,
+                        "id": case["id"], "category": case["category"], "subtype": case["subtype"],
                         "question": case["question"], "passed": passed, "metrics": metrics, "got": got,
-                        "latency_ms": int((time.perf_counter() - started) * 1000)})
+                        "latency_ms": int((time.perf_counter() - started - slept) * 1000)})
 
     with database.session() as db:
         tokens = db.execute(select(func.sum(Workflow.input_tokens + Workflow.output_tokens))).scalar() or 0
@@ -223,7 +234,13 @@ def main():
               "llm_degraded_runs": ctx["llm_modes"].count("degraded"),
               "complete": not stopped, "cases_scored": len(results),
               "prompt_version": prompt_version(), "model_requests": paced.report() if paced else None,
-              "summary": summarise(results)}
+              "summary": summarise(results),
+              "cases_with_a_failed_model_call": sum(r["degraded"] for r in results),
+              "passed_without_model_failure": sum(r["passed"] and not r["degraded"] for r in results),
+              "intents_by_category": {name: dict(Counter(r["intent"] for r in results
+                                                         if r["category"] == name and r["intent"]))
+                                      for name in EVALUATORS},
+              "outcomes": {r["id"]: r["passed"] for r in results} if args.split != "test" else None}
     if args.split != "test":
         report["failures"] = [{k: r[k] for k in ("id", "question", "got")} for r in results if not r["passed"]]
     suffix = "" if not stopped else "_partial"

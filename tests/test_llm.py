@@ -237,3 +237,19 @@ def test_a_payment_demand_is_fatal_not_a_fallback():
     with pytest.raises(llm.LLMConfigError) as caught:
         provider._request(fail)
     assert caught.value.kind == "billing"
+
+
+@pytest.mark.parametrize("status,message", [("FAILED_PRECONDITION", "User location is not supported for the free tier"),
+                                            ("INVALID_ARGUMENT", "please enable billing")])
+def test_an_unavailable_free_tier_is_fatal_not_a_fallback(status, message):
+    from google.genai import errors
+
+    provider = llm.GeminiProvider.__new__(llm.GeminiProvider)
+    provider.model = "m"
+
+    def fail():
+        raise errors.ClientError(400, {"error": {"code": 400, "status": status, "message": message}})
+
+    with pytest.raises(llm.LLMConfigError) as caught:
+        provider._request(fail)
+    assert caught.value.kind == "billing"

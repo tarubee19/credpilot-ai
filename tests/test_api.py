@@ -6,7 +6,8 @@ POLICY = (b"Test Collateral Policy\n1. Liquidity\nThe quick ratio must be at lea
 
 def test_health(client):
     assert client.get("/health").json()["status"] == "ok"
-    assert client.get("/health/ready").json()["llm_provider"] == "mock"
+    ready = client.get("/health/ready").json()
+    assert (ready["llm_provider"], ready["llm_model"]) == ("mock", "none")
 
 
 def test_authentication(client):

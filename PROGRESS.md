@@ -6,14 +6,21 @@ Last updated 2026-12-19. Branch `dev`, local commits only; nothing pushed.
 Phases 0–13 and 15 (see [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)).
 
 ## Tests
-75 passed, 0 failed (43 unit, 23 workflow, 9 API). Browser smoke test passed. Ruff clean.
+100 passed, 1 skipped (opt-in live test, passed when run): 43 unit, 25 LLM, 23 workflow, 9 API. Browser
+smoke test passed in live Gemini mode. Ruff clean.
 Benchmark results: [EVALUATION.md](EVALUATION.md).
 
+## Real model (continuation phase 1, done 2026-12-19)
+Gemini `gemini-3.5-flash-lite` through the real workflow. Tokens per question (input / output): assessment
+about 1,000 / 280; data query 1,030 / 260 (before its summary was removed); policy question 305 / 137;
+refusal 0. Invalid key: request fails visibly. Free-tier rate limits are not published; check AI Studio.
+
 ## Blockers
-No LLM API key; no Docker.
+No Docker. A model-backed benchmark needs approval first.
 
 ## Remaining
-Real-model run; Docker/CI verification; OCR test; deployment.
+Independent benchmark (phase 2); SQL/RAG improvements (3); public benchmarks (4); Docker/CI (5); OCR and
+user management (6); deployment (7); final report (8).
 
 ## Resume (Git Bash, from the repository root)
 
@@ -26,6 +33,5 @@ cd frontend && npm run dev      # terminal 2
 ```
 
 ## Exact next task
-With a key configured, run
-`CREDPILOT_LLM_PROVIDER=anthropic python evaluation/run_eval.py --out evaluation/results/llm.json`
-(this spends API credit) and fix what fails on dev cases only.
+Phase 2: build the independent benchmark (dev / validation / held-out) in a new directory, with ground truth
+computed or verified without the model.

@@ -300,6 +300,17 @@ def numbers_in(text: str) -> set[str]:
     return {f"{float(x.replace(',', '')):g}" for x in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}
 
 
+def _mode_note(m: dict) -> str:
+    if m["mode"] == "rules":
+        return "Rule-based mode: no language model was used."
+    used = ", ".join(s.replace("_", " ") for s in m["steps"]) or "nothing"
+    note = f"Live model mode ({m['provider']} {m['model']}). Model used for: {used}."
+    if m["failures"]:
+        failed = "; ".join(f"{f['step'].replace('_', ' ')}: {f['error']}" for f in m["failures"])
+        note = f"DEGRADED: part of the model's work failed or was rejected ({failed}). {note}"
+    return note
+
+
 def render(state: dict) -> str:
     lines: list[str] = []
     name = (state.get("company") or {}).get("name")
@@ -309,7 +320,7 @@ def render(state: dict) -> str:
             lines.append(f"**Overall policy status: {STATUS_WORDS[state['evaluation']['overall']]}** "
                          f"(policy in force on {state['as_of']}, figures for FY{state['fiscal_year']})")
     if state.get("narrative"):
-        lines += ["", state["narrative"]]
+        lines += ["", f"## Summary (written by {state['llm']['model']})", state["narrative"]]
     section = None
     for claim in state["claims"]:
         if claim["section"] != section:
@@ -322,4 +333,6 @@ def render(state: dict) -> str:
         why = f": {'; '.join(quality['reasons'])}" if quality["reasons"] else ""
         lines += ["", f"_Evidence quality: {quality['level']}{why}. Decision support only; "
                       "a credit officer makes any lending decision._"]
+    if state.get("llm"):
+        lines += ["", f"_{_mode_note(state['llm'])}_"]
     return "\n".join(lines).strip()

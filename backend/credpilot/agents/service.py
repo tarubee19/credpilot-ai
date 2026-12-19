@@ -12,7 +12,7 @@ from .graph import get_graph
 
 _PUBLIC = ("intent", "plan", "company", "fiscal_year", "as_of", "answer", "claims", "citations",
            "rejected_claims", "verification", "evidence_quality", "calculations", "evaluation",
-           "conflicts", "sql", "evidence", "excluded", "resolved", "trace", "errors", "review")
+           "conflicts", "sql", "evidence", "excluded", "resolved", "trace", "errors", "review", "llm")
 
 
 def _persist(workflow_id: str, org_id: int, user_id: int, question: str, state: dict, started: float,
@@ -22,7 +22,7 @@ def _persist(workflow_id: str, org_id: int, user_id: int, question: str, state: 
     if interrupts:
         status = "awaiting_review"
         result["pending_review"] = interrupts[0].value
-    usage = state.get("usage") or []
+    usage = state.get("llm_calls") or []
     with database.session() as db:
         row = db.get(Workflow, workflow_id)
         if row is None:

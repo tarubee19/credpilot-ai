@@ -13,8 +13,9 @@ policy documents set the rules; a verifier checks the claims.
 
 ## Status
 
-Working locally with **no API key**, using a deterministic offline parser in place of a language model.
-The Anthropic and OpenAI providers are implemented but **have never been run against a real API**.
+Works with **no API key** (rule-based mode, the default) or with **Gemini** (live mode, checked with a few
+real calls; no benchmark has been run with a model yet). The Anthropic and OpenAI providers are implemented
+but **have never been run against a real API**.
 Docker files and CI are written but **have never been executed**. See
 [FINAL_IMPLEMENTATION_REPORT.md](FINAL_IMPLEMENTATION_REPORT.md).
 
@@ -67,18 +68,28 @@ credpilot import-sec 320193 104169 18230     # Apple, Walmart, Caterpillar
 
 ## Using real models
 
+Put `GEMINI_API_KEY=...` in `.env` (never committed), then:
+
 ```bash
-CREDPILOT_LLM_PROVIDER=anthropic        # needs ANTHROPIC_API_KEY or `ant auth login`
-CREDPILOT_EMBEDDING_PROVIDER=fastembed  # local models, no key, ~1-2 s per document query on CPU
+CREDPILOT_LLM_PROVIDER=gemini                  # or set it in .env; anthropic and openai also exist
+CREDPILOT_GEMINI_MODEL=gemini-3.5-flash-lite   # default
+CREDPILOT_EMBEDDING_PROVIDER=fastembed         # local models, no key, ~1-2 s per document query on CPU
 CREDPILOT_RERANKER=fastembed
 ```
 
-Re-run `credpilot seed --reset` after changing the embedding provider (**this deletes all data**).
+The model classifies the question, writes SQL (checked by the same validator and read-only role) and writes
+an optional summary. Figures, policy decisions and citations still come from code. A missing or rejected key
+fails the request; a quota, timeout or server error is shown as **degraded** in the report and the UI.
+`GET /api/llm/status` reports the mode, model and whether the key is accepted.
+
+On Google's free tier, submitted content may be used to improve their products. Use synthetic or public data
+only. Changing the embedding provider requires `credpilot seed --reset` (**this deletes all data**).
 
 ## Test and evaluate
 
 ```bash
-pytest                                   # real PostgreSQL, a throwaway database
+pytest                                   # real PostgreSQL, a throwaway database; no model calls
+CREDPILOT_LIVE_TESTS=1 pytest tests/test_live_llm.py   # one real Gemini call
 python evaluation/generate_benchmark.py
 python evaluation/run_eval.py            # 500 cases
 python evaluation/finqa_retrieval.py     # external retrieval benchmark

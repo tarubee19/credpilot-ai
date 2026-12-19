@@ -37,10 +37,17 @@ def main() -> int:
         page.get_by_label("Password").fill(password)
         page.get_by_role("button", name="Sign in").click()
 
+        # Whatever the mode, the interface must say which one it is.
+        status = page.get_by_test_id("llm-status")
+        expect(status).to_be_visible(timeout=30000)
+        print("llm status:", status.inner_text())
         question = page.get_by_label("Question")
         question.fill("Analyse ABC Ltd. Is it financially healthy and does it comply with our lending policies?")
         page.get_by_role("button", name="Ask", exact=True).last.click()
         expect(page.get_by_text("Overall policy status: Non-compliant")).to_be_visible(timeout=30000)
+        mode = page.get_by_test_id("llm-mode").first
+        expect(mode).to_be_visible()
+        print("result mode:", mode.inner_text())
         shot("01-assessment")
         for tab, needle in [("Agent activity", "evidence verification"), ("SQL", "read-only role"),
                             ("Evidence & citations", "C1"), ("Ratios", "current assets / current liabilities"),

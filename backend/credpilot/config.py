@@ -5,6 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,7 +22,12 @@ class Settings(BaseSettings):
     jwt_ttl_minutes: int = 480
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    llm_provider: Literal["mock", "anthropic", "openai"] = "mock"
+    llm_provider: Literal["mock", "gemini", "anthropic", "openai"] = "mock"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    # Read under its conventional name, without the CREDPILOT_ prefix.
+    gemini_api_key: SecretStr = Field(SecretStr(""), validation_alias="GEMINI_API_KEY")
+    llm_timeout_s: float = 45.0  # per attempt
+    llm_max_attempts: int = Field(3, ge=1, le=5)
     anthropic_model: str = "claude-opus-5-5"
     openai_model: str = ""
     # "hash" is a deterministic offline embedding; "fastembed" runs a local model.
@@ -35,6 +41,11 @@ class Settings(BaseSettings):
     max_upload_mb: int = 15
     rate_limit_per_minute: int = 120
     sec_user_agent: str = "credpilot-research-client"
+
+    @property
+    def llm_model(self) -> str:
+        return {"mock": "none", "gemini": self.gemini_model, "anthropic": self.anthropic_model,
+                "openai": self.openai_model}[self.llm_provider]
 
     @property
     def secret(self) -> str:
@@ -54,6 +65,8 @@ class Settings(BaseSettings):
                 raise RuntimeError("CREDPILOT_DATABASE_URL is required in production")
             if len(self.secret) < 32:
                 raise RuntimeError("CREDPILOT_JWT_SECRET must be at least 32 characters")
+        if self.llm_provider == "gemini" and not self.gemini_api_key.get_secret_value().strip():
+            raise RuntimeError("GEMINI_API_KEY is required for the gemini provider")
         if self.llm_provider == "openai" and not self.openai_model:
             raise RuntimeError("CREDPILOT_OPENAI_MODEL is required for the openai provider")
         if self.llm_provider == "openai" and not os.getenv("OPENAI_API_KEY"):

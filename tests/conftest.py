@@ -8,6 +8,9 @@ from pathlib import Path
 
 import pytest
 
+# No test may spend live quota by accident, whatever .env says.
+os.environ["CREDPILOT_LLM_PROVIDER"] = "mock"
+
 ROOT = Path(__file__).resolve().parents[1]
 TODAY = date(2026, 12, 19)
 PASSWORD = "test-password-123"

@@ -96,6 +96,18 @@ function Report({ text }: { text: string }) {
   );
 }
 
+function LlmBadge({ llm }: { llm: any }) {
+  const [label, tone] = ({
+    rules: ["Rule-based (no model)", "bg-slate-100 text-slate-700"],
+    live: [`Live model: ${llm.model}`, "bg-emerald-100 text-emerald-800"],
+    degraded: [`Degraded: a model step failed`, "bg-amber-100 text-amber-900"],
+    not_called: [`Model not needed`, "bg-slate-100 text-slate-700"],
+  } as Record<string, [string, string]>)[llm.mode] ?? [llm.mode, "bg-slate-100 text-slate-700"];
+  const detail = llm.failures?.map((f: any) => `${f.step}: ${f.error}`).join("; ")
+    || `${llm.input_tokens} input / ${llm.output_tokens} output tokens`;
+  return <span data-testid="llm-mode" title={detail} className={`rounded-full px-2 py-0.5 text-xs font-medium ${tone}`}>{label}</span>;
+}
+
 function Result({ result, onChange }: { result: any; onChange: (r: any) => void }) {
   const tabs = [
     ["Report", true],
@@ -115,6 +127,7 @@ function Result({ result, onChange }: { result: any; onChange: (r: any) => void 
         <Badge value={result.intent} />
         {result.evidence_quality && <span className="text-xs text-slate-500">evidence <Badge value={result.evidence_quality.level} /></span>}
         {result.evaluation && <span className="text-xs text-slate-500">policy <Badge value={result.evaluation.overall} /></span>}
+        {result.llm && <LlmBadge llm={result.llm} />}
         <span className="ml-auto text-xs text-slate-400">{result.latency_ms} ms · as of {result.as_of}</span>
       </div>
       <nav className="mb-4 flex flex-wrap gap-1 border-b border-slate-200">

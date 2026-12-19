@@ -66,7 +66,13 @@ def main(argv: list[str] | None = None) -> int:
         if user is None:
             print("unknown user; run `credpilot seed` first", file=sys.stderr)
             return 1
-        print(service.run(user.org_id, user.id, args.question)["answer"])
+        from .llm.provider import LLMConfigError
+
+        try:
+            print(service.run(user.org_id, user.id, args.question)["answer"])
+        except LLMConfigError as exc:
+            print(f"language model unavailable: {exc}", file=sys.stderr)
+            return 1
     elif args.command == "import-sec":
         from .data import sec as sec_import
         from .models import Organisation

@@ -86,6 +86,12 @@ async def ingest_error(_: Request, exc: IngestError):
     return JSONResponse({"detail": str(exc)}, status_code=422)
 
 
+@app.exception_handler(llm.LLMConfigError)
+async def llm_config_error(_: Request, exc: llm.LLMConfigError):
+    return JSONResponse({"detail": f"Language model unavailable: {exc}. No rule-based answer was substituted."},
+                        status_code=503)
+
+
 def get_db():
     with database.session() as db:
         yield db
@@ -172,7 +178,7 @@ def ready(db: DB):
     except Exception:  # noqa: BLE001
         raise HTTPException(503, "database not ready") from None
     s = get_settings()
-    return {"status": "ready", "llm_provider": llm.get_provider().name,
+    return {"status": "ready", "llm_provider": s.llm_provider, "llm_model": s.llm_model,
             "embedding_provider": s.embedding_provider, "reranker": s.reranker}
 
 
@@ -189,6 +195,12 @@ def login(body: Login, db: DB):
 @app.get("/api/me")
 def me(user: Viewer):
     return {"email": user.email, "role": user.role, "org_id": user.org_id}
+
+
+@app.get("/api/llm/status")
+def llm_status(user: Viewer):
+    """Configured mode and whether the provider accepts the key and model (cached)."""
+    return llm.status()
 
 
 @app.get("/api/companies")

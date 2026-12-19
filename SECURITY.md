@@ -15,6 +15,8 @@ Not audited or penetration-tested. Treat as a demonstration until reviewed.
 | Invented figures | Numbers come from code; a model narrative with an unknown number is discarded |
 | Credentials | scrypt password hashes; signed expiring tokens; 10 login attempts/minute/client |
 | Replayed review | The pending state is claimed atomically (`test_review_cannot_be_replayed`) |
+| Provider key exposure | Read server-side only, held as a secret value, never sent to the browser; provider error text is not passed on (`test_key_is_not_exposed`) |
+| Silent fallback passed off as a model answer | A missing or rejected key returns 503; transient failures are labelled degraded (`test_llm.py`) |
 | Secrets in Git | `.env`, `var/`, keys ignored |
 
 ## Known gaps
@@ -30,6 +32,10 @@ Not audited or penetration-tested. Treat as a demonstration until reviewed.
 - No token revocation, password change, MFA or account lockout; no user management API.
 - No TLS in the compose file (it binds to localhost). Put a TLS proxy in front before exposing it.
 - Uploaded files are not virus-scanned; PDF parsing of hostile files relies on PyMuPDF.
-- Questions and verified statements are sent to the model provider when one is configured; document text is
-  not, but statements may quote it. Do not enable a provider for confidential data without approval.
+- In live mode the provider receives the question, your organisation's company names, the analytics schema
+  and the verified statements. Statements can quote uploaded documents and include financial figures.
+- Gemini's free tier may use submitted content to improve Google's products, with possible human review, and
+  its terms say not to submit sensitive, confidential or personal information. Use synthetic or public data.
+- A model summary is checked for numbers that are not in the verified statements, **not** for meaning: it
+  could misstate which rule passed. It is labelled as model-written; the findings below it are authoritative.
 - Dependencies are lower-bounded, not locked (Python). The frontend has a lockfile.

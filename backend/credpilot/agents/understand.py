@@ -121,8 +121,8 @@ def classify(q: str, has_company: bool) -> str:
 
 
 def understand(question: str, known: list[str], today: date, selected: str | None = None) -> dict:
-    """Returns intent, companies, fiscal_year, as_of, abstain_reason and token usage."""
-    usage = llm.Usage()
+    """Returns intent, companies, fiscal_year, as_of, abstain_reason and model call records."""
+    usage, records = llm.Usage(), []
     client = llm.get_provider()
     named = find_companies(question, known)
     companies = named or ([selected] if selected else [])  # chosen in the interface
@@ -136,14 +136,31 @@ def understand(question: str, known: list[str], today: date, selected: str | Non
                   "questions, with a refusal_reason.")
         try:
             out, usage = client.structured(system, question, _INTENT_SCHEMA)
+        except llm.LLMConfigError:
+            raise
+        except llm.LLMError as exc:
+            records.append(llm.call_record("query_understanding", usage, str(exc)))  # rules classify instead
+        else:
+            records.append(llm.call_record("query_understanding", usage))
             intent = out["intent"]
-            companies = [c for c in out["companies"] if c in known] or companies
-            years = [out["fiscal_year"]] if out["fiscal_year"] else years
-            explicit = explicit or (date.fromisoformat(out["as_of"]) if out["as_of"] else None)
+            # The model may resolve an alias, but not pick a company the question never mentions.
+            words = set(re.findall(r"\w+", question.lower()))
+            companies = [c for c in out["companies"]
+                         if c in known and (c in named or c.split()[0].lower() in words)] or companies
+            # Likewise for dates: accept them only when the question talks about that time.
+            relative = re.search(r"\b(last|previous|prior|ago|yesterday)\b", question.lower())
+            year = out["fiscal_year"]
+            if year and (year in years or (not years and relative)):
+                years = [year]
+            if not explicit and out["as_of"]:
+                try:
+                    day = date.fromisoformat(out["as_of"])
+                except ValueError:
+                    day = None
+                if day and (day.year in years or relative):
+                    explicit = day
             if intent == "unsupported":
-                reason = out["refusal_reason"] or "outside the scope of this tool"
-        except (llm.LLMError, ValueError):
-            intent = None  # fall back to the deterministic classifier
+                reason = out["refusal_reason"] or "That is outside the scope of this tool."
 
     if intent is None:
         intent = classify(question, bool(companies))
@@ -163,5 +180,5 @@ def understand(question: str, known: list[str], today: date, selected: str | Non
     else:
         as_of = today
     return {"intent": intent, "companies": companies, "fiscal_year": max(years) if years else None,
-            "as_of": as_of.isoformat(), "abstain_reason": reason or "", "usage": usage.as_dict(),
+            "as_of": as_of.isoformat(), "abstain_reason": reason or "", "llm_calls": records,
             "plan": PLANS[intent]}

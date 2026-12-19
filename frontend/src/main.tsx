@@ -41,6 +41,16 @@ function Login({ onDone }: { onDone: () => void }) {
 
 const PAGES = ["Ask", "Companies", "Documents", "Policy", "History", "Evaluation"] as const;
 
+/** What the server is configured to do, and whether the provider accepts the key. */
+function LlmStatus() {
+  const { data } = useLoad<any>(() => api("/api/llm/status"), []);
+  if (!data) return null;
+  const [label, tone] = data.mode === "rules" ? ["Rule-based mode", "bg-slate-100 text-slate-700"]
+    : data.available ? [`Live: ${data.model}`, "bg-emerald-100 text-emerald-800"]
+    : [`Model unavailable: ${data.model}`, "bg-red-100 text-red-800"];
+  return <span data-testid="llm-status" title={data.detail ?? data.provider} className={`rounded-full px-2 py-0.5 text-xs font-medium ${tone}`}>{label}</span>;
+}
+
 function Shell() {
   const [page, setPage] = useState<(typeof PAGES)[number]>("Ask");
   const companies = useLoad<any[]>(() => api("/api/companies"), []);
@@ -56,7 +66,8 @@ function Shell() {
                 className={`rounded-md px-3 py-1.5 text-sm ${page === p ? "bg-indigo-50 font-medium text-indigo-700" : "text-slate-600 hover:bg-slate-100"}`}>{p}</button>
             ))}
           </nav>
-          <span className="ml-auto text-xs text-slate-500">{session.role}</span>
+          <span className="ml-auto"><LlmStatus /></span>
+          <span className="text-xs text-slate-500">{session.role}</span>
           <button className="text-sm text-slate-500 underline" onClick={() => { session.clear(); location.reload(); }}>Sign out</button>
         </div>
       </header>

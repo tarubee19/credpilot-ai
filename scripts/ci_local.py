@@ -13,7 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NODE = next((ROOT / ".tools").glob("node-*"), None)
-TESTS = {"units": ["tests/test_units.py", "tests/test_public_adapters.py", "tests/test_pacing.py"],
+TESTS = {"units": ["tests/test_units.py", "tests/test_public_adapters.py", "tests/test_pacing.py",
+                   "tests/test_ops.py"],
          "workflow": ["tests/test_workflow.py", "tests/test_benchmark.py"],
          "api": ["tests/test_llm.py", "tests/test_api.py"],
          "accounts": ["tests/test_accounts.py"],
@@ -48,6 +49,7 @@ def main() -> int:
         futures += [pool.submit(run, f"tests: {n}", [PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", *f],
                                 ROOT, {"CREDPILOT_TEST_DB": f"cp_ci_{n}"}) for n, f in TESTS.items()]
         results = [f.result() for f in futures]
+    results.append(run("end-to-end scenarios", [PY, "evaluation/e2e/run.py"]))
     results.append(run("secret scan", [PY, "scripts/check_secrets.py"]))  # after the build exists
     for name, code, seconds, lines in results:
         summary = next((ln for ln in reversed(lines) if "passed" in ln or "failed" in ln),

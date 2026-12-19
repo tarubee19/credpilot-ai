@@ -9,17 +9,21 @@ import os
 import time
 from pathlib import Path
 
+from credpilot.config import get_settings
 from credpilot.llm import provider as llm
 
 CACHE = Path(__file__).parent / "cache"  # git-ignored
 CONFIRM = "CREDPILOT_FREE_TIER_CONFIRMED"
+CAP = 775  # outbound generation requests approved for this evaluation, across all runners and resumes
 
 
 def require_confirmation(provider_name: str) -> None:
     if provider_name != "mock" and os.getenv(CONFIRM) != "1":
         raise SystemExit(
             f"Refusing to run a benchmark on {provider_name}: set {CONFIRM}=1 only after checking that the "
-            "account cannot be charged (no billing account linked to the Google project).")
+            "account cannot be charged (AI Studio > Projects shows the Free tier).")
+    if provider_name != "mock" and get_settings().llm_max_attempts != 1:
+        raise SystemExit("set CREDPILOT_LLM_MAX_ATTEMPTS=1: hidden SDK retries would escape the request cap")
 
 
 class Paced:
@@ -32,6 +36,8 @@ class Paced:
         self.done: dict[str, dict] = {}
         self.log: list[dict] = []  # requests made or reused in this process
         self.quota_hit = False
+        self.ledger = directory / "requests.json"  # shared by every runner that uses this directory
+        self.cap = int(os.getenv("CREDPILOT_REQUEST_CAP", CAP))
         if self.path.exists():
             for line in self.path.read_text(encoding="utf-8").splitlines():
                 entry = json.loads(line)
@@ -50,7 +56,13 @@ class Paced:
             return entry["response"], llm.Usage(**entry["usage"])
         if self.quota_hit:  # do not keep knocking after the provider said no
             raise llm.LLMError("stopped after a rate-limit response", "quota")
+        sent = json.loads(self.ledger.read_text())["sent"] if self.ledger.exists() else 0
+        if sent >= self.cap:
+            self.quota_hit = True
+            raise llm.LLMError(f"the cap of {self.cap} requests is used up", "quota")
         self.sleep(max(0.0, self.last + self.interval - time.monotonic()))
+        self.ledger.parent.mkdir(parents=True, exist_ok=True)
+        self.ledger.write_text(json.dumps({"sent": sent + 1}))  # counted before sending, success or not
         self.last = started = time.monotonic()
         try:
             response, usage = self.call(system, prompt, schema)

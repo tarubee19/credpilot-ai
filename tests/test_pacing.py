@@ -23,6 +23,10 @@ def test_live_runs_need_confirmation(monkeypatch):
     with pytest.raises(SystemExit, match="Refusing"):
         pacing.require_confirmation("gemini")
     monkeypatch.setenv(pacing.CONFIRM, "1")
+    monkeypatch.setattr(pacing, "get_settings", lambda: SimpleNamespace(llm_max_attempts=3))
+    with pytest.raises(SystemExit, match="MAX_ATTEMPTS"):
+        pacing.require_confirmation("gemini")
+    monkeypatch.setattr(pacing, "get_settings", lambda: SimpleNamespace(llm_max_attempts=1))
     pacing.require_confirmation("gemini")
 
 
@@ -51,3 +55,15 @@ def test_requests_are_spaced(tmp_path):
     paced.structured("s", "one", {})
     paced.structured("s", "two", {})
     assert waits[0] == 0.0 and 29 < waits[1] <= 30
+
+
+def test_the_request_cap_holds_across_runners_and_counts_failures(tmp_path, monkeypatch):
+    monkeypatch.setenv("CREDPILOT_REQUEST_CAP", "2")
+    first = pacing.Paced(_client([llm.LLMError("x", "server")]), "a", 0, tmp_path)
+    with pytest.raises(llm.LLMError):
+        first.structured("s", "p", {})
+    second = pacing.Paced(_client([{"ok": 1}, {"ok": 2}]), "b", 0, tmp_path)
+    second.structured("s", "one", {})
+    with pytest.raises(llm.LLMError, match="cap"):
+        second.structured("s", "two", {})
+    assert second.quota_hit and second.structured("s", "one", {})[0] == {"ok": 1}  # reuse is free

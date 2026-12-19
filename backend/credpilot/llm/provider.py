@@ -133,6 +133,8 @@ class GeminiProvider:
             # An invalid key is reported as 400, not 401.
             if code in (401, 403) or (code == 400 and "api key" in str(exc.message).lower()):
                 raise LLMConfigError("Gemini rejected the API key or its permissions", "auth") from None
+            if code == 402:  # never carry on, or fall back, when the provider asks for payment
+                raise LLMConfigError("Gemini requires payment for this request", "billing") from None
             if code == 404:
                 raise LLMConfigError(f"Gemini model '{self.model}' is not available", "model") from None
             if code == 429:

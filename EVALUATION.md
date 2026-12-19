@@ -183,7 +183,7 @@ the account can be charged cannot be read with an API key. To run it after check
 linked to the project (Google AI Studio), in Git Bash:
 
 ```bash
-export CREDPILOT_FREE_TIER_CONFIRMED=1 CREDPILOT_LLM_PROVIDER=gemini
+export CREDPILOT_FREE_TIER_CONFIRMED=1 CREDPILOT_LLM_PROVIDER=gemini CREDPILOT_LLM_MAX_ATTEMPTS=1
 python evaluation/independent/run.py --split dev --label gemini     # about 320 requests (estimate)
 python evaluation/independent/run.py --split test --label gemini    # about 320, run once
 python evaluation/public/convfinqa.py --limit 25 --pause 4.5        # 85
@@ -191,7 +191,8 @@ python evaluation/public/spider.py --limit 50 --pause 4.5           # 50
 ```
 
 Requests are spaced 4.5 s apart and saved in `evaluation/cache/`. A rate-limit response stops the run and
-writes a `_partial` result; running the same command later continues without repeating completed calls. This
+writes a `_partial` result. All runners share a hard cap of 775 requests
+(`evaluation/cache/requests.json`); running the same command later continues without repeating completed calls. This
 was tested against a local fake endpoint, not Google. Daily free limits are not published reliably, so the run
 may take more than one day. Do not change prompts after looking at test results.
 

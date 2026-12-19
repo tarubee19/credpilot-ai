@@ -116,7 +116,7 @@ npm run dev
 
 ```powershell
 # Model benchmarks, only after checking billing is off for the key's project
-$env:CREDPILOT_FREE_TIER_CONFIRMED="1"; $env:CREDPILOT_LLM_PROVIDER="gemini"
+$env:CREDPILOT_FREE_TIER_CONFIRMED="1"; $env:CREDPILOT_LLM_PROVIDER="gemini"; $env:CREDPILOT_LLM_MAX_ATTEMPTS="1"
 python evaluation\independent\run.py --split dev --label gemini
 python evaluation\independent\run.py --split test --label gemini
 python evaluation\public\convfinqa.py --limit 25 --pause 4.5

@@ -223,3 +223,17 @@ def test_a_possessive_does_not_match_other_words():
     from credpilot.rag.embeddings import content_tokens
 
     assert "s" not in content_tokens("the lender's consent and the executive's salary")
+
+
+def test_a_payment_demand_is_fatal_not_a_fallback():
+    from google.genai import errors
+
+    provider = llm.GeminiProvider.__new__(llm.GeminiProvider)
+    provider.model = "m"
+
+    def fail():
+        raise errors.ClientError(402, {"error": {"code": 402, "status": "PAYMENT_REQUIRED", "message": "x"}})
+
+    with pytest.raises(llm.LLMConfigError) as caught:
+        provider._request(fail)
+    assert caught.value.kind == "billing"

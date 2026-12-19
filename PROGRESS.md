@@ -17,7 +17,11 @@ refusal 0. Invalid key: request fails visibly. Free-tier rate limits are not pub
 
 ## Continuation phases 2 and 3 (2026-12-19)
 Independent benchmark (489 cases) built and verified; rule-based baseline and fixes measured (EVALUATION.md).
-Tests now 107 passed (49 unit, 25 LLM, 23 workflow, 9 API, 1 benchmark), 1 opt-in live test.
+Tests now 116 passed (49 unit, 25 LLM, 23 workflow, 9 API, 9 public adapters, 1 benchmark), 1 opt-in live test.
+
+## Continuation phases 4 and 5
+Spider and ConvFinQA adapters written, no model results. CI extended but never executed; Docker is not
+installed. mypy reports 59 errors (report-only in CI).
 
 ## Blockers
 No Docker. A model-backed benchmark needs approval first.
@@ -37,4 +41,4 @@ cd frontend && npm run dev      # terminal 2
 ```
 
 ## Exact next task
-Run the independent benchmark with Gemini (needs approval), then phases 4 (public benchmarks) and 5 (CI).
+With approval, run the independent benchmark with Gemini (dev first); then phase 6 (OCR, users, security).

@@ -6,6 +6,7 @@ what the benchmark scores against.
 """
 import random
 from datetime import date
+from typing import Any
 
 SEED = 4387
 YEARS = [2021, 2022, 2023, 2024, 2025]
@@ -125,7 +126,7 @@ def statements_for(name: str, scenario: str, base: float) -> list[dict]:
         ocf = abs(net) * ocf_mult if scenario != "loss_making" else -abs(net) * 0.7
         capex = revenue * 0.045
         financing = -ocf * 0.3 + (debt * 0.04 if ocf < capex else -debt * 0.02)
-        row = {
+        row: dict[str, Any] = {
             "revenue": revenue, "cost_of_goods_sold": cogs, "gross_profit": gross,
             "operating_expenses": opex, "operating_income": op_income, "interest_expense": interest,
             "net_income": net, "cash_and_equivalents": cash, "accounts_receivable": receivable,

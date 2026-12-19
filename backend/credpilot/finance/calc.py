@@ -108,41 +108,44 @@ def calculate(metric: str, current: dict, prior: dict | None = None) -> Result:
     missing += [f"{n} (FY{year - 1})" for n, v in zip(spec.prior, previous) if v is None]
     if missing:
         return fail("missing: " + ", ".join(missing))
+    # Nothing is missing, so these keep the order and length of spec.inputs and spec.prior.
+    values_: list[Decimal] = [v for v in values if v is not None]
+    previous_: list[Decimal] = [v for v in previous if v is not None]
 
     if spec.prior:
-        if previous[0] == ZERO:
+        if previous_[0] == ZERO:
             return fail("prior period value is zero")
-        value = (values[0] - previous[0]) / abs(previous[0]) * 100
+        value = (values_[0] - previous_[0]) / abs(previous_[0]) * 100
     elif metric in ("gross_margin", "operating_margin", "net_profit_margin"):
-        if values[1] == ZERO:
+        if values_[1] == ZERO:
             return fail("revenue is zero")
-        value = values[0] / values[1] * 100
+        value = values_[0] / values_[1] * 100
     elif metric == "current_ratio":
-        if values[1] == ZERO:
+        if values_[1] == ZERO:
             return fail("current liabilities are zero")
-        value = values[0] / values[1]
+        value = values_[0] / values_[1]
     elif metric == "quick_ratio":
-        if values[2] == ZERO:
+        if values_[2] == ZERO:
             return fail("current liabilities are zero")
-        value = (values[0] - values[1]) / values[2]
+        value = (values_[0] - values_[1]) / values_[2]
     elif metric == "debt_to_equity":
-        if values[1] <= ZERO:
+        if values_[1] <= ZERO:
             return fail("equity is zero or negative; the ratio is not meaningful")
-        value = values[0] / values[1]
+        value = values_[0] / values_[1]
     elif metric == "interest_coverage":
-        if values[1] == ZERO:
+        if values_[1] == ZERO:
             return fail("interest expense is zero")
-        value = values[0] / values[1]
+        value = values_[0] / values_[1]
     elif metric == "cash_conversion":
-        if values[1] <= ZERO:
+        if values_[1] <= ZERO:
             return fail("net income is zero or negative; the ratio is not meaningful")
-        value = values[0] / values[1]
+        value = values_[0] / values_[1]
     elif metric == "free_cash_flow":
-        value = values[0] - abs(values[1])
+        value = values_[0] - abs(values_[1])
     elif metric == "working_capital":
-        value = values[0] - values[1]
+        value = values_[0] - values_[1]
     else:  # operating_cash_flow
-        value = values[0]
+        value = values_[0]
     res.status, res.value = "ok", _q(value)
     return res
 

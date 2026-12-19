@@ -2,7 +2,8 @@
 import hashlib
 import io
 import re
-import shutil
+import zipfile
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
@@ -11,8 +12,11 @@ import pymupdf
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ..config import get_settings
 from ..models import Chunk, Document, DocumentVersion, PolicyRule
 from ..rag.embeddings import embed_documents
+from . import ocr
+from .layout import Box, group_rows, statement_figures
 from .rules import extract_rules
 
 ALLOWED = {".pdf", ".xlsx", ".csv", ".txt", ".md"}
@@ -25,54 +29,139 @@ _INJECTION = re.compile(
     r"prompt|you are now|disregard (?:the|all|your) (?:rules|instructions)|<\|im_start\|>", re.IGNORECASE)
 
 
+MAX_OCR_PAGES = 20  # OCR runs inside the upload request, at several seconds a page
+MAX_EXPANDED_BYTES = 100 * 1024 * 1024
+
+
 class IngestError(ValueError):
     pass
 
 
-def _ocr(page) -> str:
-    if not shutil.which("tesseract"):
-        return ""
-    return page.get_text(textpage=page.get_textpage_ocr(full=True))
+@dataclass
+class Extracted:
+    pages: list[str]
+    warnings: list[str]
+    meta: dict  # per-page method and confidence, plus figures read from tables
 
 
-def extract_pages(filename: str, data: bytes) -> tuple[list[str], list[str]]:
+def _image_share(page) -> float:
+    """Fraction of the page covered by its largest image."""
+    area = abs(page.rect.width * page.rect.height) or 1.0
+    return max((abs(pymupdf.Rect(i["bbox"]) & page.rect) / area for i in page.get_image_info()), default=0.0)
+
+
+def _check_content(ext: str, data: bytes) -> None:
+    """The content must match the extension, and archives must not expand without limit."""
+    if not data:
+        raise IngestError("the file is empty")
+    if ext == ".pdf" and b"%PDF-" not in data[:1024]:
+        raise IngestError("the file is not a PDF")
+    if ext == ".xlsx":
+        if not zipfile.is_zipfile(io.BytesIO(data)):
+            raise IngestError("the file is not an XLSX workbook")
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            if sum(i.file_size for i in archive.infolist()) > MAX_EXPANDED_BYTES:
+                raise IngestError("the workbook expands to more than the allowed size")
+    if ext in (".csv", ".txt", ".md") and b"\x00" in data[:8192]:
+        raise IngestError("the file looks binary, not text")
+
+
+def _read_pdf(data: bytes) -> Extracted:
+    pages: list[str] = []
+    warnings: list[str] = []
+    meta: dict = {"pages": [], "figures": []}
+    scanned = 0
+    with pymupdf.open(stream=data, filetype="pdf") as doc:
+        if doc.needs_pass:
+            raise IngestError("the PDF is password protected")
+        if doc.page_count > 500:
+            raise IngestError("document exceeds 500 pages")
+        for number, page in enumerate(doc, 1):
+            text = page.get_text()
+            info = {"page": number, "method": "text", "confidence": 1.0}
+            rows = None
+            digital = len(text.strip())
+            if digital < 20 or (digital < 200 and _image_share(page) > 0.5):
+                if _image_share(page) == 0 and digital:
+                    pass  # a short digital page
+                elif not get_settings().ocr_enabled or not ocr.available():
+                    info = {"page": number, "method": "none", "confidence": 0.0}
+                    warnings.append(f"page {number} looks scanned and OCR is not available")
+                elif scanned >= MAX_OCR_PAGES:
+                    info = {"page": number, "method": "none", "confidence": 0.0}
+                    warnings.append(f"page {number} not read: more than {MAX_OCR_PAGES} scanned pages")
+                else:
+                    scanned += 1
+                    read = ocr.read_page(page)
+                    info = {"page": number, "method": "ocr", "confidence": read.confidence,
+                            "rotation": read.rotation, "dropped_lines": read.dropped_lines}
+                    text = (text.strip() + "\n" + read.text).strip()
+                    rows = read.text.splitlines()
+                    if not read.text.strip():
+                        warnings.append(f"page {number} has no readable text")
+                    elif read.confidence < ocr.LOW_CONFIDENCE:
+                        warnings.append(f"page {number}: low OCR confidence {read.confidence:.2f}; "
+                                        "check it against the original")
+            if rows is None:
+                rows = group_rows([Box(w[0], w[1], w[2], w[3], w[4]) for w in page.get_text("words")])
+            figures, unit = statement_figures(rows)
+            meta["figures"] += [{**f, "page": number, "unit": unit, "method": info["method"],
+                                 "confidence": info["confidence"]} for f in figures]
+            meta["pages"].append(info)
+            pages.append(text)
+    if scanned:
+        warnings.append(f"{scanned} page(s) were read with OCR; verify figures and thresholds against "
+                        "the original before approving")
+    return Extracted(pages, warnings, meta)
+
+
+def extract(filename: str, data: bytes) -> Extracted:
     ext = Path(filename).suffix.lower()
     if ext not in ALLOWED:
         raise IngestError(f"unsupported file type: {ext or 'none'}")
-    warnings: list[str] = []
+    _check_content(ext, data)
     try:
         if ext == ".pdf":
-            pages = []
-            with pymupdf.open(stream=data, filetype="pdf") as doc:
-                if doc.page_count > 500:
-                    raise IngestError("document exceeds 500 pages")
-                for i, page in enumerate(doc, 1):
-                    text = page.get_text()
-                    if not text.strip():
-                        text = _ocr(page)
-                        if not text.strip():
-                            warnings.append(f"page {i} has no extractable text (OCR unavailable or empty)")
-                    pages.append(text)
-        elif ext in (".csv", ".xlsx"):
-            if ext == ".csv":
-                frames = {"data": pd.read_csv(io.BytesIO(data), nrows=5000, dtype=str)}
-            else:
-                frames = pd.read_excel(io.BytesIO(data), sheet_name=None, nrows=5000, dtype=str)
-            pages = []
-            for sheet, frame in frames.items():
-                lines = [f"Sheet {sheet}"]
-                for _, row in frame.fillna("").iterrows():
-                    lines.append("; ".join(f"{k}: {v}" for k, v in row.items() if v != "") + ".")
-                pages.append("\n".join(lines))
+            result = _read_pdf(data)
         else:
-            pages = [data.decode("utf-8", errors="replace")]
+            if ext in (".csv", ".xlsx"):
+                if ext == ".csv":
+                    frames = {"data": pd.read_csv(io.BytesIO(data), nrows=5000, dtype=str)}
+                else:
+                    frames = pd.read_excel(io.BytesIO(data), sheet_name=None, nrows=5000, dtype=str)
+                pages = []
+                for sheet, frame in frames.items():
+                    lines = [f"Sheet {sheet}"]
+                    for _, row in frame.fillna("").iterrows():
+                        lines.append("; ".join(f"{k}: {v}" for k, v in row.items() if v != "") + ".")
+                    pages.append("\n".join(lines))
+            else:
+                pages = [data.decode("utf-8", errors="replace")]
+            result = Extracted(pages, [], {})
     except IngestError:
         raise
     except Exception as exc:
         raise IngestError(f"could not read {ext} file: {type(exc).__name__}") from exc
-    if not any(p.strip() for p in pages):
+    if not any(p.strip() for p in result.pages):
         raise IngestError("no text could be extracted from the file")
-    return pages, warnings
+    return result
+
+
+def extract_pages(filename: str, data: bytes) -> tuple[list[str], list[str]]:
+    result = extract(filename, data)
+    return result.pages, result.warnings
+
+
+def store_original(org_id: int, digest: str, filename: str, data: bytes) -> str:
+    """Keep the uploaded bytes under a name derived from their hash, never from user input."""
+    relative = f"documents/{int(org_id)}/{digest}{Path(filename).suffix.lower()}"
+    path = get_settings().var_dir / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        temporary = path.with_suffix(".part")
+        temporary.write_bytes(data)
+        temporary.replace(path)
+    return relative
 
 
 _HEADING = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s+[A-Z].{0,70}|[A-Z][A-Za-z ,()&-]{3,60})$")
@@ -135,7 +224,8 @@ def ingest(db: Session, *, org_id: int, filename: str, data: bytes, title: str, 
         return existing, False
     if effective_from and effective_to and effective_to < effective_from:
         raise IngestError("effective_to precedes effective_from")
-    pages, warnings = extract_pages(filename, data)
+    extracted = extract(filename, data)
+    pages, warnings = extracted.pages, extracted.warnings
     doc_type = doc_type or classify(filename, pages[0])
     if doc_type not in DOC_TYPES:
         raise IngestError(f"unknown document type: {doc_type}")
@@ -157,7 +247,8 @@ def ingest(db: Session, *, org_id: int, filename: str, data: bytes, title: str, 
         org_id=org_id, document_id=document.id, version_label=version_label, effective_from=effective_from,
         effective_to=effective_to, publication_date=publication_date, approval_date=approval_date,
         approval_status=approval_status, supersedes_id=supersedes_id, source=source, filename=filename,
-        content_hash=digest, page_count=len(pages), warnings=warnings)
+        content_hash=digest, page_count=len(pages), warnings=warnings, extraction=extracted.meta,
+        storage_path=store_original(org_id, digest, filename, data))
     db.add(version)
     db.flush()
 

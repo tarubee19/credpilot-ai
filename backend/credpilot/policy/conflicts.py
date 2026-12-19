@@ -17,7 +17,31 @@ def _item(kind: str, severity: str, message: str, **detail) -> dict:
     return {"type": kind, "severity": severity, "message": message, "detail": detail}
 
 
-def figure_conflicts(db: Session, org_id: int, company_id: int, statements: list[dict]) -> list[dict]:
+# Table and OCR figures below this confidence are not compared; they are only shown for review.
+MIN_TABLE_CONFIDENCE = 0.90
+
+
+def _stated_figures(chunks, hidden: set[int]):
+    """(version, document, year, line item, value, chunk id, how it was read)."""
+    versions: dict[int, tuple[DocumentVersion, Document, int]] = {}
+    for chunk, version, document in chunks:
+        if document.id in hidden:
+            continue
+        versions.setdefault(version.id, (version, document, chunk.id))
+        for year, label, raw in FIGURE.findall(chunk.text):
+            yield (version, document, int(year), label.lower().replace(" ", "_"),
+                   Decimal(raw.replace(",", "")), chunk.id, "text")
+    for version, document, first_chunk in versions.values():
+        for f in (version.extraction or {}).get("figures", []):
+            if f["unit"] == "millions" and f["confidence"] >= MIN_TABLE_CONFIDENCE:
+                page_chunk = next((c.id for c, v, _ in chunks
+                                   if v.id == version.id and c.page == f["page"]), first_chunk)
+                how = "scanned table" if f["method"] == "ocr" else "table"
+                yield version, document, f["fiscal_year"], f["line_item"], Decimal(f["value"]), page_chunk, how
+
+
+def figure_conflicts(db: Session, org_id: int, company_id: int, statements: list[dict],
+                     hidden_documents: list[int] | None = None) -> list[dict]:
     current = {s["fiscal_year"]: s for s in statements if s["is_current"]}
     rows = db.execute(
         select(Chunk, DocumentVersion, Document).join(DocumentVersion, Chunk.version_id == DocumentVersion.id)
@@ -25,21 +49,21 @@ def figure_conflicts(db: Session, org_id: int, company_id: int, statements: list
         .where(Chunk.org_id == org_id, Document.company_id == company_id,
                DocumentVersion.approval_status == "approved")).all()
     out, seen = [], set()
-    for chunk, version, document in rows:
-        for year, label, raw in FIGURE.findall(chunk.text):
-            column = label.lower().replace(" ", "_")
-            stated = Decimal(raw.replace(",", ""))
-            record = to_decimal(current.get(int(year), {}).get(column))
-            if record is None or (version.id, year, column) in seen:
-                continue
-            seen.add((version.id, year, column))
-            if abs(stated - record) > max(abs(record) * TOLERANCE, Decimal("0.01")):
-                out.append(_item(
-                    "figure_mismatch", "high",
-                    f"{document.title} states FY{year} {label.lower()} of {stated:,.3f} million; the system "
-                    f"of record holds {record:,.3f} million. Calculations use the system of record.",
-                    metric=column, fiscal_year=int(year), document_value=str(stated),
-                    record_value=str(record), chunk_id=chunk.id))
+    for version, document, year, column, stated, chunk_id, how in _stated_figures(
+            rows, set(hidden_documents or [])):
+        record = to_decimal(current.get(year, {}).get(column))
+        if record is None or (version.id, year, column) in seen:
+            continue
+        seen.add((version.id, year, column))
+        if abs(stated - record) > max(abs(record) * TOLERANCE, Decimal("0.01")):
+            label = column.replace("_", " ")
+            note = "" if how == "text" else f" The figure was read from a {how}; check the original."
+            out.append(_item(
+                "figure_mismatch", "high",
+                f"{document.title} states FY{year} {label} of {stated:,.3f} million; the system "
+                f"of record holds {record:,.3f} million. Calculations use the system of record.{note}",
+                metric=column, fiscal_year=year, document_value=str(stated),
+                record_value=str(record), chunk_id=chunk_id))
     return out
 
 
@@ -63,7 +87,7 @@ def statement_issues(statements: list[dict]) -> list[dict]:
                              f"FY{s['fiscal_year']} was restated; version {s['statement_version']} "
                              "(restated) is used.", fiscal_year=s["fiscal_year"], changed=changed))
         a, l, e = (to_decimal(s[k]) for k in ("total_assets", "total_liabilities", "total_equity"))
-        if None not in (a, l, e) and abs(a - l - e) > max(abs(a) * TOLERANCE, Decimal("0.01")):
+        if a is not None and l is not None and e is not None and abs(a - l - e) > max(abs(a) * TOLERANCE, Decimal("0.01")):
             out.append(_item("balance_sheet_imbalance", "high",
                              f"FY{s['fiscal_year']} assets do not equal liabilities plus equity.",
                              fiscal_year=s["fiscal_year"]))

@@ -6,7 +6,8 @@ from datetime import date
 from langgraph.types import Command
 
 from .. import db as database
-from ..models import AgentTask, Workflow
+from ..documents.access import hidden_document_ids
+from ..models import AgentTask, User, Workflow
 from ..security import audit
 from .graph import get_graph
 
@@ -49,8 +50,14 @@ def run(org_id: int, user_id: int, question: str, *, company_id: int | None = No
         as_of: date | None = None, human_review: bool = False, today: date | None = None) -> dict:
     started = time.perf_counter()
     workflow_id = str(uuid.uuid4())
+    with database.session() as db:
+        user = db.get(User, user_id)
+        if user is None or user.org_id != org_id:
+            raise ValueError("user does not belong to this organisation")
+        hidden = sorted(hidden_document_ids(db, user))
     out = get_graph().invoke(
-        {"question": question, "org_id": org_id, "today": (today or date.today()).isoformat(),
+        {"question": question, "org_id": org_id, "hidden_documents": hidden,
+         "today": (today or date.today()).isoformat(),
          "requested_company_id": company_id, "requested_as_of": as_of.isoformat() if as_of else None,
          "human_review": human_review},
         {"configurable": {"thread_id": workflow_id}})

@@ -40,11 +40,14 @@ class Hit:
 
 def candidates(db: Session, org_id: int, *, company_id: int | None = None,
                doc_types: list[str] | None = None, version_ids: list[int] | None = None,
-               as_of: date | None = None, approved_only: bool = True):
+               as_of: date | None = None, approved_only: bool = True,
+               hidden_documents: list[int] | None = None):
     stmt = (select(Chunk, DocumentVersion, Document)
             .join(DocumentVersion, Chunk.version_id == DocumentVersion.id)
             .join(Document, DocumentVersion.document_id == Document.id)
             .where(Chunk.org_id == org_id))
+    if hidden_documents:  # documents the asking user may not read
+        stmt = stmt.where(Document.id.not_in(hidden_documents))
     if company_id is not None:  # that company's documents plus organisation-wide ones
         stmt = stmt.where(or_(Document.company_id == company_id, Document.company_id.is_(None)))
     if doc_types:

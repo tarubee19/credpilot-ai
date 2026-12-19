@@ -30,7 +30,7 @@ def execute(org_id: int, sql: str) -> dict:
         with conn.cursor() as cur:
             cur.execute(f"set local statement_timeout = {int(s.sql_timeout_ms)}")
             cur.execute(safe)
-            columns = [d.name for d in cur.description]
+            columns = [d.name for d in cur.description or []]
             rows = [[_plain(v) for v in r] for r in cur.fetchall()]
         conn.rollback()
     log.info("org=%s rows=%d %.0fms sql=%s", org_id, len(rows), (time.perf_counter() - started) * 1000, safe)

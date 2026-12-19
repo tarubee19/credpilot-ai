@@ -25,9 +25,9 @@ class Settings(BaseSettings):
     llm_provider: Literal["mock", "gemini", "anthropic", "openai"] = "mock"
     gemini_model: str = "gemini-3.5-flash-lite"
     # Read under its conventional name, without the CREDPILOT_ prefix.
-    gemini_api_key: SecretStr = Field(SecretStr(""), validation_alias="GEMINI_API_KEY")
+    gemini_api_key: SecretStr = Field(default=SecretStr(""), validation_alias="GEMINI_API_KEY")
     llm_timeout_s: float = 45.0  # per attempt
-    llm_max_attempts: int = Field(3, ge=1, le=5)
+    llm_max_attempts: int = Field(default=3, ge=1, le=5)
     anthropic_model: str = "claude-opus-5-5"
     openai_model: str = ""
     # "hash" is a deterministic offline embedding; "fastembed" runs a local model.
@@ -39,7 +39,10 @@ class Settings(BaseSettings):
     sql_max_retries: int = 2
     retrieval_top_k: int = 6
     max_upload_mb: int = 15
+    ocr_enabled: bool = True
     rate_limit_per_minute: int = 120
+    login_rate_limit_per_minute: int = 10
+    log_format: Literal["text", "json"] = "text"
     sec_user_agent: str = "credpilot-research-client"
 
     @property
@@ -61,6 +64,8 @@ class Settings(BaseSettings):
 
     def validate_runtime(self) -> None:
         if self.env == "production":
+            if "*" in self.cors_origins:
+                raise RuntimeError("CREDPILOT_CORS_ORIGINS must list explicit origins in production")
             if not self.database_url:
                 raise RuntimeError("CREDPILOT_DATABASE_URL is required in production")
             if len(self.secret) < 32:

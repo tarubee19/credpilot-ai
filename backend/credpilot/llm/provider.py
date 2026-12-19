@@ -10,6 +10,7 @@ import logging
 import time
 from dataclasses import asdict, dataclass
 from functools import lru_cache
+from typing import Any
 
 from ..config import get_settings
 
@@ -169,11 +170,11 @@ class AnthropicProvider:
         return LLMConfigError("Anthropic credentials are not usable", "auth")
 
     def structured(self, system: str, prompt: str, schema: dict) -> tuple[dict, Usage]:
-        extra = {}
+        extra: dict[str, Any] = {}
         if self.model in ("claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2"):
             extra = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
         try:
-            api = self.client.beta.messages if extra else self.client.messages
+            api: Any = self.client.beta.messages if extra else self.client.messages
             response = api.create(
                 model=self.model, max_tokens=16000, system=system,
                 messages=[{"role": "user", "content": prompt}],
@@ -223,7 +224,8 @@ class OpenAIProvider:
                     "name": "response", "schema": schema, "strict": True}})
         except self._sdk.OpenAIError as exc:
             raise self._error(exc) from None
-        usage = Usage(response.usage.prompt_tokens, response.usage.completion_tokens)
+        counted = response.usage
+        usage = Usage(counted.prompt_tokens, counted.completion_tokens) if counted else Usage()
         return _checked(response.choices[0].message.content or "", schema), usage
 
 

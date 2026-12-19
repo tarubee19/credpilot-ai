@@ -1,0 +1,176 @@
+{
+ "engine": "rapidocr 3.10.1",
+ "documents": [
+  {
+   "document": "digital_prose",
+   "pages": 1,
+   "ocr_pages": 0,
+   "char_accuracy": 1.0,
+   "numbers_correct": 1,
+   "numbers_total": 1,
+   "figures_correct": 0,
+   "figures_expected": 0,
+   "figures_wrong": [],
+   "min_ocr_confidence": null,
+   "warnings": [],
+   "seconds": 0.01
+  },
+  {
+   "document": "scanned_prose",
+   "pages": 1,
+   "ocr_pages": 1,
+   "char_accuracy": 1.0,
+   "numbers_correct": 1,
+   "numbers_total": 1,
+   "figures_correct": 0,
+   "figures_expected": 0,
+   "figures_wrong": [],
+   "min_ocr_confidence": 0.997,
+   "warnings": [
+    "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
+   ],
+   "seconds": 9.68
+  },
+  {
+   "document": "low_resolution",
+   "pages": 1,
+   "ocr_pages": 1,
+   "char_accuracy": 1.0,
+   "numbers_correct": 1,
+   "numbers_total": 1,
+   "figures_correct": 0,
+   "figures_expected": 0,
+   "figures_wrong": [],
+   "min_ocr_confidence": 0.992,
+   "warnings": [
+    "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
+   ],
+   "seconds": 7.48
+  },
+  {
+   "document": "noisy_blurred",
+   "pages": 1,
+   "ocr_pages": 1,
+   "char_accuracy": 0.9934,
+   "numbers_correct": 1,
+   "numbers_total": 1,
+   "figures_correct": 0,
+   "figures_expected": 0,
+   "figures_wrong": [],
+   "min_ocr_confidence": 0.993,
+   "warnings": [
+    "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
+   ],
+   "seconds": 8.49
+  },
+  {
+   "document": "rotated_90",
+   "pages": 1,
+   "ocr_pages": 1,
+   "char_accuracy": 1.0,
+   "numbers_correct": 1,
+   "numbers_total": 1,
+   "figures_correct": 0,
+   "figures_expected": 0,
+   "figures_wrong": [],
+   "min_ocr_confidence": 0.995,
+   "warnings": [
+    "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
+   ],
+   "seconds": 27.81
+  },
+  {
+   "document": "rotated_180",
+   "pages": 1,
+   "ocr_pages": 1,
+   "char_accuracy": 1.0,
+   "numbers_correct": 1,
+   "numbers_total": 1,
+   "figures_correct": 0,
+   "figures_expected": 0,
+   "figures_wrong": [],
+   "min_ocr_confidence": 0.996,
+   "warnings": [
+    "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
+   ],
+   "seconds": 27.31
+  },
+  {
+   "document": "statements_digital",
+   "pages": 2,
+   "ocr_pages": 0,
+   "char_accuracy": 1.0,
+   "numbers_correct": 30,
+   "numbers_total": 30,
+   "figures_correct": 26,
+   "figures_expected": 26,
+   "figures_wrong": [],
+   "min_ocr_confidence": null,
+   "warnings": [],
+   "seconds": 0.02
+  },
+  {
+   "document": "statements_scanned",
+   "pages": 2,
+   "ocr_pages": 2,
+   "char_accuracy": 1.0,
+   "numbers_correct": 30,
+   "numbers_total": 30,
+   "figures_correct": 26,
+   "figures_expected": 26,
+   "figures_wrong": [],
+   "min_ocr_confidence": 0.993,
+   "warnings": [
+    "2 page(s) were read with OCR; verify figures and thresholds against the original before approving"
+   ],
+   "seconds": 16.59
+  },
+  {
+   "document": "report_mixed",
+   "pages": 3,
+   "ocr_pages": 1,
+   "char_accuracy": 1.0,
+   "numbers_correct": 31,
+   "numbers_total": 31,
+   "figures_correct": 26,
+   "figures_expected": 26,
+   "figures_wrong": [],
+   "min_ocr_confidence": 0.996,
+   "warnings": [
+    "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
+   ],
+   "seconds": 7.68
+  },
+  {
+   "document": "policy_superseded",
+   "pages": 1,
+   "ocr_pages": 0,
+   "char_accuracy": 1.0,
+   "numbers_correct": 5,
+   "numbers_total": 5,
+   "figures_correct": 0,
+   "figures_expected": 0,
+   "figures_wrong": [],
+   "min_ocr_confidence": null,
+   "warnings": [],
+   "seconds": 0.02
+  },
+  {
+   "document": "policy_current_scanned",
+   "pages": 1,
+   "ocr_pages": 1,
+   "char_accuracy": 1.0,
+   "numbers_correct": 6,
+   "numbers_total": 6,
+   "figures_correct": 0,
+   "figures_expected": 0,
+   "figures_wrong": [],
+   "min_ocr_confidence": 0.995,
+   "warnings": [
+    "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
+   ],
+   "seconds": 6.18
+  }
+ ],
+ "note": "Synthetic, clean-font pages. Real scans (handwriting, skew, stamps, photos) will do worse."
+}

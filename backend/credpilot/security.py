@@ -28,15 +28,16 @@ def verify_password(password: str, stored: str) -> bool:
         return False
 
 
-def issue_token(user_id: int) -> str:
+def issue_token(user_id: int, version: int = 0) -> str:
     s = get_settings()
-    claims = {"sub": str(user_id), "exp": int(time.time()) + s.jwt_ttl_minutes * 60}
+    claims = {"sub": str(user_id), "ver": version, "exp": int(time.time()) + s.jwt_ttl_minutes * 60}
     return jwt.encode(claims, s.secret, algorithm="HS256")
 
 
-def read_token(token: str) -> int:
+def read_token(token: str) -> tuple[int, int]:
+    """(user id, token version). A version older than the account's means the session was ended."""
     claims = jwt.decode(token, get_settings().secret, algorithms=["HS256"], options={"require": ["exp", "sub"]})
-    return int(claims["sub"])
+    return int(claims["sub"]), int(claims.get("ver", 0))
 
 
 def audit(db, org_id: int, user_id: int | None, action: str, **detail) -> None:

@@ -4,8 +4,10 @@ Text is assembled from verified values by code. A configured model may add a sho
 narrative, which is discarded if it introduces any number not already in a claim.
 """
 import re
+from collections.abc import Mapping
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 from sqlalchemy.orm import Session
 
@@ -77,7 +79,7 @@ def best_sentences(question: str, hits: list[dict], limit: int = 2,
     return out[:limit]
 
 
-def build(state: dict) -> dict:
+def build(state: Mapping[str, Any]) -> dict:
     """claims + citations for whatever the workflow gathered."""
     c = Claims()
     intent = state["intent"]
@@ -202,7 +204,7 @@ def build(state: dict) -> dict:
     return {"claims": c.claims, "citations": c.citations}
 
 
-def _changes(c: Claims, state: dict) -> None:
+def _changes(c: Claims, state: Mapping[str, Any]) -> None:
     """Rule differences between consecutive states of the policy up to the as-of date."""
     history = state.get("history") or []
     metric = _metric_in(state["question"])
@@ -233,7 +235,7 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def verify(db: Session, org_id: int, state: dict) -> dict:
+def verify(db: Session, org_id: int, state: Mapping[str, Any]) -> dict:
     """Re-check every claim against the source of truth; drop what does not hold."""
     cites = {x["id"]: x for x in state["citations"]}
     as_of = date.fromisoformat(state["as_of"])
@@ -257,7 +259,7 @@ def verify(db: Session, org_id: int, state: dict) -> dict:
                 if _norm(cite["quote"]) not in _norm(chunk.text):
                     return "quote is not in the cited passage"
                 version = db.get(DocumentVersion, chunk.version_id)
-                if version.approval_status != "approved":
+                if version is None or version.approval_status != "approved":
                     return "cited document is not approved"
                 if kind == "policy" and state["intent"] != "policy_change" and not covers(version, as_of):
                     return "cited policy version does not apply on the date"
@@ -286,7 +288,7 @@ def verify(db: Session, org_id: int, state: dict) -> dict:
             "verification": {"claims_checked": checked, "claims_rejected": len(rejected)}}
 
 
-def evidence_quality(state: dict) -> dict:
+def evidence_quality(state: Mapping[str, Any]) -> dict:
     """A categorical judgement with reasons. Deliberately not a probability."""
     reasons = []
     supported = [c for c in state["claims"] if c["kind"] not in ("limitation", "conflict")]
@@ -318,7 +320,7 @@ def _mode_note(m: dict) -> str:
     return note
 
 
-def render(state: dict) -> str:
+def render(state: Mapping[str, Any]) -> str:
     lines: list[str] = []
     name = (state.get("company") or {}).get("name")
     if state["intent"] in ("assessment", "compliance") and name:

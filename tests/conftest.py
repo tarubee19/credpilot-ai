@@ -41,6 +41,7 @@ def seeded(tmp_path_factory):
         "CREDPILOT_EMBEDDING_PROVIDER": "hash", "CREDPILOT_RERANKER": "lexical",
         "CREDPILOT_VAR_DIR": str(tmp_path_factory.mktemp("var")),
         "CREDPILOT_DEMO_PASSWORD": PASSWORD, "CREDPILOT_RATE_LIMIT_PER_MINUTE": "100000",
+        "CREDPILOT_LOGIN_RATE_LIMIT_PER_MINUTE": "100000",
         "CREDPILOT_JWT_SECRET": "test-secret-" + "x" * 40,
     })
     from credpilot import db as database

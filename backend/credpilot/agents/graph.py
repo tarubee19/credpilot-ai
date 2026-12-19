@@ -6,13 +6,14 @@ import operator
 import time
 from datetime import date
 from functools import lru_cache, wraps
-from typing import Annotated, TypedDict
+from typing import Annotated, Any, TypedDict
 
 import psycopg
 from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.errors import GraphBubbleUp
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import RetryPolicy, interrupt
+from psycopg import Connection
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 from sqlalchemy import select
@@ -36,6 +37,7 @@ from .understand import understand
 class State(TypedDict, total=False):
     question: str
     org_id: int
+    hidden_documents: list[int]  # documents the asking user may not read
     today: str
     requested_company_id: int | None
     requested_as_of: str | None
@@ -97,6 +99,14 @@ def node(name: str, summarise):
     return wrap
 
 
+def _company(state: State) -> dict:
+    """For steps that are only planned once a company has been resolved."""
+    company = state.get("company")
+    if company is None:
+        raise RuntimeError("this step needs a company, and none was resolved")
+    return company
+
+
 def _statements(org_id: int, company_id: int) -> list[dict]:
     with database.session() as db:
         rows = db.scalars(select(FinancialStatement).where(
@@ -104,7 +114,7 @@ def _statements(org_id: int, company_id: int) -> list[dict]:
             .order_by(FinancialStatement.fiscal_year, FinancialStatement.statement_version)).all()
     out = []
     for r in rows:
-        item = {k: None if getattr(r, k) is None else str(getattr(r, k)) for k in LINE_ITEMS}
+        item: dict[str, Any] = {k: None if getattr(r, k) is None else str(getattr(r, k)) for k in LINE_ITEMS}
         item.update(id=r.id, fiscal_year=r.fiscal_year, currency=r.currency, unit=r.unit,
                     statement_version=r.statement_version, is_current=r.is_current,
                     is_restatement=r.is_restatement, source_type=r.source_type, source_ref=r.source_ref)
@@ -117,7 +127,8 @@ def n_understand(state: State):
     with database.session() as db:
         rows = db.execute(select(Company.id, Company.name).where(Company.org_id == state["org_id"])).all()
     known = [name for _, name in rows]
-    selected = dict((i, name) for i, name in rows).get(state.get("requested_company_id"))
+    requested = state.get("requested_company_id")
+    selected = {i: name for i, name in rows}.get(requested) if requested is not None else None
     out = understand(state["question"], known, date.fromisoformat(state["today"]), selected)
     if state.get("requested_as_of"):
         out["as_of"] = state["requested_as_of"]
@@ -176,7 +187,7 @@ def n_temporal(state: State):
     day = date.fromisoformat(state["as_of"])
     with database.session() as db:
         resolved = temporal.resolve(db, state["org_id"], day)
-        update = {"resolved": resolved}
+        update: dict[str, Any] = {"resolved": resolved}
         if state["intent"] == "policy_change":
             starts = sorted({v.effective_from for kind in ("lending_policy", "policy_amendment")
                              for v in temporal.versions(db, state["org_id"], kind)
@@ -193,7 +204,7 @@ def n_financial_data(state: State):
         out = sql_service.answer(state["org_id"], state["question"])
         calls = out.pop("llm_calls")
         return {"sql": out, "llm_calls": calls}
-    company = state["company"]
+    company = _company(state)
     statements = _statements(state["org_id"], company["id"])
     year = state.get("fiscal_year") or max((s["fiscal_year"] for s in statements), default=None)
     shown = execute(state["org_id"], (
@@ -210,12 +221,15 @@ def n_retrieval(state: State):
     day = date.fromisoformat(state["as_of"])
     with database.session() as db:
         if state["intent"] in ("assessment", "compliance"):
-            hits = retriever.search(db, state["org_id"], f"{company['name']} management commentary revenue "
-                                    "cash liquidity borrowings", company_id=company["id"],
-                                    doc_types=["annual_report", "memo", "loan_agreement"], k=6)
+            subject = _company(state)
+            hits = retriever.search(db, state["org_id"], f"{subject['name']} management commentary revenue "
+                                    "cash liquidity borrowings", company_id=subject["id"],
+                                    doc_types=["annual_report", "memo", "loan_agreement"], k=6,
+                                    hidden_documents=state.get("hidden_documents"))
             usable = [h for h in hits if not h.suspicious]
         else:
-            filters: dict = {"company_id": company["id"] if company else None}
+            filters: dict = {"company_id": company["id"] if company else None,
+                             "hidden_documents": state.get("hidden_documents")}
             if state["intent"] in ("policy_question", "policy_change"):
                 filters["doc_types"] = ["lending_policy", "policy_amendment", "risk_guideline"]
             if state["intent"] != "policy_change":
@@ -223,7 +237,8 @@ def n_retrieval(state: State):
             hits = retriever.search(db, state["org_id"], state["question"], **filters)
             usable = retriever.relevant(hits)
         flagged = retriever.search(db, state["org_id"], state["question"], k=30,
-                                   company_id=company["id"] if company else None)
+                                   company_id=company["id"] if company else None,
+                                   hidden_documents=state.get("hidden_documents"))
     return {"evidence": [h.to_dict() for h in usable],
             "excluded": [h.to_dict() for h in flagged if h.suspicious]}
 
@@ -244,7 +259,7 @@ def n_policy(state: State):
         return {}
     current = [s for s in state["statements"] if s["is_current"]]
     results = calc.calculate_all(current, state.get("fiscal_year"))
-    return {"evaluation": engine.evaluate(results, state["resolved"], state["company"]["industry"])}
+    return {"evaluation": engine.evaluate(results, state["resolved"], _company(state)["industry"])}
 
 
 @node("conflict_detection", lambda u: {"conflicts": [c["type"] for c in u.get("conflicts", [])]})
@@ -254,7 +269,8 @@ def n_conflicts(state: State):
         found += conflict_checks.statement_issues(state["statements"])
         with database.session() as db:
             found += conflict_checks.figure_conflicts(
-                db, state["org_id"], state["company"]["id"], state["statements"])
+                db, state["org_id"], _company(state)["id"], state["statements"],
+                state.get("hidden_documents"))
     if state.get("resolved"):
         found += conflict_checks.policy_conflicts(state["resolved"])
     return {"conflicts": found}
@@ -362,7 +378,8 @@ def build_graph(checkpointer=None):
 
 @lru_cache
 def get_graph():
-    pool = ConnectionPool(database.libpq_url(), min_size=1, max_size=8, open=True,
+    pool: ConnectionPool[Connection[dict[str, Any]]] = ConnectionPool(
+        database.libpq_url(), min_size=1, max_size=8, open=True,
                           kwargs={"autocommit": True, "row_factory": dict_row, "prepare_threshold": 0})
     atexit.register(pool.close)
     return build_graph(PostgresSaver(pool))  # tables are created by `migrate`

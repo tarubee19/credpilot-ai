@@ -1,5 +1,6 @@
 """Relational model. Every tenant-owned row carries org_id."""
 from datetime import UTC, date, datetime
+from decimal import Decimal
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Index, Numeric, String, Text, UniqueConstraint
@@ -43,6 +44,9 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(300))
     role: Mapped[str] = mapped_column(String(20))  # admin | analyst | viewer
     active: Mapped[bool] = mapped_column(Boolean, default=True)
+    token_version: Mapped[int] = mapped_column(default=0)
+    failed_logins: Mapped[int] = mapped_column(default=0)
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Company(Base):
@@ -88,7 +92,7 @@ class SecFact(Base):
     company_id: Mapped[int] = mapped_column(ForeignKey("companies.id", ondelete="CASCADE"), index=True)
     tag: Mapped[str] = mapped_column(String(160))
     unit: Mapped[str] = mapped_column(String(20))
-    value: Mapped[float] = mapped_column(Numeric(24, 3))
+    value: Mapped[Decimal] = mapped_column(Numeric(24, 3))
     fiscal_year: Mapped[int]
     start_date: Mapped[date | None] = mapped_column(Date)
     end_date: Mapped[date] = mapped_column(Date)
@@ -103,11 +107,11 @@ class Loan(Base):
     org_id: Mapped[int] = org_fk()
     company_id: Mapped[int] = mapped_column(ForeignKey("companies.id", ondelete="CASCADE"), index=True)
     loan_type: Mapped[str] = mapped_column(String(40))
-    principal: Mapped[float] = mapped_column(Numeric(20, 3))
-    outstanding: Mapped[float] = mapped_column(Numeric(20, 3))
+    principal: Mapped[Decimal] = mapped_column(Numeric(20, 3))
+    outstanding: Mapped[Decimal] = mapped_column(Numeric(20, 3))
     currency: Mapped[str] = mapped_column(String(3), default="USD")
     unit: Mapped[str] = mapped_column(String(12), default="millions")
-    interest_rate: Mapped[float] = mapped_column(Numeric(6, 3))
+    interest_rate: Mapped[Decimal] = mapped_column(Numeric(6, 3))
     start_date: Mapped[date] = mapped_column(Date)
     maturity_date: Mapped[date] = mapped_column(Date)
     status: Mapped[str] = mapped_column(String(20))
@@ -134,6 +138,7 @@ class Document(Base):
     doc_key: Mapped[str] = mapped_column(String(160))
     doc_type: Mapped[str] = mapped_column(String(40))
     title: Mapped[str] = mapped_column(String(300))
+    restricted: Mapped[bool] = mapped_column(Boolean, default=False)
     versions: Mapped[list["DocumentVersion"]] = relationship(
         back_populates="document", cascade="all, delete-orphan")
 
@@ -158,7 +163,18 @@ class DocumentVersion(Base):
     content_hash: Mapped[str] = mapped_column(String(64))
     page_count: Mapped[int] = mapped_column(default=0)
     warnings: Mapped[list] = mapped_column(JSONB, default=list)
+    extraction: Mapped[dict] = mapped_column(JSONB, default=dict)  # per-page method, confidence, figures
+    storage_path: Mapped[str] = mapped_column(String(300), default="")  # relative to var_dir
     document: Mapped[Document] = relationship(back_populates="versions")
+
+
+class DocumentAccess(Base):
+    """Users allowed to read a restricted document."""
+    __tablename__ = "document_access"
+    document_id: Mapped[int] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    org_id: Mapped[int] = org_fk()
 
 
 class Chunk(Base):
@@ -184,7 +200,7 @@ class PolicyRule(Base):
     chunk_id: Mapped[int] = mapped_column(ForeignKey("chunks.id", ondelete="CASCADE"))
     metric: Mapped[str] = mapped_column(String(60))
     operator: Mapped[str] = mapped_column(String(2))
-    threshold: Mapped[float] = mapped_column(Numeric(20, 4))
+    threshold: Mapped[Decimal] = mapped_column(Numeric(20, 4))
     severity: Mapped[str] = mapped_column(String(10))  # hard | advisory
     industry: Mapped[str | None] = mapped_column(String(80))
     quote: Mapped[str] = mapped_column(Text)

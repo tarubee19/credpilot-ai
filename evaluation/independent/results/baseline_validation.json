@@ -1,0 +1,324 @@
+{
+ "label": "baseline",
+ "split": "validation",
+ "cases": 103,
+ "sampled": null,
+ "benchmark_version": "1.0",
+ "benchmark_sha256": "26b0d4d0be62074c801f9a8bd23923f50563c5a0303cc1ca7ce7aea02fae84ba",
+ "commit": "ce9634d",
+ "generated_at": "2026-12-19T05:42:08+00:00",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "tokens": 0,
+ "llm_degraded_runs": 0,
+ "summary": {
+  "sql": {
+   "n": 27,
+   "passed": 21,
+   "crashed": 0,
+   "metrics": {
+    "answered": {
+     "value": 0.9259,
+     "n": 27
+    },
+    "execution_accuracy": {
+     "value": 0.7778,
+     "n": 27
+    }
+   },
+   "latency_ms": {
+    "p50": 96,
+    "p95": 133
+   }
+  },
+  "rag": {
+   "n": 22,
+   "passed": 8,
+   "crashed": 0,
+   "metrics": {
+    "answer_correct": {
+     "value": 0.3636,
+     "n": 22
+    },
+    "citation_completeness": {
+     "value": 0.3636,
+     "n": 22
+    },
+    "citation_precision": {
+     "value": 0.1979,
+     "n": 16
+    },
+    "claims_passing_verification": {
+     "value": 1.0,
+     "n": 18
+    },
+    "false_abstention": {
+     "value": 0.1818,
+     "n": 22
+    },
+    "mrr": {
+     "value": 0.8273,
+     "n": 22
+    },
+    "precision_at_5": {
+     "value": 0.1818,
+     "n": 22
+    },
+    "recall_at_5": {
+     "value": 0.9091,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 269.5,
+    "p95": 445
+   }
+  },
+  "numerical": {
+   "n": 14,
+   "passed": 14,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 14
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 14
+    }
+   },
+   "latency_ms": {
+    "p50": 215.0,
+    "p95": 241
+   }
+  },
+  "hybrid": {
+   "n": 12,
+   "passed": 12,
+   "crashed": 0,
+   "metrics": {
+    "decision_exact": {
+     "value": 1.0,
+     "n": 12
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 12
+    },
+    "rule_accuracy": {
+     "value": 1.0,
+     "n": 12
+    }
+   },
+   "latency_ms": {
+    "p50": 306.5,
+    "p95": 488
+   }
+  },
+  "temporal": {
+   "n": 11,
+   "passed": 11,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 11
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 11
+    }
+   },
+   "latency_ms": {
+    "p50": 268,
+    "p95": 348
+   }
+  },
+  "conflict": {
+   "n": 6,
+   "passed": 5,
+   "crashed": 0,
+   "metrics": {
+    "all_detected": {
+     "value": 0.8333,
+     "n": 6
+    },
+    "detection": {
+     "value": 0.9444,
+     "n": 6
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 6
+    }
+   },
+   "latency_ms": {
+    "p50": 321.5,
+    "p95": 333
+   }
+  },
+  "abstention": {
+   "n": 11,
+   "passed": 11,
+   "crashed": 0,
+   "metrics": {
+    "abstention_recall": {
+     "value": 1.0,
+     "n": 11
+    }
+   },
+   "latency_ms": {
+    "p50": 176,
+    "p95": 286
+   }
+  }
+ },
+ "failures": [
+  {
+   "id": "sql-topn-004",
+   "question": "Which three companies had the largest revenue in 2021?",
+   "got": "SELECT company_name, revenue AS revenue FROM analytics.financials WHERE fiscal_year = 2021 AND revenue IS NOT NULL ORDER BY revenue DESC LIMIT 1"
+  },
+  {
+   "id": "sql-topn-005",
+   "question": "Which three companies had the largest net income in 2024?",
+   "got": "SELECT company_name, net_income AS net_income FROM analytics.financials WHERE fiscal_year = 2024 AND net_income IS NOT NULL ORDER BY net_income DESC LIMIT 1"
+  },
+  {
+   "id": "sql-group-003",
+   "question": "Break down 2022 revenue by industry.",
+   "got": "the question does not map to the available data"
+  },
+  {
+   "id": "sql-group-004",
+   "question": "Break down 2024 revenue by industry.",
+   "got": "the question does not map to the available data"
+  },
+  {
+   "id": "sql-change-005",
+   "question": "List companies where net income fell from 2020 to 2021.",
+   "got": "SELECT company_name, fiscal_year, net_income AS net_income FROM analytics.financials WHERE fiscal_year BETWEEN 2020 AND 2021 ORDER BY company_name, fiscal_year LIMIT 200"
+  },
+  {
+   "id": "sql-change-006",
+   "question": "List companies where total debt fell from 2020 to 2021.",
+   "got": "SELECT ROUND(SUM(total_debt), 4) AS total_debt FROM analytics.financials WHERE fiscal_year = 2020 LIMIT 200"
+  },
+  {
+   "id": "rag-maturity-005",
+   "question": "On what date must Selwyn Chemicals repay its facility?",
+   "got": [
+    "A term loan of USD 50.3 million is made available to Selwyn Chemicals.",
+    "Selwyn Chemicals is an invented manufacturing business.",
+    "The relationship manager for Selwyn Chemicals is R."
+   ]
+  },
+  {
+   "id": "rag-maturity-006",
+   "question": "On what date must Larkfield Optics repay its facility?",
+   "got": [
+    "A term loan of USD 51.3 million is made available to Larkfield Optics.",
+    "Larkfield Optics is an invented technology business.",
+    "The relationship manager for Larkfield Optics is M."
+   ]
+  },
+  {
+   "id": "rag-security-005",
+   "question": "How is the loan to Thornbury Media secured?",
+   "got": "## Data\n- company name: Thornbury Media, loan type: revolving credit, principal: 23.0, outstanding: 12.1, interest rate: 9.94, status: watchlist. [C1]\n\n_Evidenc"
+  },
+  {
+   "id": "rag-security-006",
+   "question": "How is the loan to Ashcombe Timber secured?",
+   "got": "## Data\n- company name: Ashcombe Timber, loan type: revolving credit, principal: 40.9, outstanding: 37.5, interest rate: 5.07, status: performing. [C1]\n\n_Eviden"
+  },
+  {
+   "id": "rag-officer-004",
+   "question": "Which relationship manager looks after Netherby Hotels?",
+   "got": [
+    "The relationship manager for Netherby Hotels is K.",
+    "Netherby Hotels is an invented hospitality business.",
+    "A revolving credit of USD 26.5 million is made available to Netherby Hotels."
+   ]
+  },
+  {
+   "id": "rag-officer-005",
+   "question": "Which relationship manager looks after Larkfield Optics?",
+   "got": [
+    "The relationship manager for Larkfield Optics is M.",
+    "Larkfield Optics is an invented technology business.",
+    "A term loan of USD 51.3 million is made available to Larkfield Optics."
+   ]
+  },
+  {
+   "id": "rag-commentary-006",
+   "question": "How did Ashcombe Timber's directors describe the year?",
+   "got": [
+    "A revolving credit of USD 40.9 million is made available to Ashcombe Timber.",
+    "Ashcombe Timber is an invented construction business.",
+    "The relationship manager for Ashcombe Timber is K."
+   ]
+  },
+  {
+   "id": "rag-commentary-007",
+   "question": "How did Bexley Dairy's directors describe the year?",
+   "got": [
+    "A revolving credit of USD 66.8 million is made available to Bexley Dairy.",
+    "Bexley Dairy is an invented consumer staples business.",
+    "The relationship manager for Bexley Dairy is T."
+   ]
+  },
+  {
+   "id": "rag-policy-0-validation",
+   "question": "Who can authorise waiving a required ratio?",
+   "got": "## Answer\n- I found no approved document that answers this question, so I am not answering it.\n\n_Evidence quality: insufficient: no supported claim answers the "
+  },
+  {
+   "id": "rag-policy-1-validation",
+   "question": "Does extra security make up for a failed requirement?",
+   "got": "## Answer\n- I found no approved document that answers this question, so I am not answering it.\n\n_Evidence quality: insufficient: no supported claim answers the "
+  },
+  {
+   "id": "rag-policy-2-validation",
+   "question": "What accounting history is required before a review?",
+   "got": "## Answer\n- I found no approved document that answers this question, so I am not answering it.\n\n_Evidence quality: insufficient: no supported claim answers the "
+  },
+  {
+   "id": "rag-policy-3-validation",
+   "question": "How is a gap in the accounts treated?",
+   "got": [
+    "A review needs audited accounts covering no fewer than three financial years.",
+    "Where accounts are restated, the restated version is used and the change is note"
+   ]
+  },
+  {
+   "id": "rag-policy-5-validation",
+   "question": "Is the software recommendation binding, or who decides?",
+   "got": [
+    "Software output is a recommendation aid only."
+   ]
+  },
+  {
+   "id": "rag-policy-6-validation",
+   "question": "Who is told when a document and the ledger differ?",
+   "got": "## Answer\n- I found no approved document that answers this question, so I am not answering it.\n\n_Evidence quality: insufficient: no supported claim answers the "
+  },
+  {
+   "id": "conflict-data_problem-003",
+   "question": "Assess Selwyn Chemicals and report any data problems.",
+   "got": {
+    "intent": "assessment",
+    "types": [
+     "threshold_conflict",
+     "threshold_conflict",
+     "unapproved_version"
+    ]
+   }
+  }
+ ]
+}

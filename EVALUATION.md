@@ -77,3 +77,22 @@ ConvFinQA, FinQA answer accuracy.
 
 Set a model key, run `evaluation/run_eval.py --out evaluation/results/llm.json`, and write a fresh held-out
 set by someone other than the implementer.
+
+## Independent benchmark (added 2026-12-19)
+
+489 cases over a separate fictional world; method and limits in
+[evaluation/independent/README.md](evaluation/independent/README.md). Rule-based baseline (no model),
+before any change made in response to it:
+
+| Measure | Dev | Validation | Test |
+|---|---|---|---|
+| SQL execution accuracy | 43/51 | 21/27 | 14/51 |
+| Document answer cites the right passage | 19/39 | 8/22 | 7/39 |
+| Retrieval Recall@5 | 1.00 | 0.91 | 0.72 |
+| Numerical | 26/26 | 14/14 | 26/26 |
+| Policy compliance, exact | 24/24 | 12/12 | 8/24 |
+| Temporal | 22/22 | 11/11 | 22/22 |
+| All expected conflicts reported | 9/9 | 5/6 | 5/9 |
+| Correct abstention | 22/22 | 11/11 | 11/22 |
+
+The test column shows how much the deterministic parser depends on familiar wording.

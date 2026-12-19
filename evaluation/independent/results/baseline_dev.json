@@ -1,0 +1,379 @@
+{
+ "label": "baseline",
+ "split": "dev",
+ "cases": 193,
+ "sampled": null,
+ "benchmark_version": "1.0",
+ "benchmark_sha256": "70bc26ec675f389a471a95ea9e5944033cf75ba67c8af2d22b9e349a98601cdc",
+ "commit": "ce9634d",
+ "generated_at": "2026-12-19T05:42:24+00:00",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "tokens": 0,
+ "llm_degraded_runs": 0,
+ "summary": {
+  "sql": {
+   "n": 51,
+   "passed": 43,
+   "crashed": 0,
+   "metrics": {
+    "answered": {
+     "value": 1.0,
+     "n": 51
+    },
+    "execution_accuracy": {
+     "value": 0.8431,
+     "n": 51
+    }
+   },
+   "latency_ms": {
+    "p50": 96,
+    "p95": 226
+   }
+  },
+  "rag": {
+   "n": 39,
+   "passed": 19,
+   "crashed": 0,
+   "metrics": {
+    "answer_correct": {
+     "value": 0.4872,
+     "n": 39
+    },
+    "citation_completeness": {
+     "value": 0.4872,
+     "n": 39
+    },
+    "citation_precision": {
+     "value": 0.2525,
+     "n": 33
+    },
+    "claims_passing_verification": {
+     "value": 1.0,
+     "n": 33
+    },
+    "false_abstention": {
+     "value": 0.1538,
+     "n": 39
+    },
+    "mrr": {
+     "value": 0.9359,
+     "n": 39
+    },
+    "precision_at_5": {
+     "value": 0.2,
+     "n": 39
+    },
+    "recall_at_5": {
+     "value": 1.0,
+     "n": 39
+    }
+   },
+   "latency_ms": {
+    "p50": 187,
+    "p95": 461
+   }
+  },
+  "numerical": {
+   "n": 26,
+   "passed": 26,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 26
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 26
+    }
+   },
+   "latency_ms": {
+    "p50": 264.5,
+    "p95": 358
+   }
+  },
+  "hybrid": {
+   "n": 24,
+   "passed": 24,
+   "crashed": 0,
+   "metrics": {
+    "decision_exact": {
+     "value": 1.0,
+     "n": 24
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 24
+    },
+    "rule_accuracy": {
+     "value": 1.0,
+     "n": 24
+    }
+   },
+   "latency_ms": {
+    "p50": 267.0,
+    "p95": 381
+   }
+  },
+  "temporal": {
+   "n": 22,
+   "passed": 22,
+   "crashed": 0,
+   "metrics": {
+    "accuracy": {
+     "value": 1.0,
+     "n": 22
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 204.5,
+    "p95": 224
+   }
+  },
+  "conflict": {
+   "n": 9,
+   "passed": 9,
+   "crashed": 0,
+   "metrics": {
+    "all_detected": {
+     "value": 1.0,
+     "n": 9
+    },
+    "detection": {
+     "value": 1.0,
+     "n": 9
+    },
+    "false_abstention": {
+     "value": 0.0,
+     "n": 9
+    }
+   },
+   "latency_ms": {
+    "p50": 280,
+    "p95": 290
+   }
+  },
+  "abstention": {
+   "n": 22,
+   "passed": 22,
+   "crashed": 0,
+   "metrics": {
+    "abstention_recall": {
+     "value": 1.0,
+     "n": 22
+    }
+   },
+   "latency_ms": {
+    "p50": 88.0,
+    "p95": 213
+   }
+  }
+ },
+ "failures": [
+  {
+   "id": "sql-group-000",
+   "question": "Show total net income by industry for 2024.",
+   "got": "SELECT ROUND(SUM(net_income), 4) AS total_net_income FROM analytics.financials WHERE fiscal_year = 2024 LIMIT 200"
+  },
+  {
+   "id": "sql-group-001",
+   "question": "Show total revenue by industry for 2021.",
+   "got": "SELECT ROUND(SUM(revenue), 4) AS total_revenue FROM analytics.financials WHERE fiscal_year = 2021 LIMIT 200"
+  },
+  {
+   "id": "sql-group-002",
+   "question": "Show total total debt by industry for 2021.",
+   "got": "SELECT ROUND(SUM(total_debt), 4) AS total_debt FROM analytics.financials WHERE fiscal_year = 2021 LIMIT 200"
+  },
+  {
+   "id": "sql-change-000",
+   "question": "Which companies' revenue fell between 2024 and 2025?",
+   "got": "SELECT company_name, fiscal_year, revenue AS revenue FROM analytics.financials WHERE fiscal_year BETWEEN 2024 AND 2025 ORDER BY company_name, fiscal_year LIMIT 200"
+  },
+  {
+   "id": "sql-change-001",
+   "question": "Which companies' total debt rose between 2024 and 2025?",
+   "got": "SELECT ROUND(SUM(total_debt), 4) AS total_debt FROM analytics.financials WHERE fiscal_year = 2024 LIMIT 200"
+  },
+  {
+   "id": "sql-change-002",
+   "question": "Which companies' total debt rose between 2023 and 2024?",
+   "got": "SELECT ROUND(SUM(total_debt), 4) AS total_debt FROM analytics.financials WHERE fiscal_year = 2023 LIMIT 200"
+  },
+  {
+   "id": "sql-change-003",
+   "question": "Which companies' net income fell between 2024 and 2025?",
+   "got": "SELECT company_name, fiscal_year, net_income AS net_income FROM analytics.financials WHERE fiscal_year BETWEEN 2024 AND 2025 ORDER BY company_name, fiscal_year LIMIT 200"
+  },
+  {
+   "id": "sql-change-004",
+   "question": "Which companies' total debt fell between 2021 and 2022?",
+   "got": "SELECT ROUND(SUM(total_debt), 4) AS total_debt FROM analytics.financials WHERE fiscal_year = 2021 LIMIT 200"
+  },
+  {
+   "id": "rag-maturity-000",
+   "question": "When does the Brindle Foods loan mature?",
+   "got": [
+    "A revolving credit of USD 38.5 million is made available to Brindle Foods.",
+    "Brindle Foods is an invented consumer staples business.",
+    "The relationship manager for Brindle Foods is J."
+   ]
+  },
+  {
+   "id": "rag-maturity-001",
+   "question": "When does the Dunmore Retail loan mature?",
+   "got": [
+    "A equipment finance of USD 85.0 million is made available to Dunmore Retail.",
+    "Dunmore Retail is an invented retail business.",
+    "The relationship manager for Dunmore Retail is J."
+   ]
+  },
+  {
+   "id": "rag-maturity-002",
+   "question": "When does the Ivybridge Alloys loan mature?",
+   "got": [
+    "A revolving credit of USD 136.0 million is made available to Ivybridge Alloys.",
+    "Ivybridge Alloys is an invented manufacturing business.",
+    "The relationship manager for Ivybridge Alloys is T."
+   ]
+  },
+  {
+   "id": "rag-maturity-003",
+   "question": "When does the Calder Shipping loan mature?",
+   "got": [
+    "A term loan of USD 75.2 million is made available to Calder Shipping.",
+    "Calder Shipping is an invented transportation business.",
+    "The relationship manager for Calder Shipping is J."
+   ]
+  },
+  {
+   "id": "rag-maturity-004",
+   "question": "When does the Penrose Freight loan mature?",
+   "got": [
+    "A term loan of USD 62.9 million is made available to Penrose Freight.",
+    "Penrose Freight is an invented transportation business.",
+    "The relationship manager for Penrose Freight is J."
+   ]
+  },
+  {
+   "id": "rag-security-000",
+   "question": "What collateral secures the Marlow Orchards facility?",
+   "got": [
+    "A term loan of USD 25.3 million is made available to Marlow Orchards.",
+    "Marlow Orchards is an invented agriculture business.",
+    "The relationship manager for Marlow Orchards is R."
+   ]
+  },
+  {
+   "id": "rag-security-001",
+   "question": "What collateral secures the Rosedale Motors facility?",
+   "got": [
+    "A term loan of USD 137.7 million is made available to Rosedale Motors.",
+    "Rosedale Motors is an invented retail business.",
+    "The relationship manager for Rosedale Motors is K."
+   ]
+  },
+  {
+   "id": "rag-security-002",
+   "question": "What collateral secures the Alder Components Ltd facility?",
+   "got": [
+    "A equipment finance of USD 44.9 million is made available to Alder Components Lt",
+    "Alder Components Ltd is an invented manufacturing business.",
+    "The relationship manager for Alder Components Ltd is M."
+   ]
+  },
+  {
+   "id": "rag-security-003",
+   "question": "What collateral secures the Ivybridge Alloys facility?",
+   "got": [
+    "A revolving credit of USD 136.0 million is made available to Ivybridge Alloys.",
+    "Ivybridge Alloys is an invented manufacturing business.",
+    "The relationship manager for Ivybridge Alloys is T."
+   ]
+  },
+  {
+   "id": "rag-security-004",
+   "question": "What collateral secures the Hollis Clinics facility?",
+   "got": [
+    "A term loan of USD 55.3 million is made available to Hollis Clinics.",
+    "Hollis Clinics is an invented healthcare business.",
+    "The relationship manager for Hollis Clinics is S."
+   ]
+  },
+  {
+   "id": "rag-reporting-000",
+   "question": "Within how many days must Alder Components Ltd deliver audited accounts?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "rag-reporting-001",
+   "question": "Within how many days must Quenby Packaging deliver audited accounts?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "rag-reporting-002",
+   "question": "Within how many days must Thornbury Media deliver audited accounts?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "rag-reporting-003",
+   "question": "Within how many days must Jarrow Fabrics deliver audited accounts?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "rag-officer-000",
+   "question": "Who is the relationship manager for Draycott Leisure?",
+   "got": [
+    "The relationship manager for Draycott Leisure is K.",
+    "Draycott Leisure is an invented hospitality business.",
+    "A term loan of USD 22.1 million is made available to Draycott Leisure."
+   ]
+  },
+  {
+   "id": "rag-officer-001",
+   "question": "Who is the relationship manager for Jarrow Fabrics?",
+   "got": [
+    "The relationship manager for Jarrow Fabrics is J.",
+    "Jarrow Fabrics is an invented manufacturing business.",
+    "A equipment finance of USD 40.9 million is made available to Jarrow Fabrics."
+   ]
+  },
+  {
+   "id": "rag-officer-002",
+   "question": "Who is the relationship manager for Ivybridge Alloys?",
+   "got": [
+    "The relationship manager for Ivybridge Alloys is T.",
+    "Ivybridge Alloys is an invented manufacturing business.",
+    "A revolving credit of USD 136.0 million is made available to Ivybridge Alloys."
+   ]
+  },
+  {
+   "id": "rag-officer-003",
+   "question": "Who is the relationship manager for Dunmore Retail?",
+   "got": [
+    "The relationship manager for Dunmore Retail is J.",
+    "Dunmore Retail is an invented retail business.",
+    "A equipment finance of USD 85.0 million is made available to Dunmore Retail."
+   ]
+  },
+  {
+   "id": "rag-policy-2-dev",
+   "question": "How many years of audited accounts does a review need?",
+   "got": "## Answer\n- I could not answer this from the database: the question does not map to the available data.\n\n_Evidence quality: insufficient: no supported claim ans"
+  },
+  {
+   "id": "rag-policy-6-dev",
+   "question": "What if a document disagrees with the ledger?",
+   "got": "## Answer\n- I found no approved document that answers this question, so I am not answering it.\n\n_Evidence quality: insufficient: no supported claim answers the "
+  }
+ ]
+}

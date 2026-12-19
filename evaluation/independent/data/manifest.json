@@ -1,0 +1,51 @@
+{
+ "version": "1.0",
+ "world_seed": 90210,
+ "sampling_seed": 7712,
+ "cases": 489,
+ "repeated_question_texts": 0,
+ "distribution": {
+  "sql": {
+   "dev": 51,
+   "validation": 27,
+   "test": 51
+  },
+  "rag": {
+   "dev": 39,
+   "validation": 22,
+   "test": 39
+  },
+  "numerical": {
+   "dev": 26,
+   "validation": 14,
+   "test": 26
+  },
+  "hybrid": {
+   "dev": 24,
+   "validation": 12,
+   "test": 24
+  },
+  "temporal": {
+   "dev": 22,
+   "validation": 11,
+   "test": 22
+  },
+  "conflict": {
+   "dev": 9,
+   "validation": 6,
+   "test": 9
+  },
+  "abstention": {
+   "dev": 22,
+   "validation": 11,
+   "test": 22
+  }
+ },
+ "generation": "hand-written templates; no language model",
+ "manually_reviewed_cases": 0,
+ "sha256": {
+  "dev": "70bc26ec675f389a471a95ea9e5944033cf75ba67c8af2d22b9e349a98601cdc",
+  "validation": "26b0d4d0be62074c801f9a8bd23923f50563c5a0303cc1ca7ce7aea02fae84ba",
+  "test": "fc851dedb32262384f276f26f25bd961d9e271c1feea21fc2694fdd2f58b042b"
+ }
+}

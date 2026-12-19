@@ -42,6 +42,20 @@ def test_digital_table_figures(docs):
     assert [p["method"] for p in result.meta["pages"]] == ["text", "text"]
 
 
+def test_simultaneous_saves_of_one_file_do_not_collide(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from credpilot.config import get_settings
+    from credpilot.documents.ingest import store_original
+
+    monkeypatch.setattr(get_settings(), "var_dir", tmp_path)
+    body = b"x" * 200_000
+    with ThreadPoolExecutor(8) as pool:
+        names = set(pool.map(lambda _: store_original(1, "a" * 64, "f.txt", body), range(40)))
+    assert len(names) == 1 and (tmp_path / names.pop()).read_bytes() == body
+    assert not list(tmp_path.rglob("*.part"))
+
+
 @needs_ocr
 def test_mixed_digital_and_scanned_pages(docs):
     result = extract("r.pdf", docs["report_mixed"]["data"])

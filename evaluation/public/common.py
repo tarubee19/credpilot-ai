@@ -6,8 +6,11 @@ import subprocess
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 from credpilot.llm import provider as llm
+
+from evaluation import pacing
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw"
@@ -24,13 +27,18 @@ def live_provider():
     client = llm.get_provider()
     if client.name == "mock":
         raise SystemExit("this benchmark needs a language model: set CREDPILOT_LLM_PROVIDER (it spends quota)")
+    pacing.require_confirmation(client.name)
     return client
 
 
 class Meter:
     """Counts calls and tokens, paces requests, and stops cleanly when quota runs out."""
 
-    def __init__(self, client, pause: float):
+    def __init__(self, client, pause: float, checkpoint: str | None = None):
+        if checkpoint:  # paced, resumable: completed calls are never repeated
+            paced = pacing.Paced(client, checkpoint, pause)
+            client = SimpleNamespace(name=client.name, model=client.model, structured=paced.structured)
+            pause = 0.0
         self.client, self.pause = client, pause
         self.calls, self.errors, self.usage = 0, 0, llm.Usage()
 

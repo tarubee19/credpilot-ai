@@ -10,10 +10,13 @@ equality with the gold query, NOT the official Spider exact-match metric.
 import argparse
 import json
 import sqlite3
+import sys
 import time
 import zipfile
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import common
 import sqlglot
@@ -98,7 +101,7 @@ def main():
                 failed.append(f"{e['db_id']}: {type(exc).__name__}: {exc}"[:150])
         print(f"gold queries: {len(examples) - len(failed)}/{len(examples)} execute", *failed[:5], sep="\n")
         return
-    meter = common.Meter(common.live_provider(), args.pause)
+    meter = common.Meter(common.live_provider(), args.pause, checkpoint="spider")
     scored, stopped = [], None
     for e in common.sample(examples, args.limit):
         try:

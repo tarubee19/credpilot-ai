@@ -1,6 +1,7 @@
 import { FormEvent, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { api, session } from "./api";
+import { Account, Users } from "./Users";
 import { Ask } from "./Ask";
 import { button, Card, ErrorBox, input, useLoad } from "./ui";
 import { Companies, Documents, Evaluation, History, PolicyTimeline } from "./views";
@@ -39,7 +40,14 @@ function Login({ onDone }: { onDone: () => void }) {
   );
 }
 
-const PAGES = ["Ask", "Companies", "Documents", "Policy", "History", "Evaluation"] as const;
+const PAGES = ["Ask", "Companies", "Documents", "Policy", "History", "Evaluation", "Users", "Account"] as const;
+
+/** Ends the session on the server too; the local token is dropped even if that call fails. */
+async function signOut() {
+  await api("/api/auth/logout", { method: "POST" }).catch(() => undefined);
+  session.clear();
+  location.reload();
+}
 
 /** What the server is configured to do, and whether the provider accepts the key. */
 function LlmStatus() {
@@ -61,14 +69,14 @@ function Shell() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-2">
           <strong>CredPilot AI</strong>
           <nav className="flex flex-wrap gap-1">
-            {PAGES.map((p) => (
+            {PAGES.filter((p) => p !== "Users" || session.role === "admin").map((p) => (
               <button key={p} onClick={() => setPage(p)} aria-current={page === p ? "page" : undefined}
                 className={`rounded-md px-3 py-1.5 text-sm ${page === p ? "bg-indigo-50 font-medium text-indigo-700" : "text-slate-600 hover:bg-slate-100"}`}>{p}</button>
             ))}
           </nav>
           <span className="ml-auto"><LlmStatus /></span>
           <span className="text-xs text-slate-500">{session.role}</span>
-          <button className="text-sm text-slate-500 underline" onClick={() => { session.clear(); location.reload(); }}>Sign out</button>
+          <button className="text-sm text-slate-500 underline" onClick={signOut}>Sign out</button>
         </div>
       </header>
       <main className="mx-auto max-w-6xl space-y-4 p-4">
@@ -80,6 +88,8 @@ function Shell() {
         {page === "Policy" && <PolicyTimeline />}
         {page === "History" && <History />}
         {page === "Evaluation" && <Evaluation />}
+        {page === "Users" && <Users />}
+        {page === "Account" && <Account />}
       </main>
       <footer className="pb-6 text-center text-xs text-slate-400">Decision support only. CredPilot does not approve loans or move money. Demo data is fictional.</footer>
     </div>

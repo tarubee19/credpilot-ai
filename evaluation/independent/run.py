@@ -4,8 +4,9 @@
     python evaluation/independent/run.py --split test --label baseline   # totals only
 
 Per-case failures are written for dev and validation only, so the test split cannot
-be tuned against. Providers follow the usual CREDPILOT_* settings; with a live
-provider this spends quota, so --per-category limits the sample.
+be tuned against. Providers follow the usual CREDPILOT_* settings. With a live provider
+calls are paced and checkpointed (evaluation/cache): a stopped run continues where it
+left off, and CREDPILOT_FREE_TIER_CONFIRMED=1 is required.
 """
 import argparse
 import hashlib
@@ -20,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT))
 TODAY = date(2026, 12, 19)
 
 import build  # noqa: E402
@@ -140,12 +142,20 @@ def summarise(results):
     return out
 
 
+def prompt_version() -> str:
+    """Hash of the files that contain the prompts sent to a model."""
+    files = ["agents/understand.py", "agents/graph.py", "sql/service.py"]
+    body = b"".join((ROOT / "backend" / "credpilot" / f).read_bytes().replace(b"\r\n", b"\n") for f in files)
+    return hashlib.sha256(body).hexdigest()[:12]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=build.SPLITS, default="dev")
     parser.add_argument("--label", required=True, help="names the results file")
     parser.add_argument("--per-category", type=int, help="evaluate a seeded sample of this size per category")
     parser.add_argument("--category", choices=list(EVALUATORS), action="append")
+    parser.add_argument("--interval", type=float, default=4.5, help="seconds between live model requests")
     args = parser.parse_args()
 
     manifest = json.loads((build.DATA / "manifest.json").read_text(encoding="utf-8"))
@@ -167,13 +177,22 @@ def main():
     from credpilot import db as database
     from credpilot.agents import service
     from credpilot.config import get_settings
+    from credpilot.llm import provider as llm
     from credpilot.models import Workflow
     from credpilot.sql import service as sql
     from sqlalchemy import func, select
 
+    from evaluation import pacing
+
+    client, paced = llm.get_provider(), None
+    pacing.require_confirmation(client.name)
+    if client.name != "mock":
+        paced = pacing.Paced(client, f"independent_{args.label}_{args.split}", args.interval)
+        client.structured = paced.structured  # every workflow call goes through the pacer
+
     ctx.update(org=ctx["org_id"], user=ctx["user_id"], database=database, service=service, sql=sql,
                llm_modes=[], extra_tokens=0)
-    results = []
+    results, stopped = [], False
     for case in cases:
         started = time.perf_counter()
         try:
@@ -184,6 +203,9 @@ def main():
             if isinstance(exc, LLMConfigError):
                 raise
             metrics, passed, got = {"crashed": True}, False, f"{type(exc).__name__}: {exc}"[:200]
+        if paced and paced.quota_hit:  # this case was answered without the model; do not score it
+            stopped = True
+            break
         results.append({"id": case["id"], "category": case["category"], "subtype": case["subtype"],
                         "question": case["question"], "passed": passed, "metrics": metrics, "got": got,
                         "latency_ms": int((time.perf_counter() - started) * 1000)})
@@ -199,10 +221,13 @@ def main():
                             "reranker": s.reranker},
               "tokens": int(tokens) + ctx["extra_tokens"],
               "llm_degraded_runs": ctx["llm_modes"].count("degraded"),
+              "complete": not stopped, "cases_scored": len(results),
+              "prompt_version": prompt_version(), "model_requests": paced.report() if paced else None,
               "summary": summarise(results)}
     if args.split != "test":
         report["failures"] = [{k: r[k] for k in ("id", "question", "got")} for r in results if not r["passed"]]
-    out = HERE / "results" / f"{args.label}_{args.split}.json"
+    suffix = "" if not stopped else "_partial"
+    out = HERE / "results" / f"{args.label}_{args.split}{suffix}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
     for name, block in report["summary"].items():

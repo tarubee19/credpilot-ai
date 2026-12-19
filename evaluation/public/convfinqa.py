@@ -11,8 +11,12 @@ import argparse
 import ast
 import json
 import operator
+import sys
 import urllib.request
 import zipfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import common
 
@@ -100,7 +104,7 @@ def main():
         chars = sum(len(context(e)) * len(e["annotation"]["dialogue_break"]) for e in examples)
         print(f"{len(examples)} dialogues, {turns} model calls, roughly {chars // 4} input tokens")
         return
-    meter = common.Meter(common.live_provider(), args.pause)
+    meter = common.Meter(common.live_provider(), args.pause, checkpoint="convfinqa")
     done, stopped = [], None
     for example in examples:
         try:

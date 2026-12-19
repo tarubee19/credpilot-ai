@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import { api, session } from "./api";
+import { api, download, session } from "./api";
 import { Badge, button, buttonGhost, Card, Empty, ErrorBox, input, Loading, Success, Table, useLoad } from "./ui";
 
 function Trend({ label, points }: { label: string; points: [number, number | null][] }) {
@@ -103,7 +103,7 @@ export function Documents({ companies }: { companies: any[] }) {
     e.preventDefault();
     const form = e.currentTarget;
     const body = new FormData(form);
-    for (const [k, v] of [...body.entries()]) if (v === "") body.delete(k);
+    for (const [k, v] of Array.from(body.entries())) if (v === "") body.delete(k);
     act(async () => {
       const r = await api("/api/documents", { method: "POST", body });
       form.reset();
@@ -146,6 +146,16 @@ export function Documents({ companies }: { companies: any[] }) {
               `${v.effective_from ?? "?"} → ${v.effective_to ?? "open"}`, v.approval_date, v.upload_date.slice(0, 10),
               <span className="flex gap-1">
                 <button className={buttonGhost} onClick={() => setOpen(v.id)}>View</button>
+                <button className={buttonGhost} onClick={() => act(async () => {
+                  await download(`/api/document-versions/${v.id}/file`, v.filename);
+                  return `Downloaded ${v.filename}.`;
+                })}>Original</button>
+                {role === "admin" && !["lending_policy", "policy_amendment", "risk_guideline"].includes(d.doc_type) && (
+                  <button className={buttonGhost} disabled={busy} onClick={() => act(async () => {
+                    await api(`/api/documents/${d.id}/access`, { method: "PUT", body: JSON.stringify({ restricted: !d.restricted }) });
+                    return d.restricted ? `${d.title} is visible to the organisation.` : `${d.title} is now limited to administrators and listed users.`;
+                  })}>{d.restricted ? "Unrestrict" : "Restrict"}</button>
+                )}
                 {role === "admin" && v.status !== "approved" && (
                   <button className={buttonGhost} disabled={busy} onClick={() => act(async () => {
                     await api(`/api/document-versions/${v.id}`, { method: "PATCH", body: JSON.stringify({ status: "approved" }) });
@@ -172,6 +182,12 @@ function Version({ id, onClose }: { id: number; onClose: () => void }) {
         {data && (
           <>
             <p className="mb-2 text-xs break-all text-slate-500">{data.version.filename} · sha256 {data.version.content_hash} · source: {data.version.source}</p>
+            {data.version.pages.some((p: any) => p.method !== "text") && (
+              <p className="mb-2 text-xs text-amber-700">
+                Read from page images: {data.version.pages.filter((p: any) => p.method !== "text").map((p: any) => `p.${p.page} ${p.method === "ocr" ? `OCR confidence ${p.confidence.toFixed(2)}` : "not read"}`).join(", ")}. Check against the original.
+              </p>
+            )}
+            {data.figures.length > 0 && <Table columns={["table figure", "year", "value", "page", "read by"]} rows={data.figures.map((f: any) => [f.line_item.replaceAll("_", " "), f.fiscal_year, f.value, f.page, f.method])} />}
             {data.rules.length > 0 && <Table columns={["metric", "rule", "severity"]} rows={data.rules.map((r: any) => [r.metric.replaceAll("_", " "), `${r.operator} ${r.threshold}`, r.severity])} />}
             {data.chunks.map((c: any) => (
               <p key={c.id} className={`mt-2 rounded p-2 text-sm ${c.suspicious ? "bg-red-50" : "bg-slate-50"}`}>

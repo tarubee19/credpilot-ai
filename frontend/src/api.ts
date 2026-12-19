@@ -44,3 +44,14 @@ export async function api<T = any>(path: string, init: RequestInit = {}): Promis
   }
   return body as T;
 }
+
+/** Fetch a file with the session token and hand it to the browser to save. */
+export async function download(path: string, filename: string): Promise<void> {
+  const res = await fetch(BASE + path, { headers: { Authorization: `Bearer ${session.token}` } });
+  if (!res.ok) throw new ApiError(res.status, `Download failed (${res.status})`);
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(await res.blob());
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}

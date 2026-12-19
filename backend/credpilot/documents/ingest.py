@@ -2,6 +2,7 @@
 import hashlib
 import io
 import re
+import tempfile
 import zipfile
 from dataclasses import dataclass
 from datetime import date
@@ -158,9 +159,17 @@ def store_original(org_id: int, digest: str, filename: str, data: bytes) -> str:
     path = get_settings().var_dir / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
-        temporary = path.with_suffix(".part")
-        temporary.write_bytes(data)
-        temporary.replace(path)
+        # A name of its own: two uploads of the same content may be writing at once.
+        with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".part", delete=False) as handle:
+            handle.write(data)
+        temporary = Path(handle.name)
+        try:
+            temporary.replace(path)
+        except OSError:
+            if not path.exists():
+                raise
+        finally:
+            temporary.unlink(missing_ok=True)
     return relative
 
 

@@ -37,7 +37,7 @@ accumulate.
 | Provider | Status |
 |---|---|
 | `mock` (default) | no model |
-| `gemini` | live calls verified; development split measured, rest of the benchmark unfinished |
+| `gemini` | live calls verified; benchmark finished ([results](../EVALUATION.md#live-gemini-benchmark)) |
 | `anthropic`, `openai` | written; never run against the real service |
 
 Gemini uses `generate_content` with `response_mime_type="application/json"`, a response JSON schema and at
@@ -101,9 +101,9 @@ request is counted.
 Transient behaviour differs by step: classification falls back to rules; **SQL generation does not** and the
 question goes unanswered; the summary is dropped. The result's `llm.mode` is then `degraded`.
 
-## Observed behaviour with Gemini (development split, interim)
+## Observed behaviour with Gemini (development split)
 
-From the completed development stage of the live run (193 cases). The held-out test run is unfinished:
+From the development stage of the live run (193 cases). Held-out failures are not examined case by case:
 
 - General threshold questions with no company ("What was the minimum quick ratio on 2025-01-01?") were often
   classified `unsupported`, so the system abstained (8 of 9 temporal failures).

@@ -1,0 +1,17 @@
+{
+ "generated_at": "2026-12-20T08:31:22+00:00",
+ "commit": "0c35edb",
+ "seed": 4387,
+ "benchmark": "Spider 1.0",
+ "split": "dev",
+ "n": 50,
+ "stopped_early": null,
+ "result_set_accuracy": 0.78,
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "calls": 50,
+ "failed_calls": 0,
+ "input_tokens": 19808,
+ "output_tokens": 2002,
+ "thinking_tokens": 0
+}

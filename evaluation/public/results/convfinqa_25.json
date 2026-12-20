@@ -1,0 +1,19 @@
+{
+ "generated_at": "2026-12-20T08:25:57+00:00",
+ "commit": "0c35edb",
+ "seed": 4387,
+ "benchmark": "ConvFinQA",
+ "split": "dev",
+ "dialogues": 25,
+ "turns": 85,
+ "turn_accuracy": 0.7412,
+ "dialogues_fully_correct": 16,
+ "stopped_early": null,
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "calls": 85,
+ "failed_calls": 0,
+ "input_tokens": 91815,
+ "output_tokens": 1686,
+ "thinking_tokens": 0
+}

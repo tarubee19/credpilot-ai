@@ -227,7 +227,7 @@ metrics, tracing, alerting, error reporting.
 - BM25 is rebuilt per query over every candidate chunk loaded into memory, so it will not scale to a large
   corpus.
 - OCR runs inside the upload request.
-- Without a model, unfamiliar wording often fails. With Gemini, the development split scored **lower**
-  than rules in several categories, largely through routing ([evaluation](../README.md#evaluation)).
+- Without a model, unfamiliar wording often fails. With Gemini, document answers and numerical cases scored
+  **lower** than rules on the held-out split ([evaluation](../README.md#evaluation)).
 - Document answers are extracted sentences, not composed prose.
-- Containers and CI have never run; nothing is deployed.
+- Containers have never run, the CI result has not been checked, and nothing is deployed.

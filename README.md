@@ -151,24 +151,28 @@ Each set measures something different. **They are not combined into one score.**
 Rules were developed against the development split. **The gap to test is the honest measure:** the rule-based
 paths do not generalise well to new wording.
 
-### Live model (Gemini `gemini-3.5-flash-lite`): preliminary
+### Live model (Gemini `gemini-3.5-flash-lite`)
 
-Only the **development** split is complete. The held-out test run is unfinished and no result is reported for
-it; ConvFinQA and Spider have not been run.
+Cases passed on the independent benchmark, measured 19 and 20 December 2026:
 
-| Development split, 193 cases | Rules | Gemini |
-|---|---|---|
-| Text-to-SQL | 51/51 | 28/51 |
-| Document answers | 38/39 | 12/39 |
-| Numerical | 26/26 | 22/26 |
-| Hybrid | 24/24 | 24/24 |
-| Temporal | 22/22 | 13/22 |
-| Conflicts | 9/9 | 9/9 |
-| Abstention | 22/22 | 22/22 |
+| Category | Dev: rules | Dev: Gemini | Test: rules | Test: Gemini |
+|---|---|---|---|---|
+| Text-to-SQL | 51/51 | 28/51 | 17/51 | 31/51 |
+| Document answers | 38/39 | 12/39 | 8/39 | 3/39 |
+| Numerical | 26/26 | 22/26 | 26/26 | 23/26 |
+| Hybrid policy compliance | 24/24 | 24/24 | 8/24 | 12/24 |
+| Temporal policy | 22/22 | 13/22 | 22/22 | 22/22 |
+| Conflicts | 9/9 | 9/9 | 5/9 | 9/9 |
+| Abstention | 22/22 | 22/22 | 16/22 | 22/22 |
+| **All cases** | **192/193** | **130/193** | **102/193** | **122/193** |
 
-26 of those cases had a failed model call. The lower scores come largely from routing and result-column
-choices ([analysis](docs/AI_METHODOLOGY.md#observed-behaviour-with-gemini-development-split-interim)). Rules
-had been tuned on this split and the model prompts had not, so it is not a like-for-like comparison.
+On the held-out split Gemini passed more cases than the rules overall, but answered document questions **worse**
+(3/39 against 8/39) with identical retrieval. 26 development cases had a failed model call and were not retried;
+the held-out split has none. Rules had been tuned on the development split.
+
+Small samples of external benchmarks: ConvFinQA turn accuracy 0.741 (25 dialogues), Spider result-set match
+0.78 (50 questions). Neither is comparable with published scores.
+[Full results and limitations](EVALUATION.md#live-gemini-benchmark).
 
 Method and history: [Evaluation methodology](docs/EVALUATION_METHODOLOGY.md), [EVALUATION.md](EVALUATION.md).
 

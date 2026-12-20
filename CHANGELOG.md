@@ -13,6 +13,7 @@ Grouped from the Git history. No release has been tagged; the package version is
 - Gemini provider with explicit live and rule-based modes.
 - Independent benchmark with separately computed ground truth; Spider and ConvFinQA adapters.
 - Request cap, pacing, checkpoints and a daily limit for live runs.
+- Live Gemini results for the independent benchmark and ConvFinQA and Spider samples.
 
 ### Accounts, documents and operations
 - User management, restricted documents, OCR and table figures.

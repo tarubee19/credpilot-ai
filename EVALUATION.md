@@ -1,10 +1,8 @@
 # Evaluation
 
-> 19 December 2026: a live Gemini run is in progress, so statements below that no model benchmark has run are
-> out of date. See [reports/INTERIM_PROJECT_STATUS.md](reports/INTERIM_PROJECT_STATUS.md).
-
 All numbers below were measured on 2026-12-19 on one Windows laptop. Raw files are in
-`evaluation/results/`. **No language model was used.**
+`evaluation/results/`. **No language model was used** except in the section
+[Live Gemini benchmark](#live-gemini-benchmark), measured on 2026-12-19 and 2026-12-20.
 
 ## Method
 
@@ -69,12 +67,12 @@ This does not measure question answering.
   unanswered SQL and QA cases.
 - Latency p95: under 130 ms offline; about 2 s for document questions and 1 s for assessments with local
   models on CPU. Single user, small corpus, no load test.
-- Tokens and cost: zero, because no model was called. Unmeasured with a real provider.
+- Tokens and cost: zero in rule mode. Gemini figures are in [Live Gemini benchmark](#live-gemini-benchmark).
 
 ## Not measured
 
-Real-LLM accuracy, narrative quality, concurrent load, large corpora, scanned documents, Spider, Spider 2.0,
-ConvFinQA, FinQA answer accuracy.
+Narrative quality, faithfulness of model-written text, concurrent load, large corpora, real scanned
+documents, Spider 2.0, FinQA answer accuracy, any model other than `gemini-3.5-flash-lite`.
 
 ## Next step worth taking
 
@@ -122,7 +120,7 @@ The test split was run twice after the fixes (totals only). The second run follo
 "interest rate" to "per annum"), which came from a regression on the original benchmark's dev cases; the test
 totals did not change. Original benchmark: no category got worse. FinQA retrieval: unchanged (Recall@5 0.82).
 
-## Public benchmark adapters (no model results yet)
+## Public benchmark adapters
 
 Each keeps its own metric and official split; scores are never combined. Data is downloaded to `data/raw/`
 (git-ignored).
@@ -160,7 +158,7 @@ Original benchmark: unchanged except held-out "answer cites the expected passage
 
 "Claims passing verification" checks quotes and figures against sources; it does not judge whether a sentence
 answers the question. There is no separate measure of faithfulness for model-written text, because no model
-was run. Schema linking is reported only by the original benchmark (73% held-out, 100% dev), and routing is
+was run for this table. Schema linking is reported only by the original benchmark (73% held-out, 100% dev), and routing is
 not scored separately.
 
 ## OCR and table extraction (synthetic, clean fonts)
@@ -179,23 +177,108 @@ not scored separately.
 No wrong figures were extracted. These pages are far easier than real scans: no handwriting, stamps, skew,
 photographs, merged cells or multi-column layouts. Table parsing needs a row of years and one label per row.
 
-## Model-backed evaluation: not run
+## Live Gemini benchmark
 
-The model was confirmed available through metadata calls; **no benchmark request was sent**, because whether
-the account can be charged cannot be read with an API key. To run it after checking that no billing account is
-linked to the project (Google AI Studio), in Git Bash:
+Model `gemini-3.5-flash-lite`, free tier, commit `0c35edb`, 19 and 20 December 2026. Code, prompts and data
+were not changed between the development run and the held-out run. All four stages finished; no case was left
+unscored. Raw files: `evaluation/independent/results/gemini_dev.json`, `gemini_test.json`,
+`evaluation/public/results/`.
 
-```bash
-export CREDPILOT_FREE_TIER_CONFIRMED=1 CREDPILOT_LLM_PROVIDER=gemini CREDPILOT_LLM_MAX_ATTEMPTS=1
-python evaluation/independent/run.py --split dev --label gemini     # about 320 requests (estimate)
-python evaluation/independent/run.py --split test --label gemini    # about 320, run once
-python evaluation/public/convfinqa.py --limit 25 --pause 4.5        # 85
-python evaluation/public/spider.py --limit 50 --pause 4.5           # 50
-```
+### Independent benchmark: cases passed
 
-Requests are spaced 4.5 s apart and saved in `evaluation/cache/`. A rate-limit response stops the run and
-writes a `_partial` result. All runners share a hard cap of 775 requests
-(`evaluation/cache/requests.json`); running the same command later continues without repeating completed calls. This
-was tested against a local fake endpoint, not Google. Daily free limits are not published reliably, so the run
-may take more than one day. Do not change prompts after looking at test results.
+| Category | Dev: rules | Dev: Gemini | Test: rules | Test: Gemini |
+|---|---|---|---|---|
+| Text-to-SQL | 51/51 | 28/51 | 17/51 | 31/51 |
+| Document answers | 38/39 | 12/39 | 8/39 | 3/39 |
+| Numerical | 26/26 | 22/26 | 26/26 | 23/26 |
+| Hybrid policy compliance | 24/24 | 24/24 | 8/24 | 12/24 |
+| Temporal policy | 22/22 | 13/22 | 22/22 | 22/22 |
+| Conflicts | 9/9 | 9/9 | 5/9 | 9/9 |
+| Abstention | 22/22 | 22/22 | 16/22 | 22/22 |
+| **All cases** | **192/193** | **130/193** | **102/193** | **122/193** |
 
+Reading it:
+
+- **The held-out test split is the meaningful comparison.** Rules were developed on the development split, so
+  192/193 there says little. On the test split Gemini passed 20 more cases than the rules.
+- Gemini did better on the held-out split in Text-to-SQL, hybrid cases, conflicts and abstention, and worse in
+  document answers and numerical cases.
+- The benchmark is by the same author, machine verified only and not fully blind. No person has reviewed it.
+
+### Development split had failed calls; the test split did not
+
+- **Development:** 27 of 286 requests returned `503`, affecting 26 cases. They were scored on what the system
+  did without the model and were not retried. 111 of the 130 passes involved no failed call.
+- **Test:** 13 requests returned `503` and one `429` on 19 December. Affected cases were not replayed from the
+  checkpoint; the failed requests were sent again on 20 December. The final file has no case with a failed call.
+
+The two Gemini columns are therefore not directly comparable with each other.
+
+### Retrieval, citations and abstention (test split, 39 document cases)
+
+| Measure | Rules | Gemini |
+|---|---|---|
+| Recall@5 | 0.74 | 0.74 |
+| MRR | 0.45 | 0.45 |
+| Precision@5 | 0.15 | 0.15 |
+| Answer cites the right passage | 0.21 | 0.08 |
+| Citation precision (cases with a document citation) | 0.38 (n=21) | 0.43 (n=7) |
+| Wrong abstention | 0.38 | 0.56 |
+| Claims passing verification | 1.00 (n=24) | 1.00 (n=17) |
+
+Retrieval is identical, so the loss happens after retrieval. Finding the passage is not counted as answering.
+"Claims passing verification" checks quotes and figures, not whether a sentence answers the question.
+
+On the same split Gemini abstained correctly in 22 of 22 cases (rules 16/22) and reported every expected
+conflict in 9 of 9 (rules 5/9). Hybrid cases had 0.94 of individual rules right but only 12 of 24 whole
+decisions.
+
+Routing is not scored separately. As recorded intents: 3 test numerical questions went to `data_query`, as many
+as failed; test hybrid questions split into 13 `assessment`, 10 `compliance` and 1 `unsupported`, while all 24
+development ones were `compliance`. Schema linking was not measured in this run.
+
+### ConvFinQA and Spider (samples)
+
+| Sample | Result | Calls |
+|---|---|---|
+| ConvFinQA dev, 25 of 421 dialogues | turn accuracy 0.741 (85 turns); 16 of 25 dialogues fully correct | 85, none failed |
+| Spider 1.0 dev, 50 of 1,034 questions | result-set match 0.78 | 50, none failed |
+
+Small samples with our own adapters, so they are not comparable with published scores. ConvFinQA is given the
+page, so retrieval is not tested. Spider uses read-only SQLite, not CredPilot's validator and database roles.
+
+### Requests, tokens and latency
+
+| Stage | Sent | Succeeded | Failed | Input tokens | Output tokens |
+|---|---|---|---|---|---|
+| Canary | 1 | 1 | 0 | 25 | 10 |
+| Development | 286 | 259 | 27 | 88,193 | 19,161 |
+| Test | 309 | 295 | 14 | 106,795 | 23,508 |
+| ConvFinQA | 85 | 85 | 0 | 91,815 | 1,686 |
+| Spider | 50 | 50 | 0 | 19,808 | 2,002 |
+| **Total** | **731** | **690** | **41** | **306,636** | **46,367** |
+
+- Cap 775, so 44 unused. 496 requests in the first quota day, 235 in the second.
+- Failures: 40 `503 UNAVAILABLE` and one `429 RESOURCE_EXHAUSTED`, which stopped the run at request 496 until
+  the daily reset. No billing or payment message was received.
+- Free tier: confirmed by the owner from the AI Studio dashboard (15 requests a minute, 250,000 tokens a
+  minute, 500 requests a day). The API does not report cost. Requests were spaced 6.5 s apart.
+- Request latency, p50 / p95: development 1.1 / 4.5 s, test 1.2 / 6.1 s.
+- Case latency on the development split, p50: about 1 to 3 s by category (p95 up to 8.5 s), pacing excluded.
+  Test case latencies are **not** reported: many answers were replayed from the checkpoint.
+
+### Recommended fixes (none applied)
+
+1. **Routing.** Define the intents in the classification prompt, or let deterministic cues override the model.
+   Development failures show threshold questions routed to `unsupported` and ratio questions to `data_query`.
+2. **Document answers.** Find why cited answers are lost after retrieval, using the development and validation
+   splits.
+3. **Text-to-SQL.** Ask for identifying columns: 11 of 23 development failures omitted the company name.
+4. **Transient errors.** Allow a bounded retry on `503`; the run used one attempt per call.
+5. **Retrieval wording.** Recall@5 falls from 1.00 to 0.74 on new wording; try the semantic embedding model.
+
+The test split's totals have now been seen. Develop fixes on development and validation data, and judge them on
+a new held-out set.
+
+To run again: [evaluation/README.md](evaluation/README.md). All runners share the request cap in
+`evaluation/cache/requests.json`, and saved responses are replayed rather than sent again.

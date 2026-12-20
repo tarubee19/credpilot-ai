@@ -1,9 +1,6 @@
 # Progress
 
-> 19 December 2026: a live Gemini run is in progress, so statements below that no model benchmark has run are
-> out of date. See [reports/INTERIM_PROJECT_STATUS.md](reports/INTERIM_PROJECT_STATUS.md).
-
-Last updated 2026-12-19. Branch `dev`, local commits only; nothing pushed.
+Last updated 2026-12-20. `dev` was pushed to GitHub on 19 December up to commit `0c35edb`; later commits are local.
 
 ## Done
 Phases 0–13 and 15 of [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md); continuation phases 1–6; phase 7
@@ -11,8 +8,7 @@ preparation (never executed); user management, OCR, type checking, end-to-end sc
 Details and test counts: [FINAL_IMPLEMENTATION_REPORT.md](FINAL_IMPLEMENTATION_REPORT.md).
 
 ## Blockers
-- Model benchmarks: needs confirmation that the Gemini project has no billing account.
-- Containers: Docker not installed. CI: nothing pushed. Deployment: no host or approval.
+- Containers: Docker not installed. CI: result of the first run not checked. Deployment: no host or approval.
 
 ## Resume (Git Bash, from the repository root)
 
@@ -22,8 +18,11 @@ export PATH="$PWD/.tools/node-v22.24.0-win-x64:$PATH" TMP="$PWD/.tools/tmp" TEMP
 python scripts/ci_local.py
 ```
 
-## Exact next task
-Finish the live Gemini run after the quota reset (test remainder, ConvFinQA, Spider), then record the results.
+## Live Gemini benchmark: finished 20 December
+731 of 775 requests, no unfinished case. Held-out test: 122/193 against 102/193 for rules; document answers
+were worse (3/39 against 8/39). ConvFinQA sample 0.741 turn accuracy, Spider sample 0.78. Details:
+[EVALUATION.md](EVALUATION.md#live-gemini-benchmark).
 
-**19 Dec, documentation for publication:** new documents under `docs/`, eight diagrams with rendered SVGs,
-README rewritten; full local CI passed. Nothing pushed. Gemini benchmark still paused until the quota reset.
+## Exact next task
+Check the CI run on GitHub. Then, if wanted, work on routing and document answers using development and
+validation data only, with a new held-out set to judge them.

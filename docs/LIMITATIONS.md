@@ -32,7 +32,7 @@ money, forecast or give investment advice.
 | Item | State |
 |---|---|
 | Container images, Docker Compose, HTTPS overlay | written, **never executed** |
-| GitHub Actions workflow | written, **never run** |
+| GitHub Actions workflow | pushed; **result not checked** |
 | Anthropic and OpenAI providers | written, never run against the real service |
 | Cloud or production deployment | none |
 | Security audit | none |
@@ -44,7 +44,8 @@ money, forecast or give investment advice.
 - Rules were developed against the development split, so development scores do not show generalisation.
 - Documents are short, clean and synthetic. Results say nothing about accuracy on real filings or real credit
   decisions.
-- The live-model benchmark is **incomplete**; see [evaluation status](../README.md#evaluation).
+- With a real model, 122 of 193 held-out cases passed and only 3 of 39 document answers; see
+  [evaluation](../EVALUATION.md#live-gemini-benchmark).
 - OCR was measured on generated, clean-font pages only.
 
 ## Licence

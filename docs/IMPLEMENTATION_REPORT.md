@@ -23,7 +23,7 @@ reproduced, secret scan clean.
 | LangGraph workflow, checkpoints, human review | `agents/` | `test_workflow.py`, e2e scenarios 11 and 15 |
 | Claim verification | `agents/report.py` | `test_workflow.py` |
 | Model provider error handling | `llm/provider.py` | `test_llm.py` (mocks) |
-| Gemini against the real service | `llm/provider.py` | canary and the live dev stage; `test_live_llm.py` is opt-in |
+| Gemini against the real service | `llm/provider.py` | canary and the live benchmark; `test_live_llm.py` is opt-in |
 | Benchmark pacing, caps, adapters | `evaluation/` | `test_pacing.py`, `test_public_adapters.py` |
 | Migrations on a populated database, operator commands | `migrations/`, `cli.py` | `test_ops.py` |
 | Web interface | `frontend/src/` | type check, lint, build, one browser smoke script |
@@ -41,7 +41,7 @@ reproduced, secret scan clean.
 ### 3. Configured but not executed
 
 Docker images, both compose files, nginx in a container, Caddy TLS overlay, `scripts/backup.sh` and
-`restore.sh`, the GitHub Actions workflow (nothing has been pushed).
+`restore.sh`, the GitHub Actions workflow (pushed; result not checked).
 
 ### 4. Planned or incomplete
 
@@ -99,8 +99,7 @@ audit or penetration test.
 
 ## Not yet executed
 
-Container build and tests, remote CI, deployment, backup and restore, load or concurrency tests, the full
-`scripts/ci_local.py` since commit `c471635`, the live ConvFinQA and Spider runs.
+Container build and tests, remote CI, deployment, backup and restore, load or concurrency tests.
 
 ## Known limitations
 

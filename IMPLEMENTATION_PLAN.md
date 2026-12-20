@@ -5,7 +5,8 @@ Ticked means built **and** exercised by a test or a run. Unticked items say what
 - [x] 0 Repository inspection, architecture, specification
 - [x] 1 Synthetic data, document generators, 500-case benchmark with held-out split, licences
   - [x] ConvFinQA and Spider adapters
-  - [ ] Their model results; Spider 2.0
+  - [x] Their model results (samples of 25 dialogues and 50 questions)
+  - [ ] Spider 2.0
 - [x] 2 FastAPI, models, migrations (upgrade/downgrade checked), auth, roles, tenancy, logging
   - [x] User management, sessions, lockout, per-document permissions
   - [ ] MFA, self-service password reset

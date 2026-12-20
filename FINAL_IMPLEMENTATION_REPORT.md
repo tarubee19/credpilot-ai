@@ -1,13 +1,10 @@
-# Final implementation report (2026-12-19)
-
-> 19 December 2026: a live Gemini run is in progress, so statements below that no model benchmark has run are
-> out of date. See [reports/INTERIM_PROJECT_STATUS.md](reports/INTERIM_PROJECT_STATUS.md).
+# Final implementation report (updated 2026-12-20)
 
 ## Honest assessment
 
 The application is **feature-complete for a local demonstration** and tested in rule-based mode. It is **not
-production-ready**: accuracy with a real model has not been measured, the containers and CI have never run,
-nothing is deployed, no person has reviewed the benchmark, and there has been no security audit.
+production-ready**: with a real model it passed 122 of 193 held-out cases, the containers have never run, the
+first CI result has not been checked, nothing is deployed, no person has reviewed the benchmark, and there has been no security audit.
 
 ## Status by area
 
@@ -22,23 +19,22 @@ paths tested against mocks and a local fake endpoint); React interface; secret s
 
 ### Implemented but not executed
 Docker images, both compose files, nginx configuration as a container, TLS overlay, backup and restore
-scripts, the GitHub Actions workflow, `import-sec` in this session, Anthropic and OpenAI providers,
-model-backed benchmarks (independent, ConvFinQA, Spider).
+scripts, `import-sec` in this session, Anthropic and OpenAI providers. The GitHub Actions workflow was pushed
+but its result has not been checked.
 
 ### Partially implemented
 | Area | What is missing |
 |---|---|
 | Understanding without a model | Unseen wording fails often (see results) |
-| Evaluation | Model results, human review, faithfulness of model text, separate routing score |
+| Evaluation | Human review, faithfulness of model text, separate routing score |
 | OCR | Only clean synthetic pages measured; runs inside the request |
 | Error reporting and monitoring | Structured logs with request ids only; no metrics or alerting |
 
 ### Blocked
 | Item | Blocker |
 |---|---|
-| Model benchmarks | Confirmation that the Google project cannot be charged |
 | Container build and tests | Docker is not installed (system install needs your approval) |
-| CI run | Nothing has been pushed |
+| CI result | Not readable from this machine; check the Actions tab |
 | Deployment | No host, domain or approval |
 
 ### Not implemented
@@ -47,13 +43,13 @@ encryption of stored files, Spider 2.0.
 
 ## Test results
 
-`python scripts/ci_local.py`: **154 passed, 0 failed**; the opt-in live test was not run.
+`python scripts/ci_local.py`: **160 passed, 0 failed**; the opt-in live test was not run.
 
 | Part | Tests |
 |---|---|
-| Units, adapters, pacing, upgrade and operator commands | 64 |
+| Units, adapters, pacing, upgrade and operator commands | 67 |
 | Workflow and original benchmark check | 24 |
-| Model provider and API | 37 |
+| Model provider and API | 40 |
 | Accounts, permissions, isolation | 16 |
 | Documents and OCR | 13 |
 
@@ -88,11 +84,23 @@ Recall@5 0.820 (n=883). OCR: 0.99–1.00 character accuracy and 26/26 table figu
 
 ## Live model
 
-Provider Gemini, model `gemini-3.5-flash-lite`, confirmed available today by metadata calls. **No generation
-request was sent in this run**, so there are no new token counts, latencies or errors. From the previous
-session's few live calls, tokens per question (input / output): assessment about 1,000 / 280, data query
-1,030 / 260 (before its summary was removed), policy question 305 / 137, refusal 0. An invalid key failed
-visibly.
+Gemini `gemini-3.5-flash-lite`, free tier, 19 and 20 December. Full tables, failures and fixes:
+[EVALUATION.md](EVALUATION.md#live-gemini-benchmark).
+
+| Measure | Result |
+|---|---|
+| Independent benchmark, development | 130/193 (rules 192/193, tuned on this split) |
+| Independent benchmark, held-out test | **122/193** (rules 102/193) |
+| ConvFinQA dev sample (25 dialogues, 85 turns) | turn accuracy 0.741 |
+| Spider dev sample (50 questions) | result-set match 0.78 |
+| Requests | 731 sent of 775: 690 succeeded, 41 failed |
+| Tokens | 306,636 input, 46,367 output |
+| Quota interruptions | one `429` at 496 requests; resumed after the daily reset |
+| Unfinished cases | none |
+
+On the held-out split Gemini was better at Text-to-SQL (31/51 against 17/51), conflicts, abstention and hybrid
+cases, and worse at document answers (3/39 against 8/39, with identical retrieval) and numerical cases. 26
+development cases had a failed model call and were not retried.
 
 ## Known limitations
 
@@ -117,18 +125,8 @@ $env:PATH = "E:\credpilot-ai\.tools\node-v22.24.0-win-x64;$env:PATH"
 npm run dev
 ```
 
-```powershell
-# Model benchmarks, only after checking billing is off for the key's project
-$env:CREDPILOT_FREE_TIER_CONFIRMED="1"; $env:CREDPILOT_LLM_PROVIDER="gemini"; $env:CREDPILOT_LLM_MAX_ATTEMPTS="1"
-python evaluation\independent\run.py --split dev --label gemini
-python evaluation\independent\run.py --split test --label gemini
-python evaluation\public\convfinqa.py --limit 25 --pause 4.5
-python evaluation\public\spider.py --limit 50 --pause 4.5
-```
-
 Containers and hosting: [DEPLOYMENT.md](DEPLOYMENT.md). Human review: fill in
-`evaluation/independent/review_queue.csv`. Before pushing: read the diff, check the screenshots, choose a
-licence, then `git push -u origin dev`, which starts CI for the first time.
+`evaluation/independent/review_queue.csv`. No licence has been chosen.
 
 ## Project overview
 

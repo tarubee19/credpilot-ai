@@ -15,10 +15,10 @@ Measured results and history are in [EVALUATION.md](../EVALUATION.md); the state
 | Benchmark | Size | Origin and ground truth | Evaluated |
 |---|---|---|---|
 | Original (`evaluation/benchmark/`) | 500: 350 dev, 150 held-out | generated; separate arithmetic and policy logic | rules only; held-out wording has been seen |
-| Independent v1.0 (`evaluation/independent/`) | 489: 193 dev, 103 validation, 193 test | second fictional world, hand-written templates, separate ground-truth code | rules: all splits. Gemini: dev done, test incomplete |
+| Independent v1.0 (`evaluation/independent/`) | 489: 193 dev, 103 validation, 193 test | second fictional world, hand-written templates, separate ground-truth code | rules: all splits. Gemini: dev and test |
 | [FinQA](https://github.com/czyssrs/FinQA) dev | 883 questions | external, MIT | retrieval only, no model |
-| [ConvFinQA](https://github.com/czyssrs/ConvFinQA) dev | 421 dialogues; sample of 25 planned (85 calls) | external, MIT | **not yet run** |
-| [Spider 1.0](https://yale-lily.github.io/spider) dev | 1,034 questions; sample of 50 planned | external, CC BY-SA 4.0 data | **not yet run** with a model; gold queries all execute, which tests the adapter only |
+| [ConvFinQA](https://github.com/czyssrs/ConvFinQA) dev | 421 dialogues; sample of 25 (85 calls) | external, MIT | Gemini |
+| [Spider 1.0](https://yale-lily.github.io/spider) dev | 1,034 questions; sample of 50 | external, CC BY-SA 4.0 data | Gemini on the sample; all gold queries execute, which tests the adapter only |
 | OCR collection (`evaluation/ocr/`) | 11 generated PDFs | constants | measured |
 | End-to-end scenarios (`evaluation/e2e/`) | 15 | written expectations | passed in rule mode |
 
@@ -94,7 +94,9 @@ different benchmarks are never combined.
 | No repeats | responses cached by hash of model, prompt and schema; bad or invalid answers are not re-asked |
 | Data | synthetic and public only |
 
-Run order: canary, dev, test (once), ConvFinQA, Spider. No prompt is tuned between dev and test.
+Run order: canary, dev, test (once), ConvFinQA, Spider. No prompt is tuned between dev and test. The test stage
+was interrupted by the daily quota and continued the next day: successful responses were replayed and only the
+failed or unsent requests were sent.
 
 ### Failed requests and fallbacks
 

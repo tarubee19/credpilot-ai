@@ -1,5 +1,8 @@
 # CredPilot AI: interim project status
 
+> **Superseded.** This is the snapshot from before the run finished and before the push. For the final
+> results see [EVALUATION.md](../EVALUATION.md#live-gemini-benchmark).
+
 As of **19 December 2026, 16:25 IST**. Branch `dev`, nothing pushed. Code under test: commit `8ae2ca3`.
 
 ## In one paragraph
@@ -63,7 +66,7 @@ Reading it fairly:
 - 11 of 23 SQL failures selected the value without the company name column; strict row comparison counts that
   as wrong.
 - Most temporal and many document failures are routing errors by the model
-  ([analysis](../docs/AI_METHODOLOGY.md#observed-behaviour-with-gemini-development-split-interim)).
+  ([analysis](../docs/AI_METHODOLOGY.md#observed-behaviour-with-gemini-development-split)).
 - Nothing was tuned in response. Test uses the same code and prompts.
 
 ## Known technical limitations

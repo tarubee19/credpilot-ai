@@ -8,7 +8,7 @@ reviewed by a person and not blind. Held-out means the 'test' split (or the froz
 | CV bullet | Variable | Verified value | Numerator | Denominator | Evaluation source | Confidence / status |
 |---|---|---|---|---|---|---|
 | 1 | X% end-to-end analysis time saved | **NOT MEASURED — DO NOT USE IN CV** | — | — | `evaluation/results/workflow_timing.json` (automated side only) | No manual baseline exists. Automated: median 0.82 s, p90 1.25 s per analysis (rule mode, laptop). |
-| 2 | X% Text-to-SQL accuracy | **60.8%** (live Gemini, held-out) | 31 | 51 | `evaluation/independent/results/gemini_test.json` | 95% CI 47.1–73.2%; synthetic; machine-verified; Gemini `gemini-3.5-flash-lite` |
+| 2 | X% Text-to-SQL accuracy | **60.8%** (live Gemini, held-out) | 31 | 51 | `evaluation/independent/results/gemini_test.json` | 95% CI 47.1–73.0%; synthetic; machine-verified; Gemini `gemini-3.5-flash-lite` |
 | 2 | Y benchmark queries | **51** held-out financial queries (plus 50 Spider dev queries) | — | — | same; `evaluation/public/results/spider_50.json` | Spider is a 50-question sample, 78% result-set match, 39/50 |
 | 3 | X% Recall@K improvement | **+20.8% relative Recall@5** (0.615 → 0.744) of hybrid + rerank **over hybrid without reranking** | 29 of 39 found vs 24 of 39 | 39 held-out document questions | `evaluation/results/ablation_independent_hash_lexical.json` | +20.8% (95% CI +4.0% to +47.4%). **Not supported over BM25-only** (+3.6%, CI includes 0) and on FinQA hybrid+rerank is not above BM25 (0.820 vs 0.834). |
 | 3 | Y% citation accuracy | **NOT MEASURED as a high figure — DO NOT USE** | 8 | 21 | `evaluation/independent/results/final_rules_test.json` | Held-out citation precision is 38.1% (rules; Gemini 3 of 7). Dev 0.90 is tuned. See alternatives. |

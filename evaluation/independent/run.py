@@ -25,9 +25,8 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 TODAY = date(2026, 12, 19)
 
+import build  # noqa: E402, I001  (a PyPI package named build exists; CI and local ordering differ)
 import load_world  # noqa: E402
-
-import build  # noqa: E402
 
 
 def run_workflow(ctx, case):

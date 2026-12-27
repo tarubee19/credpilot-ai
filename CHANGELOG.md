@@ -14,6 +14,8 @@ Grouped from the Git history. No release has been tagged; the package version is
 - Independent benchmark with separately computed ground truth; Spider and ConvFinQA adapters.
 - Request cap, pacing, checkpoints and a daily limit for live runs.
 - Live Gemini results for the independent benchmark and ConvFinQA and Spider samples.
+- Paraphrase Text-to-SQL benchmark, retrieval ablation modes, policy metrics, timing harness and final reports.
+- Rule parser: more business wording, write/forecast/opinion requests declined, aggregate and ranking words no longer read inside column names.
 
 ### Accounts, documents and operations
 - User management, restricted documents, OCR and table figures.

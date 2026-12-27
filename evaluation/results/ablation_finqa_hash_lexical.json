@@ -1,0 +1,107 @@
+{
+ "source": "FinQA official dev split (external; a development split, not a held-out test)",
+ "embedding": "hash",
+ "reranker": "lexical",
+ "configs": {
+  "bm25": {
+   "n": 883,
+   "recall_at_1": 0.4705,
+   "hit_at_1": 0.6433,
+   "recall_at_3": 0.7363,
+   "hit_at_3": 0.8867,
+   "recall_at_5": 0.8339,
+   "hit_at_5": 0.9445,
+   "precision_at_5": 0.265,
+   "mrr": 0.7696,
+   "ndcg_at_5": 0.7388
+  },
+  "vector": {
+   "n": 883,
+   "recall_at_1": 0.4657,
+   "hit_at_1": 0.6399,
+   "recall_at_3": 0.701,
+   "hit_at_3": 0.8562,
+   "recall_at_5": 0.797,
+   "hit_at_5": 0.9094,
+   "precision_at_5": 0.2525,
+   "mrr": 0.7577,
+   "ndcg_at_5": 0.7134
+  },
+  "hybrid": {
+   "n": 883,
+   "recall_at_1": 0.4843,
+   "hit_at_1": 0.6659,
+   "recall_at_3": 0.7275,
+   "hit_at_3": 0.8777,
+   "recall_at_5": 0.8241,
+   "hit_at_5": 0.9354,
+   "precision_at_5": 0.2625,
+   "mrr": 0.7807,
+   "ndcg_at_5": 0.7399
+  },
+  "hybrid_rerank": {
+   "n": 883,
+   "recall_at_1": 0.4638,
+   "hit_at_1": 0.6263,
+   "recall_at_3": 0.714,
+   "hit_at_3": 0.8664,
+   "recall_at_5": 0.8204,
+   "hit_at_5": 0.9241,
+   "precision_at_5": 0.2593,
+   "mrr": 0.7531,
+   "ndcg_at_5": 0.7235
+  }
+ },
+ "recall_at_5_gain_over_bm25": {
+  "vector": {
+   "absolute_gain": -0.0369,
+   "absolute_ci95": [
+    -0.053,
+    -0.0205
+   ],
+   "relative_gain": -0.0443,
+   "relative_ci95": [
+    -0.0637,
+    -0.0248
+   ]
+  },
+  "hybrid": {
+   "absolute_gain": -0.0098,
+   "absolute_ci95": [
+    -0.0227,
+    0.0024
+   ],
+   "relative_gain": -0.0117,
+   "relative_ci95": [
+    -0.0269,
+    0.003
+   ]
+  },
+  "hybrid_rerank": {
+   "absolute_gain": -0.0135,
+   "absolute_ci95": [
+    -0.0276,
+    0.0007
+   ],
+   "relative_gain": -0.0162,
+   "relative_ci95": [
+    -0.033,
+    0.0008
+   ]
+  }
+ },
+ "recall_at_5_gain_of_rerank_over_hybrid": {
+  "absolute_gain": -0.0037,
+  "absolute_ci95": [
+   -0.0168,
+   0.0091
+  ],
+  "relative_gain": -0.0045,
+  "relative_ci95": [
+   -0.0203,
+   0.0112
+  ]
+ },
+ "commit": "65bdf95-dirty",
+ "generated_at": "2026-12-27T13:41:33+00:00"
+}

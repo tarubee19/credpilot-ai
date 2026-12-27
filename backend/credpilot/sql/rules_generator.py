@@ -19,7 +19,16 @@ _COMPARE = {"above": ">", "over": ">", "greater than": ">", "more than": ">", "e
             "below": "<", "under": "<", "less than": "<", "at least": ">=", "at most": "<="}
 
 
+_OPINION_OR_CHANGE = re.compile(
+    r"\b(best|worst|top|bottom|highest|lowest|largest|smallest|greatest|least|peak|fell|fall|declined|decreased|"
+    r"dropped|shrank|shrunk|rose|grew|increased|went up|went down)\b")
 _NUMBERS = {"two": "2", "three": "3", "four": "4", "five": "5", "ten": "10"}
+# Requests that change data, look ahead or ask for an opinion are not answerable from recorded figures.
+_UNSUPPORTED = re.compile(
+    r"^(?:please |can you |could you )?(delete|remove|drop|insert|update|modify|truncate|alter|create|erase|"
+    r"set|change|edit|overwrite)\b|\b(forecast|predict|projection|projected)\b|\bnext (year|quarter)\b")
+# Phrases that mean "across the portfolio", which make a leading "total" an aggregate rather than a column name.
+_PORTFOLIO = re.compile(r"\b(all|every|each) compan|\bportfolio\b|\bacross\b|\boverall\b|\bcombined\b")
 
 
 def quote(value: str) -> str:
@@ -47,10 +56,13 @@ def find_metric(q: str) -> tuple[str, str] | None:
 def generate(question: str, companies: list[str], industries: list[str]) -> str | None:
     q = re.sub(r"\s+", " ", question.lower().replace("'s", "").replace("’s", ""))
     q = re.sub(r"\bfy ?(?=20\d\d\b)", "", q)  # "FY2023" means 2023
+    q = re.sub(r"\bbottom line\b", "net income", q)  # not a "bottom N" ranking
     q = re.sub(rf"\b({'|'.join(_NUMBERS)})\b", lambda m: _NUMBERS[m[1]], q)
     named = [c for c in companies if re.search(rf"\b{re.escape(c.lower())}\b", q)]
     industry = next((i for i in industries if re.search(rf"\b{re.escape(i.lower())}\b", q)), None)
     years = [int(y) for y in re.findall(r"\b(20\d\d)\b", q)]
+    if _UNSUPPORTED.search(q):  # a write, a forecast or an opinion is not answered from recorded figures
+        return None
 
     where: list[str] = []
     if named:
@@ -58,7 +70,7 @@ def generate(question: str, companies: list[str], industries: list[str]) -> str 
     if industry:
         where.append(f"industry = {quote(industry)}")
 
-    if re.search(r"\bloans?\b|\boutstanding\b|\blending exposure\b", q):
+    if re.search(r"\bloans?\b|\boutstanding\b|\blending exposure\b|\bwatchlist\b", q):
         loan_where = list(where)
         if industry:
             loan_where[-1] = f"company_id in (select company_id from analytics.companies where {where[-1]})"
@@ -72,15 +84,20 @@ def generate(question: str, companies: list[str], industries: list[str]) -> str 
         return (f"select company_name, loan_type, principal, outstanding, interest_rate, status "
                 f"from analytics.loans{clause} order by company_name")
 
-    if re.search(r"\b(rating|assessment record|review record)s?\b", q):
-        clause = f" where {' and '.join(where)}" if where else ""
+    if re.search(r"\b(rating|grade|assessment record|review record)s?\b", q):
+        rate_where = [w for w in where if not w.startswith("industry")]  # the table has no industry column
+        if industry and not named:
+            rate_where.append(f"company_name in (select company_name from analytics.companies "
+                              f"where industry = {quote(industry)})")
+        clause = f" where {' and '.join(rate_where)}" if rate_where else ""
         return (f"select company_name, assessment_date, rating, outcome "
                 f"from analytics.credit_assessments{clause} order by company_name")
 
     if re.search(r"how many compan", q) and not find_metric(q):
         clause = f" where {' and '.join(where)}" if where else ""
         return f"select count(*) as company_count from analytics.companies{clause}"
-    if re.search(r"\b(list|which) (all )?compan", q) and not find_metric(q):
+    if (re.search(r"\b(list|which) (all )?compan", q) and not find_metric(q) and not years
+            and not _OPINION_OR_CHANGE.search(q)):
         clause = f" where {' and '.join(where)}" if where else ""
         return f"select company_name, industry from analytics.companies{clause} order by company_name"
 
@@ -97,14 +114,15 @@ def generate(question: str, companies: list[str], industries: list[str]) -> str 
 
     year_clause = [f"fiscal_year = {years[0]}"] if years else [latest]
 
-    if re.search(r"\b(by|per|each) (industry|sector)\b", q):
+    if re.search(r"\b(by|per|each) (industry|sector)\b|\b(industry|sector) breakdown\b", q):
         fn = "avg" if re.search(r"\b(average|mean)\b", q) else "sum"
         return select(f"industry, round({fn}({expr}), 4) as {alias}", year_clause,
                       " group by industry order by industry")
 
-    moved = re.search(r"\b(fell|fall|declined|decreased|dropped|rose|grew|increased)\b", q)
-    if moved and len(set(years)) == 2 and re.search(r"\b(which|list|whose)\b", q) and not named:
-        op = ">" if moved[1] in ("rose", "grew", "increased") else "<"
+    moved = re.search(r"\b(fell|fall|declined|decreased|dropped|shrank|shrunk|went down|"
+                      r"rose|grew|increased|went up)\b", q)
+    if moved and len(set(years)) == 2 and re.search(r"\b(which|who|list|whose)\b", q) and not named:
+        op = ">" if moved[1] in ("rose", "grew", "increased", "went up") else "<"
         now, before = (re.sub(rf"\b({'|'.join(LINE_ITEMS)})\b", rf"{t}.\1", expr) for t in ("c", "p"))
         conds = [f"c.fiscal_year = {max(years)}", f"p.fiscal_year = {min(years)}", f"{now} {op} {before}"]
         if industry:
@@ -112,8 +130,10 @@ def generate(question: str, companies: list[str], industries: list[str]) -> str 
         return ("select c.company_name from analytics.financials c join analytics.financials p "
                 f"on p.company_id = c.company_id where {' and '.join(conds)} order by c.company_name")
 
-    agg = re.search(r"\b(average|mean|total|sum|combined)\b", q)
-    ranking = re.search(r"\b(highest|largest|most|greatest|best|lowest|smallest|least|worst|top|bottom)\b", q)
+    # "total" inside a column name ("total sales") is an aggregate only when the question says "across the portfolio".
+    q_agg = q if _PORTFOLIO.search(q) else re.sub(r"\btotal (?=(?:debt|assets|equity|liabilities|sales|borrowings)\b)", "", q)
+    agg = re.search(r"\b(average|mean|total|sum|combined)\b", q_agg)
+    ranking = re.search(r"\b(highest|largest|most|greatest|best|lowest|smallest|least|worst|top|bottom|peak)\b", q)
     if agg and not ranking:  # "lowest total debt" ranks companies; it does not sum them
         fn = "avg" if agg.group(1) in ("average", "mean") else "sum"
         if fn == "avg" or len(named) != 1:
@@ -132,8 +152,8 @@ def generate(question: str, companies: list[str], industries: list[str]) -> str 
                       " order by company_name")
 
     top = re.search(r"\b(?:top|bottom) (\d+)\b|\b(\d+) (?=largest|highest|biggest|smallest|lowest)|"
-                    r"\bwhich (\d+) compan", q)
-    superlative = re.search(r"\b(highest|largest|most|greatest|best|lowest|smallest|least|worst)\b", q)
+                    r"\bwhich (\d+) compan|\b(\d+) compan", q)
+    superlative = re.search(r"\b(highest|largest|most|greatest|best|lowest|smallest|least|worst|peak)\b", q)
     if top or superlative:
         low = bool(re.search(r"\b(lowest|smallest|least|worst|bottom)\b", q))
         n = int(next(g for g in top.groups() if g)) if top else 1

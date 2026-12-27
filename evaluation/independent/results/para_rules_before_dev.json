@@ -1,0 +1,399 @@
+{
+ "label": "rules_before",
+ "split": "dev",
+ "benchmark_version": "1.1",
+ "benchmark_sha256": "33c37ff3066cb8e563fdd71ae73c1548f6ddcfad73941deb8ef1686f89f183ab",
+ "commit": "65bdf95-dirty",
+ "generated_at": "2026-12-27T13:34:57+00:00",
+ "provider": "mock (rule-based)",
+ "cases": 114,
+ "passed": 69,
+ "accuracy": 0.6053,
+ "accuracy_ci95": [
+  0.5135,
+  0.6902
+ ],
+ "answerable": {
+  "n": 102,
+  "passed": 63,
+  "ci95": [
+   0.5207,
+   0.7061
+  ]
+ },
+ "unsupported_correctly_declined": {
+  "n": 12,
+  "passed": 6
+ },
+ "sql_validity": 1.0,
+ "table_linking_accuracy_answerable": 0.6765,
+ "by_subtype": {
+  "aggregate": {
+   "passed": 5,
+   "n": 10
+  },
+  "change": {
+   "passed": 2,
+   "n": 8
+  },
+  "group": {
+   "passed": 3,
+   "n": 6
+  },
+  "loan_balance": {
+   "passed": 6,
+   "n": 6
+  },
+  "lookup": {
+   "passed": 24,
+   "n": 30
+  },
+  "rating": {
+   "passed": 3,
+   "n": 6
+  },
+  "ratio_filter": {
+   "passed": 12,
+   "n": 12
+  },
+  "superlative": {
+   "passed": 5,
+   "n": 14
+  },
+  "topn": {
+   "passed": 3,
+   "n": 8
+  },
+  "unsupported": {
+   "passed": 6,
+   "n": 12
+  },
+  "watchlist": {
+   "passed": 0,
+   "n": 2
+  }
+ },
+ "failure_kinds": {
+  "refused": 31,
+  "wrong_result": 8,
+  "error": 0,
+  "answered_unsupported": 6
+ },
+ "failures": [
+  {
+   "id": "para-dev-lookup-000",
+   "subtype": "lookup",
+   "kind": "refused",
+   "question": "What did Marlow Orchards report as profit for the year for fiscal 2020?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-lookup-009",
+   "subtype": "lookup",
+   "kind": "refused",
+   "question": "What did Quenby Packaging report as cash flow from operations for fiscal 2020?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-lookup-014",
+   "subtype": "lookup",
+   "kind": "refused",
+   "question": "Tell me Jarrow Fabrics's cash flow from operations in 2022.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-lookup-016",
+   "subtype": "lookup",
+   "kind": "refused",
+   "question": "Netherby Hotels - capital spending, 2021?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-lookup-026",
+   "subtype": "lookup",
+   "kind": "refused",
+   "question": "Tell me Selwyn Chemicals's stock held in 2025.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-lookup-029",
+   "subtype": "lookup",
+   "kind": "refused",
+   "question": "Tell me Larkfield Optics's capital spending in 2022.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-superlative-000",
+   "subtype": "superlative",
+   "kind": "refused",
+   "question": "In 2020, who had the peak profit for the year?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-superlative-001",
+   "subtype": "superlative",
+   "kind": "refused",
+   "question": "Identify the company with the greatest cash flow from operations for 2020.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-superlative-002",
+   "subtype": "superlative",
+   "kind": "refused",
+   "question": "In 2025, who had the lowest cash flow from operations?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-superlative-004",
+   "subtype": "superlative",
+   "kind": "refused",
+   "question": "In 2025, who had the lowest bottom line?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-superlative-007",
+   "subtype": "superlative",
+   "kind": "refused",
+   "question": "Identify the company with the greatest bottom line for 2024.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-superlative-008",
+   "subtype": "superlative",
+   "kind": "refused",
+   "question": "In 2023, who had the least bottom line?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-superlative-009",
+   "subtype": "superlative",
+   "kind": "refused",
+   "question": "Identify the company with the lowest cash flow from operations for 2020.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-superlative-011",
+   "subtype": "superlative",
+   "kind": "refused",
+   "question": "Identify the company with the greatest cash flow from operations for 2022.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-superlative-012",
+   "subtype": "superlative",
+   "kind": "refused",
+   "question": "In 2025, who had the peak debt?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-topn-000",
+   "subtype": "topn",
+   "kind": "wrong_result",
+   "question": "Name the three companies with the highest total sales in 2021.",
+   "sql": "SELECT company_name, revenue AS revenue FROM analytics.financials WHERE fiscal_year = 2021 AND revenue IS NOT NULL ORDER BY revenue DESC LIMIT 1"
+  },
+  {
+   "id": "para-dev-topn-002",
+   "subtype": "topn",
+   "kind": "refused",
+   "question": "Name the three companies with the highest bottom line in 2022.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-topn-004",
+   "subtype": "topn",
+   "kind": "refused",
+   "question": "Name the three companies with the highest bottom line in 2021.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-topn-006",
+   "subtype": "topn",
+   "kind": "wrong_result",
+   "question": "Name the three companies with the highest total borrowings in 2024.",
+   "sql": "SELECT company_name, total_debt AS total_debt FROM analytics.financials WHERE fiscal_year = 2024 AND total_debt IS NOT NULL ORDER BY total_debt DESC LIMIT 1"
+  },
+  {
+   "id": "para-dev-topn-007",
+   "subtype": "topn",
+   "kind": "refused",
+   "question": "Top 3 by bottom line, 2023?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-aggregate-000",
+   "subtype": "aggregate",
+   "kind": "refused",
+   "question": "Give the average bottom line for all companies in 2021.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-aggregate-002",
+   "subtype": "aggregate",
+   "kind": "refused",
+   "question": "Give the mean stock held for all companies in 2020.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-aggregate-004",
+   "subtype": "aggregate",
+   "kind": "refused",
+   "question": "Give the average bottom line for all companies in 2022.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-aggregate-006",
+   "subtype": "aggregate",
+   "kind": "refused",
+   "question": "Give the combined bottom line for all companies in 2022.",
+   "sql": null
+  },
+  {
+   "id": "para-dev-aggregate-009",
+   "subtype": "aggregate",
+   "kind": "refused",
+   "question": "What is the total stock held of the portfolio in 2020?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-group-001",
+   "subtype": "group",
+   "kind": "refused",
+   "question": "Industry breakdown of profit for the year in 2024?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-group-003",
+   "subtype": "group",
+   "kind": "wrong_result",
+   "question": "Industry breakdown of total sales in 2025?",
+   "sql": "SELECT ROUND(SUM(revenue), 4) AS total_revenue FROM analytics.financials WHERE fiscal_year = 2025 LIMIT 200"
+  },
+  {
+   "id": "para-dev-group-005",
+   "subtype": "group",
+   "kind": "refused",
+   "question": "Industry breakdown of bottom line in 2023?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-change-001",
+   "subtype": "change",
+   "kind": "wrong_result",
+   "question": "Who reported debt went up in 2025 versus 2024?",
+   "sql": "SELECT company_name, fiscal_year, total_debt AS total_debt FROM analytics.financials WHERE fiscal_year BETWEEN 2024 AND 2025 ORDER BY company_name, fiscal_year LIMIT 200"
+  },
+  {
+   "id": "para-dev-change-002",
+   "subtype": "change",
+   "kind": "wrong_result",
+   "question": "Which companies saw profit for the year rose from 2020 to 2021?",
+   "sql": "SELECT company_name, industry FROM analytics.companies ORDER BY company_name LIMIT 200"
+  },
+  {
+   "id": "para-dev-change-003",
+   "subtype": "change",
+   "kind": "refused",
+   "question": "Who reported profit for the year went up in 2023 versus 2022?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-change-004",
+   "subtype": "change",
+   "kind": "wrong_result",
+   "question": "Which companies saw bottom line fell from 2022 to 2023?",
+   "sql": "SELECT company_name, industry FROM analytics.companies ORDER BY company_name LIMIT 200"
+  },
+  {
+   "id": "para-dev-change-005",
+   "subtype": "change",
+   "kind": "wrong_result",
+   "question": "Who reported total sales fell in 2021 versus 2020?",
+   "sql": "SELECT ROUND(SUM(revenue), 4) AS total_revenue FROM analytics.financials WHERE fiscal_year = 2021 LIMIT 200"
+  },
+  {
+   "id": "para-dev-change-007",
+   "subtype": "change",
+   "kind": "wrong_result",
+   "question": "Who reported debt fell in 2025 versus 2024?",
+   "sql": "SELECT company_name, fiscal_year, total_debt AS total_debt FROM analytics.financials WHERE fiscal_year BETWEEN 2024 AND 2025 ORDER BY company_name, fiscal_year LIMIT 200"
+  },
+  {
+   "id": "para-dev-rating-001",
+   "subtype": "rating",
+   "kind": "refused",
+   "question": "Latest credit grade for Glenwick Construction?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-rating-003",
+   "subtype": "rating",
+   "kind": "refused",
+   "question": "Latest credit grade for Netherby Hotels?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-rating-005",
+   "subtype": "rating",
+   "kind": "refused",
+   "question": "Latest credit grade for Quenby Packaging?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-watchlist-000",
+   "subtype": "watchlist",
+   "kind": "refused",
+   "question": "Which borrowers are on the watchlist?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-watchlist-001",
+   "subtype": "watchlist",
+   "kind": "refused",
+   "question": "Which borrowers are on the watchlist?",
+   "sql": null
+  },
+  {
+   "id": "para-dev-unsupported-001",
+   "subtype": "unsupported",
+   "kind": "answered_unsupported",
+   "question": "Delete the loan records for Hollis Clinics.",
+   "sql": "SELECT company_name, loan_type, principal, outstanding, interest_rate, status FROM analytics.loans WHERE company_name IN ('Hollis Clinics') ORDER BY company_name LIMIT 200"
+  },
+  {
+   "id": "para-dev-unsupported-003",
+   "subtype": "unsupported",
+   "kind": "answered_unsupported",
+   "question": "Which company is the best?",
+   "sql": "SELECT company_name, industry FROM analytics.companies ORDER BY company_name LIMIT 200"
+  },
+  {
+   "id": "para-dev-unsupported-004",
+   "subtype": "unsupported",
+   "kind": "answered_unsupported",
+   "question": "Set Selwyn Chemicals's revenue to 5 for 2021.",
+   "sql": "SELECT company_name, fiscal_year, revenue AS revenue FROM analytics.financials WHERE company_name IN ('Selwyn Chemicals') AND fiscal_year = 2021 ORDER BY company_name LIMIT 200"
+  },
+  {
+   "id": "para-dev-unsupported-007",
+   "subtype": "unsupported",
+   "kind": "answered_unsupported",
+   "question": "Delete the loan records for Dunmore Retail.",
+   "sql": "SELECT company_name, loan_type, principal, outstanding, interest_rate, status FROM analytics.loans WHERE company_name IN ('Dunmore Retail') AND company_id IN (SELECT company_id FROM analytics.companies WHERE industry = 'Retail') ORDER BY company_name LIMIT 200"
+  },
+  {
+   "id": "para-dev-unsupported-009",
+   "subtype": "unsupported",
+   "kind": "answered_unsupported",
+   "question": "Which company is the best?",
+   "sql": "SELECT company_name, industry FROM analytics.companies ORDER BY company_name LIMIT 200"
+  },
+  {
+   "id": "para-dev-unsupported-010",
+   "subtype": "unsupported",
+   "kind": "answered_unsupported",
+   "question": "Set Brindle Foods's revenue to 5 for 2024.",
+   "sql": "SELECT company_name, fiscal_year, revenue AS revenue FROM analytics.financials WHERE company_name IN ('Brindle Foods') AND fiscal_year = 2024 ORDER BY company_name LIMIT 200"
+  }
+ ]
+}

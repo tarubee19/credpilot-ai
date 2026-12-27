@@ -145,3 +145,20 @@ def test_company_selected_in_the_interface(ask, seeded):
     r = ask("Does it comply with our lending policy?", company_id=abc)
     assert r["evaluation"]["overall"] == "non_compliant"
     assert ask("Analyse Zenith Holdings Ltd", company_id=abc)["status"] == "abstained"
+
+
+def test_retrieval_modes_for_the_ablation(seeded):
+    """Each configuration returns ranked passages; the default is the production hybrid + rerank path."""
+    from credpilot.rag import retriever
+
+    question = "What is the minimum current ratio in the lending policy?"
+    org = seeded["orgs"]["Demo Bank"]
+    with database.session() as db:
+        by_mode = {m: retriever.search(db, org, question, k=5, mode=m) for m in retriever.MODES}
+        default = retriever.search(db, org, question, k=5)
+        with pytest.raises(ValueError):
+            retriever.search(db, org, question, mode="nonsense")
+    assert all(by_mode[m] for m in retriever.MODES)
+    assert [h.chunk_id for h in default] == [h.chunk_id for h in by_mode["hybrid_rerank"]]
+    for hits in by_mode.values():
+        assert len(hits) <= 5 and len({h.chunk_id for h in hits}) == len(hits)

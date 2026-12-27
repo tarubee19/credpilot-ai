@@ -1,0 +1,108 @@
+{
+ "label": "sqlfix",
+ "split": "dev",
+ "cases": 51,
+ "sampled": null,
+ "benchmark_version": "1.0",
+ "benchmark_sha256": "70bc26ec675f389a471a95ea9e5944033cf75ba67c8af2d22b9e349a98601cdc",
+ "commit": "65bdf95-dirty",
+ "generated_at": "2026-12-27T13:39:27+00:00",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "tokens": 0,
+ "llm_degraded_runs": 0,
+ "complete": true,
+ "cases_scored": 51,
+ "prompt_version": "727e40388879",
+ "model_requests": null,
+ "summary": {
+  "sql": {
+   "n": 51,
+   "passed": 51,
+   "crashed": 0,
+   "metrics": {
+    "answered": {
+     "value": 1.0,
+     "n": 51
+    },
+    "execution_accuracy": {
+     "value": 1.0,
+     "n": 51
+    }
+   },
+   "latency_ms": {
+    "p50": 101,
+    "p95": 135
+   }
+  }
+ },
+ "cases_with_a_failed_model_call": 0,
+ "passed_without_model_failure": 51,
+ "intents_by_category": {
+  "sql": {},
+  "rag": {},
+  "numerical": {},
+  "hybrid": {},
+  "temporal": {},
+  "conflict": {},
+  "abstention": {}
+ },
+ "outcomes": {
+  "sql-lookup-000": true,
+  "sql-lookup-001": true,
+  "sql-lookup-002": true,
+  "sql-lookup-003": true,
+  "sql-lookup-004": true,
+  "sql-lookup-005": true,
+  "sql-lookup-006": true,
+  "sql-lookup-007": true,
+  "sql-lookup-008": true,
+  "sql-lookup-009": true,
+  "sql-lookup-010": true,
+  "sql-lookup-011": true,
+  "sql-superlative-000": true,
+  "sql-superlative-001": true,
+  "sql-superlative-002": true,
+  "sql-superlative-003": true,
+  "sql-superlative-004": true,
+  "sql-superlative-005": true,
+  "sql-superlative-006": true,
+  "sql-topn-000": true,
+  "sql-topn-001": true,
+  "sql-topn-002": true,
+  "sql-topn-003": true,
+  "sql-ratio_filter-000": true,
+  "sql-ratio_filter-001": true,
+  "sql-ratio_filter-002": true,
+  "sql-ratio_filter-003": true,
+  "sql-ratio_filter-004": true,
+  "sql-ratio_filter-005": true,
+  "sql-aggregate-000": true,
+  "sql-aggregate-001": true,
+  "sql-aggregate-002": true,
+  "sql-aggregate-003": true,
+  "sql-aggregate-004": true,
+  "sql-aggregate-005": true,
+  "sql-group-000": true,
+  "sql-group-001": true,
+  "sql-group-002": true,
+  "sql-change-000": true,
+  "sql-change-001": true,
+  "sql-change-002": true,
+  "sql-change-003": true,
+  "sql-change-004": true,
+  "sql-loan_balance-000": true,
+  "sql-loan_balance-001": true,
+  "sql-loan_balance-002": true,
+  "sql-loan_balance-003": true,
+  "sql-rating-000": true,
+  "sql-rating-001": true,
+  "sql-rating-002": true,
+  "sql-watchlist-000": true
+ },
+ "failures": []
+}

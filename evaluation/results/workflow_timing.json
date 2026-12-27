@@ -1,0 +1,51 @@
+{
+ "what": "automated wall-clock time per analysis, rule mode, one local machine, single user",
+ "tasks": 59,
+ "repeats": 3,
+ "runs": 177,
+ "mean_s": 0.894,
+ "median_s": 0.824,
+ "p90_s": 1.254,
+ "by_category": {
+  "conflict": {
+   "runs": 27,
+   "mean_s": 1.01,
+   "median_s": 0.906,
+   "p90_s": 1.138
+  },
+  "hybrid": {
+   "runs": 30,
+   "mean_s": 0.999,
+   "median_s": 0.944,
+   "p90_s": 1.385
+  },
+  "numerical": {
+   "runs": 30,
+   "mean_s": 0.906,
+   "median_s": 0.838,
+   "p90_s": 1.403
+  },
+  "rag": {
+   "runs": 30,
+   "mean_s": 0.669,
+   "median_s": 0.706,
+   "p90_s": 0.842
+  },
+  "sql": {
+   "runs": 30,
+   "mean_s": 0.779,
+   "median_s": 0.699,
+   "p90_s": 1.176
+  },
+  "temporal": {
+   "runs": 30,
+   "mean_s": 1.013,
+   "median_s": 0.964,
+   "p90_s": 1.314
+  }
+ },
+ "human_review_time": "not measured",
+ "manual_baseline": "NOT MEASURED - template provided",
+ "commit": "65bdf95-dirty",
+ "generated_at": "2026-12-27T13:56:30+00:00"
+}

@@ -1,0 +1,84 @@
+{
+ "label": "sqlfix",
+ "split": "validation",
+ "cases": 27,
+ "sampled": null,
+ "benchmark_version": "1.0",
+ "benchmark_sha256": "26b0d4d0be62074c801f9a8bd23923f50563c5a0303cc1ca7ce7aea02fae84ba",
+ "commit": "65bdf95-dirty",
+ "generated_at": "2026-12-27T13:40:00+00:00",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "tokens": 0,
+ "llm_degraded_runs": 0,
+ "complete": true,
+ "cases_scored": 27,
+ "prompt_version": "727e40388879",
+ "model_requests": null,
+ "summary": {
+  "sql": {
+   "n": 27,
+   "passed": 27,
+   "crashed": 0,
+   "metrics": {
+    "answered": {
+     "value": 1.0,
+     "n": 27
+    },
+    "execution_accuracy": {
+     "value": 1.0,
+     "n": 27
+    }
+   },
+   "latency_ms": {
+    "p50": 109,
+    "p95": 154
+   }
+  }
+ },
+ "cases_with_a_failed_model_call": 0,
+ "passed_without_model_failure": 27,
+ "intents_by_category": {
+  "sql": {},
+  "rag": {},
+  "numerical": {},
+  "hybrid": {},
+  "temporal": {},
+  "conflict": {},
+  "abstention": {}
+ },
+ "outcomes": {
+  "sql-lookup-012": true,
+  "sql-lookup-013": true,
+  "sql-lookup-014": true,
+  "sql-lookup-015": true,
+  "sql-lookup-016": true,
+  "sql-lookup-017": true,
+  "sql-superlative-007": true,
+  "sql-superlative-008": true,
+  "sql-superlative-009": true,
+  "sql-superlative-010": true,
+  "sql-topn-004": true,
+  "sql-topn-005": true,
+  "sql-ratio_filter-006": true,
+  "sql-ratio_filter-007": true,
+  "sql-ratio_filter-008": true,
+  "sql-ratio_filter-009": true,
+  "sql-aggregate-006": true,
+  "sql-aggregate-007": true,
+  "sql-group-003": true,
+  "sql-group-004": true,
+  "sql-change-005": true,
+  "sql-change-006": true,
+  "sql-loan_balance-004": true,
+  "sql-loan_balance-005": true,
+  "sql-rating-003": true,
+  "sql-rating-004": true,
+  "sql-watchlist-001": true
+ },
+ "failures": []
+}

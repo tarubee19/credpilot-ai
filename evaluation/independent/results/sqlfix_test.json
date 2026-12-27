@@ -1,0 +1,55 @@
+{
+ "label": "sqlfix",
+ "split": "test",
+ "cases": 51,
+ "sampled": null,
+ "benchmark_version": "1.0",
+ "benchmark_sha256": "fc851dedb32262384f276f26f25bd961d9e271c1feea21fc2694fdd2f58b042b",
+ "commit": "65bdf95-dirty",
+ "generated_at": "2026-12-27T13:40:27+00:00",
+ "providers": {
+  "llm": "mock",
+  "model": "none",
+  "embedding": "hash",
+  "reranker": "lexical"
+ },
+ "tokens": 0,
+ "llm_degraded_runs": 0,
+ "complete": true,
+ "cases_scored": 51,
+ "prompt_version": "727e40388879",
+ "model_requests": null,
+ "summary": {
+  "sql": {
+   "n": 51,
+   "passed": 21,
+   "crashed": 0,
+   "metrics": {
+    "answered": {
+     "value": 0.4118,
+     "n": 51
+    },
+    "execution_accuracy": {
+     "value": 0.4118,
+     "n": 51
+    }
+   },
+   "latency_ms": {
+    "p50": 6,
+    "p95": 110
+   }
+  }
+ },
+ "cases_with_a_failed_model_call": 0,
+ "passed_without_model_failure": 21,
+ "intents_by_category": {
+  "sql": {},
+  "rag": {},
+  "numerical": {},
+  "hybrid": {},
+  "temporal": {},
+  "conflict": {},
+  "abstention": {}
+ },
+ "outcomes": null
+}

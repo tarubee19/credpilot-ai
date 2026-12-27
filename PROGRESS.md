@@ -26,3 +26,9 @@ were worse (3/39 against 8/39). ConvFinQA sample 0.741 turn accuracy, Spider sam
 ## Exact next task
 Check the CI run on GitHub. Then, if wanted, work on routing and document answers using development and
 validation data only, with a new held-out set to judge them.
+
+## 27 December 2026: final experiment phase
+Done locally and uncommitted until committed below: paraphrase SQL benchmark and parser repairs, retrieval ablation, policy metrics,
+timing harness, lint fix, `reports/final_*.md`. The repository's first CI run: frontend, security and image jobs passed, backend failed at
+lint (fixed locally, **not pushed**). Not done: manual-time baseline and manual-review reduction (need a person), Docker on this machine,
+live requests beyond the 775 cap. See [reports/final_cv_metrics.md](reports/final_cv_metrics.md).

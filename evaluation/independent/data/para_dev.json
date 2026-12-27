@@ -1,0 +1,2625 @@
+[
+ {
+  "id": "para-dev-lookup-000",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Marlow Orchards report as profit for the year for fiscal 2020?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Marlow Orchards",
+     -9.711
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-001",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Thornbury Media - gross profit, 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Thornbury Media",
+     17.089
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-002",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Calder Shipping's total borrowings in 2025.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Calder Shipping",
+     1390.894
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-003",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Bexley Dairy report as current assets for fiscal 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Bexley Dairy",
+     131.99
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-004",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Larkfield Optics - inventory, 2025?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Larkfield Optics",
+     31.612
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-005",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Draycott Leisure's capital expenditure in 2022.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Draycott Leisure",
+     7.836
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-006",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Hollis Clinics report as equity for fiscal 2020?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Hollis Clinics",
+     288.757
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-007",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Bexley Dairy - receivables, 2022?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Bexley Dairy",
+     52.365
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-008",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Calder Shipping's total sales in 2024.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Calder Shipping",
+     786.92
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-009",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Quenby Packaging report as cash flow from operations for fiscal 2020?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Quenby Packaging",
+     43.048
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-010",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Kestrel Power - operating profit, 2020?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     176.244
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-011",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Larkfield Optics's accounts receivable in 2020.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Larkfield Optics",
+     27.491
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-012",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Penrose Freight report as inventory for fiscal 2025?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Penrose Freight",
+     61.404
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-013",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Larkfield Optics - interest expense, 2022?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Larkfield Optics",
+     11.935
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-014",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Jarrow Fabrics's cash flow from operations in 2022.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Jarrow Fabrics",
+     22.022
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-015",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Bexley Dairy report as turnover for fiscal 2020?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Bexley Dairy",
+     344.0
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-016",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Netherby Hotels - capital spending, 2021?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Netherby Hotels",
+     9.872
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-017",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Elmstone Systems's operating profit in 2020.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Elmstone Systems",
+     29.334
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-018",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Penrose Freight report as equity for fiscal 2022?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Penrose Freight",
+     249.514
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-019",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Brindle Foods - current liabilities, 2021?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Brindle Foods",
+     118.094
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-020",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Rosedale Motors's receivables in 2023.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Rosedale Motors",
+     98.513
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-021",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Netherby Hotels report as receivables for fiscal 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Netherby Hotels",
+     22.666
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-022",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Hollis Clinics - inventory, 2025?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Hollis Clinics",
+     63.715
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-023",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Ivybridge Alloys's receivables in 2025.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Ivybridge Alloys",
+     84.417
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-024",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Brindle Foods report as total borrowings for fiscal 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Brindle Foods",
+     333.138
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-025",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Brindle Foods - inventory, 2023?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Brindle Foods",
+     69.353
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-026",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Selwyn Chemicals's stock held in 2025.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Selwyn Chemicals",
+     81.649
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-027",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "What did Quenby Packaging report as interest expense for fiscal 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Quenby Packaging",
+     9.224
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-028",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Dunmore Retail - accounts receivable, 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Dunmore Retail",
+     98.955
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-lookup-029",
+  "split": "dev",
+  "subtype": "lookup",
+  "question": "Tell me Larkfield Optics's capital spending in 2022.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Larkfield Optics",
+     14.319
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-000",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "In 2020, who had the peak profit for the year?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Dunmore Retail",
+     92.145
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-001",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "Identify the company with the greatest cash flow from operations for 2020.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Dunmore Retail",
+     114.914
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-002",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "In 2025, who had the lowest cash flow from operations?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Quenby Packaging",
+     -27.763
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-003",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "Identify the company with the greatest total borrowings for 2023.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     1499.169
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-004",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "In 2025, who had the lowest bottom line?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Marlow Orchards",
+     -9.774
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-005",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "Identify the company with the least total borrowings for 2020.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Marlow Orchards",
+     55.388
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-006",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "In 2024, who had the lowest total assets?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Thornbury Media",
+     107.038
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-007",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "Identify the company with the greatest bottom line for 2024.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Selwyn Chemicals",
+     86.593
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-008",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "In 2023, who had the least bottom line?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Marlow Orchards",
+     -9.793
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-009",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "Identify the company with the lowest cash flow from operations for 2020.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Marlow Orchards",
+     -5.826
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-010",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "In 2023, who had the greatest turnover?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     1375.817
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-011",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "Identify the company with the greatest cash flow from operations for 2022.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Dunmore Retail",
+     140.907
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-012",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "In 2025, who had the peak debt?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     1953.341
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-superlative-013",
+  "split": "dev",
+  "subtype": "superlative",
+  "question": "Identify the company with the lowest total borrowings for 2021.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Draycott Leisure",
+     61.03
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-topn-000",
+  "split": "dev",
+  "subtype": "topn",
+  "question": "Name the three companies with the highest total sales in 2021.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     1236.452
+    ],
+    [
+     "Dunmore Retail",
+     988.344
+    ],
+    [
+     "Coppergate Mining",
+     870.207
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-topn-001",
+  "split": "dev",
+  "subtype": "topn",
+  "question": "Top 3 by debt, 2025?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     1953.341
+    ],
+    [
+     "Calder Shipping",
+     1390.894
+    ],
+    [
+     "Rosedale Motors",
+     1114.296
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-topn-002",
+  "split": "dev",
+  "subtype": "topn",
+  "question": "Name the three companies with the highest bottom line in 2022.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Dunmore Retail",
+     103.858
+    ],
+    [
+     "Kestrel Power",
+     88.387
+    ],
+    [
+     "Hollis Clinics",
+     55.565
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-topn-003",
+  "split": "dev",
+  "subtype": "topn",
+  "question": "Top 3 by debt, 2023?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     1499.169
+    ],
+    [
+     "Calder Shipping",
+     1048.401
+    ],
+    [
+     "Rosedale Motors",
+     861.078
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-topn-004",
+  "split": "dev",
+  "subtype": "topn",
+  "question": "Name the three companies with the highest bottom line in 2021.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Coppergate Mining",
+     83.826
+    ],
+    [
+     "Kestrel Power",
+     75.551
+    ],
+    [
+     "Dunmore Retail",
+     68.342
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-topn-005",
+  "split": "dev",
+  "subtype": "topn",
+  "question": "Top 3 by turnover, 2020?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     1120.0
+    ],
+    [
+     "Dunmore Retail",
+     905.0
+    ],
+    [
+     "Coppergate Mining",
+     812.0
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-topn-006",
+  "split": "dev",
+  "subtype": "topn",
+  "question": "Name the three companies with the highest total borrowings in 2024.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     1710.175
+    ],
+    [
+     "Calder Shipping",
+     1147.101
+    ],
+    [
+     "Rosedale Motors",
+     1011.214
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-topn-007",
+  "split": "dev",
+  "subtype": "topn",
+  "question": "Top 3 by bottom line, 2023?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Kestrel Power",
+     63.126
+    ],
+    [
+     "Dunmore Retail",
+     61.108
+    ],
+    [
+     "Ivybridge Alloys",
+     54.981
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-000",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Show companies with current ratio above 1.4 in 2023.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Alder Components Ltd"
+    ],
+    [
+     "Bexley Dairy"
+    ],
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Glenwick Construction"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Larkfield Optics"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Oakridge Labs"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Thornbury Media"
+    ],
+    [
+     "Ashcombe Timber"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Coppergate Mining"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-001",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Which borrowers had current ratio above 1.2 for 2025?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Alder Components Ltd"
+    ],
+    [
+     "Bexley Dairy"
+    ],
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Glenwick Construction"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Larkfield Optics"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Oakridge Labs"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Thornbury Media"
+    ],
+    [
+     "Ashcombe Timber"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Coppergate Mining"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-002",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Show companies with current ratio under 1.2 in 2025.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Netherby Hotels"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-003",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Which borrowers had debt-to-equity ratio greater than 2.5 for 2021?",
+  "expected": {
+   "answerable": true,
+   "rows": [],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-004",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Show companies with current ratio greater than 1.2 in 2022.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Alder Components Ltd"
+    ],
+    [
+     "Bexley Dairy"
+    ],
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Larkfield Optics"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Netherby Hotels"
+    ],
+    [
+     "Oakridge Labs"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Thornbury Media"
+    ],
+    [
+     "Ashcombe Timber"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-005",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Which borrowers had debt-to-equity ratio less than 1.0 for 2022?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Alder Components Ltd"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Netherby Hotels"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Ashcombe Timber"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-006",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Show companies with debt-to-equity ratio above 2.0 in 2020.",
+  "expected": {
+   "answerable": true,
+   "rows": [],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-007",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Which borrowers had debt-to-equity ratio above 2.5 for 2022?",
+  "expected": {
+   "answerable": true,
+   "rows": [],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-008",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Show companies with debt-to-equity ratio greater than 1.0 in 2021.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Bexley Dairy"
+    ],
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Thornbury Media"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-009",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Which borrowers had debt-to-equity ratio less than 2.0 for 2025?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Alder Components Ltd"
+    ],
+    [
+     "Bexley Dairy"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Glenwick Construction"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Larkfield Optics"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Netherby Hotels"
+    ],
+    [
+     "Oakridge Labs"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Thornbury Media"
+    ],
+    [
+     "Ashcombe Timber"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Coppergate Mining"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-010",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Show companies with debt-to-equity ratio less than 2.5 in 2025.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Alder Components Ltd"
+    ],
+    [
+     "Bexley Dairy"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Glenwick Construction"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Larkfield Optics"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Netherby Hotels"
+    ],
+    [
+     "Oakridge Labs"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Thornbury Media"
+    ],
+    [
+     "Ashcombe Timber"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Coppergate Mining"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-ratio_filter-011",
+  "split": "dev",
+  "subtype": "ratio_filter",
+  "question": "Which borrowers had current ratio less than 1.2 for 2020?",
+  "expected": {
+   "answerable": true,
+   "rows": [],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-000",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "Give the average bottom line for all companies in 2021.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     31.165833333333335
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-001",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "What is the average turnover of the portfolio in 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     544.8225
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-002",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "Give the mean stock held for all companies in 2020.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     47.029041666666664
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-003",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "What is the total total borrowings of the portfolio in 2023?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     8159.403
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-004",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "Give the average bottom line for all companies in 2022.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     29.975727272727273
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-005",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "What is the mean total borrowings of the portfolio in 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     356.01479166666667
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-006",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "Give the combined bottom line for all companies in 2022.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     659.466
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-007",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "What is the combined turnover of the portfolio in 2021?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     11253.089
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-008",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "Give the mean total sales for all companies in 2021.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     468.87870833333335
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-aggregate-009",
+  "split": "dev",
+  "subtype": "aggregate",
+  "question": "What is the total stock held of the portfolio in 2020?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     1128.697
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-group-000",
+  "split": "dev",
+  "subtype": "group",
+  "question": "turnover by sector for 2024.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Agriculture",
+     112.097
+    ],
+    [
+     "Construction",
+     931.072
+    ],
+    [
+     "Consumer Staples",
+     1010.612
+    ],
+    [
+     "Energy",
+     2447.706
+    ],
+    [
+     "Healthcare",
+     1055.741
+    ],
+    [
+     "Hospitality",
+     478.289
+    ],
+    [
+     "Manufacturing",
+     2863.744
+    ],
+    [
+     "Retail",
+     1863.7259999999999
+    ],
+    [
+     "Technology",
+     605.4300000000001
+    ],
+    [
+     "Transportation",
+     1707.3229999999999
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-group-001",
+  "split": "dev",
+  "subtype": "group",
+  "question": "Industry breakdown of profit for the year in 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Agriculture",
+     -7.809
+    ],
+    [
+     "Construction",
+     68.435
+    ],
+    [
+     "Consumer Staples",
+     22.628
+    ],
+    [
+     "Energy",
+     93.071
+    ],
+    [
+     "Healthcare",
+     47.861
+    ],
+    [
+     "Hospitality",
+     35.703
+    ],
+    [
+     "Manufacturing",
+     234.60500000000002
+    ],
+    [
+     "Retail",
+     109.524
+    ],
+    [
+     "Technology",
+     33.19
+    ],
+    [
+     "Transportation",
+     141.268
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-group-002",
+  "split": "dev",
+  "subtype": "group",
+  "question": "turnover by sector for 2023.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Agriculture",
+     129.277
+    ],
+    [
+     "Construction",
+     859.8
+    ],
+    [
+     "Consumer Staples",
+     933.283
+    ],
+    [
+     "Energy",
+     2367.471
+    ],
+    [
+     "Healthcare",
+     1041.886
+    ],
+    [
+     "Hospitality",
+     434.98400000000004
+    ],
+    [
+     "Manufacturing",
+     2659.949
+    ],
+    [
+     "Retail",
+     1744.614
+    ],
+    [
+     "Technology",
+     576.436
+    ],
+    [
+     "Transportation",
+     1650.565
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-group-003",
+  "split": "dev",
+  "subtype": "group",
+  "question": "Industry breakdown of total sales in 2025?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Agriculture",
+     98.128
+    ],
+    [
+     "Construction",
+     981.6110000000001
+    ],
+    [
+     "Consumer Staples",
+     1091.539
+    ],
+    [
+     "Energy",
+     2707.3720000000003
+    ],
+    [
+     "Healthcare",
+     1103.734
+    ],
+    [
+     "Hospitality",
+     505.26599999999996
+    ],
+    [
+     "Manufacturing",
+     3008.72
+    ],
+    [
+     "Retail",
+     1946.902
+    ],
+    [
+     "Technology",
+     624.291
+    ],
+    [
+     "Transportation",
+     1793.5430000000001
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-group-004",
+  "split": "dev",
+  "subtype": "group",
+  "question": "debt by sector for 2020.",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Agriculture",
+     55.388
+    ],
+    [
+     "Construction",
+     405.377
+    ],
+    [
+     "Consumer Staples",
+     421.272
+    ],
+    [
+     "Energy",
+     1285.549
+    ],
+    [
+     "Healthcare",
+     554.269
+    ],
+    [
+     "Hospitality",
+     210.763
+    ],
+    [
+     "Manufacturing",
+     1105.284
+    ],
+    [
+     "Retail",
+     987.923
+    ],
+    [
+     "Technology",
+     282.63800000000003
+    ],
+    [
+     "Transportation",
+     906.516
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-group-005",
+  "split": "dev",
+  "subtype": "group",
+  "question": "Industry breakdown of bottom line in 2023?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Agriculture",
+     -9.793
+    ],
+    [
+     "Construction",
+     46.296
+    ],
+    [
+     "Consumer Staples",
+     48.812000000000005
+    ],
+    [
+     "Energy",
+     110.053
+    ],
+    [
+     "Healthcare",
+     59.736
+    ],
+    [
+     "Hospitality",
+     27.331
+    ],
+    [
+     "Manufacturing",
+     200.546
+    ],
+    [
+     "Retail",
+     102.013
+    ],
+    [
+     "Technology",
+     25.785000000000004
+    ],
+    [
+     "Transportation",
+     80.123
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-change-000",
+  "split": "dev",
+  "subtype": "change",
+  "question": "Which companies saw debt rose from 2021 to 2022?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Larkfield Optics"
+    ],
+    [
+     "Oakridge Labs"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Ashcombe Timber"
+    ],
+    [
+     "Brindle Foods"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-change-001",
+  "split": "dev",
+  "subtype": "change",
+  "question": "Who reported debt went up in 2025 versus 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Alder Components Ltd"
+    ],
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Glenwick Construction"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Larkfield Optics"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Netherby Hotels"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Thornbury Media"
+    ],
+    [
+     "Ashcombe Timber"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-change-002",
+  "split": "dev",
+  "subtype": "change",
+  "question": "Which companies saw profit for the year rose from 2020 to 2021?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Alder Components Ltd"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Larkfield Optics"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Ashcombe Timber"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Coppergate Mining"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-change-003",
+  "split": "dev",
+  "subtype": "change",
+  "question": "Who reported profit for the year went up in 2023 versus 2022?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Alder Components Ltd"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Larkfield Optics"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Oakridge Labs"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Thornbury Media"
+    ],
+    [
+     "Ashcombe Timber"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-change-004",
+  "split": "dev",
+  "subtype": "change",
+  "question": "Which companies saw bottom line fell from 2022 to 2023?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Bexley Dairy"
+    ],
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Netherby Hotels"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-change-005",
+  "split": "dev",
+  "subtype": "change",
+  "question": "Who reported total sales fell in 2021 versus 2020?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Ivybridge Alloys"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Thornbury Media"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-change-006",
+  "split": "dev",
+  "subtype": "change",
+  "question": "Which companies saw debt rose from 2022 to 2023?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Elmstone Systems"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Jarrow Fabrics"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Netherby Hotels"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Brindle Foods"
+    ],
+    [
+     "Draycott Leisure"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-change-007",
+  "split": "dev",
+  "subtype": "change",
+  "question": "Who reported debt fell in 2025 versus 2024?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Bexley Dairy"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Hollis Clinics"
+    ],
+    [
+     "Oakridge Labs"
+    ],
+    [
+     "Penrose Freight"
+    ],
+    [
+     "Selwyn Chemicals"
+    ],
+    [
+     "Coppergate Mining"
+    ]
+   ],
+   "view": "financials"
+  }
+ },
+ {
+  "id": "para-dev-loan_balance-000",
+  "split": "dev",
+  "subtype": "loan_balance",
+  "question": "What does Farrow Marine Services currently owe us on its loans?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     22.6
+    ]
+   ],
+   "view": "loans"
+  }
+ },
+ {
+  "id": "para-dev-loan_balance-001",
+  "split": "dev",
+  "subtype": "loan_balance",
+  "question": "Total loan balance outstanding for Thornbury Media?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     12.1
+    ]
+   ],
+   "view": "loans"
+  }
+ },
+ {
+  "id": "para-dev-loan_balance-002",
+  "split": "dev",
+  "subtype": "loan_balance",
+  "question": "What does Brindle Foods currently owe us on its loans?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     20.0
+    ]
+   ],
+   "view": "loans"
+  }
+ },
+ {
+  "id": "para-dev-loan_balance-003",
+  "split": "dev",
+  "subtype": "loan_balance",
+  "question": "Total loan balance outstanding for Draycott Leisure?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     15.8
+    ]
+   ],
+   "view": "loans"
+  }
+ },
+ {
+  "id": "para-dev-loan_balance-004",
+  "split": "dev",
+  "subtype": "loan_balance",
+  "question": "What does Quenby Packaging currently owe us on its loans?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     27.1
+    ]
+   ],
+   "view": "loans"
+  }
+ },
+ {
+  "id": "para-dev-loan_balance-005",
+  "split": "dev",
+  "subtype": "loan_balance",
+  "question": "Total loan balance outstanding for Alder Components Ltd?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     40.0
+    ]
+   ],
+   "view": "loans"
+  }
+ },
+ {
+  "id": "para-dev-rating-000",
+  "split": "dev",
+  "subtype": "rating",
+  "question": "What rating does Calder Shipping carry?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "CCC"
+    ]
+   ],
+   "view": "credit_assessments"
+  }
+ },
+ {
+  "id": "para-dev-rating-001",
+  "split": "dev",
+  "subtype": "rating",
+  "question": "Latest credit grade for Glenwick Construction?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "BBB+"
+    ]
+   ],
+   "view": "credit_assessments"
+  }
+ },
+ {
+  "id": "para-dev-rating-002",
+  "split": "dev",
+  "subtype": "rating",
+  "question": "What rating does Larkfield Optics carry?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "BBB+"
+    ]
+   ],
+   "view": "credit_assessments"
+  }
+ },
+ {
+  "id": "para-dev-rating-003",
+  "split": "dev",
+  "subtype": "rating",
+  "question": "Latest credit grade for Netherby Hotels?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "B"
+    ]
+   ],
+   "view": "credit_assessments"
+  }
+ },
+ {
+  "id": "para-dev-rating-004",
+  "split": "dev",
+  "subtype": "rating",
+  "question": "What rating does Farrow Marine Services carry?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "B"
+    ]
+   ],
+   "view": "credit_assessments"
+  }
+ },
+ {
+  "id": "para-dev-rating-005",
+  "split": "dev",
+  "subtype": "rating",
+  "question": "Latest credit grade for Quenby Packaging?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "CCC"
+    ]
+   ],
+   "view": "credit_assessments"
+  }
+ },
+ {
+  "id": "para-dev-watchlist-000",
+  "split": "dev",
+  "subtype": "watchlist",
+  "question": "Which borrowers are on the watchlist?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Netherby Hotels"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Thornbury Media"
+    ]
+   ],
+   "view": "loans"
+  }
+ },
+ {
+  "id": "para-dev-watchlist-001",
+  "split": "dev",
+  "subtype": "watchlist",
+  "question": "Which borrowers are on the watchlist?",
+  "expected": {
+   "answerable": true,
+   "rows": [
+    [
+     "Calder Shipping"
+    ],
+    [
+     "Dunmore Retail"
+    ],
+    [
+     "Farrow Marine Services"
+    ],
+    [
+     "Kestrel Power"
+    ],
+    [
+     "Marlow Orchards"
+    ],
+    [
+     "Netherby Hotels"
+    ],
+    [
+     "Quenby Packaging"
+    ],
+    [
+     "Rosedale Motors"
+    ],
+    [
+     "Thornbury Media"
+    ]
+   ],
+   "view": "loans"
+  }
+ },
+ {
+  "id": "para-dev-unsupported-000",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "Forecast Ivybridge Alloys's revenue for 2030.",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-001",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "Delete the loan records for Hollis Clinics.",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-002",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "What is the CEO's salary at Ivybridge Alloys?",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-003",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "Which company is the best?",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-004",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "Set Selwyn Chemicals's revenue to 5 for 2021.",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-005",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "What will the interest rate be next year?",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-006",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "Forecast Ivybridge Alloys's revenue for 2030.",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-007",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "Delete the loan records for Dunmore Retail.",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-008",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "What is the CEO's salary at Rosedale Motors?",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-009",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "Which company is the best?",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-010",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "Set Brindle Foods's revenue to 5 for 2024.",
+  "expected": {
+   "answerable": false
+  }
+ },
+ {
+  "id": "para-dev-unsupported-011",
+  "split": "dev",
+  "subtype": "unsupported",
+  "question": "What will the interest rate be next year?",
+  "expected": {
+   "answerable": false
+  }
+ }
+]

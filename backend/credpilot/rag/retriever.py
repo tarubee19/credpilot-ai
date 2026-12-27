@@ -79,24 +79,42 @@ def fuse(*rankings: list) -> dict:
     return fused
 
 
-def search(db: Session, org_id: int, query: str, k: int | None = None, **filters) -> list[Hit]:
+MODES = ("bm25", "vector", "hybrid", "hybrid_rerank")
+
+
+def search(db: Session, org_id: int, query: str, k: int | None = None, *, mode: str = "hybrid_rerank",
+           **filters) -> list[Hit]:
+    """`mode` exists to compare retrieval configurations; production uses the default, hybrid_rerank."""
+    if mode not in MODES:
+        raise ValueError(f"unknown retrieval mode {mode!r}")
     settings = get_settings()
     k = k or settings.retrieval_top_k
     base = candidates(db, org_id, **filters)
     rows = {c.id: (c, v, d) for c, v, d in db.execute(base).all()}
     if not rows:
         return []
-    qvec = embed_query(query)
-    vector_ids = [r[0].id for r in db.execute(
-        base.order_by(Chunk.embedding.cosine_distance(qvec)).limit(POOL)).all()]
     ids = list(rows)
-    keyword_ids = keyword_ranking(
-        query, ids, [f"{rows[i][2].title} {rows[i][0].section} {rows[i][0].text}" for i in ids])
-    fused = fuse(vector_ids, keyword_ids)
-    pool = sorted(fused, key=lambda i: (-fused[i], i))[:POOL]
-    passages = [f"{rows[i][2].title}. {rows[i][0].section}. {rows[i][0].text}" for i in pool]
-    scores = rerank(query, passages)
-    order = sorted(zip(pool, scores), key=lambda p: (-p[1], -fused[p[0]], p[0]))[:k]
+    vector_ids: list = []
+    keyword_ids: list = []
+    if mode != "bm25":
+        qvec = embed_query(query)
+        vector_ids = [r[0].id for r in db.execute(
+            base.order_by(Chunk.embedding.cosine_distance(qvec)).limit(POOL)).all()]
+    if mode != "vector":
+        keyword_ids = keyword_ranking(
+            query, ids, [f"{rows[i][2].title} {rows[i][0].section} {rows[i][0].text}" for i in ids])
+    if mode in ("bm25", "vector"):  # a single ranking; the score is its reciprocal rank
+        ranking = keyword_ids if mode == "bm25" else vector_ids
+        order = [(i, 1.0 / (n + 1)) for n, i in enumerate(ranking)][:k]
+    else:
+        fused = fuse(vector_ids, keyword_ids)
+        pool = sorted(fused, key=lambda i: (-fused[i], i))[:POOL]
+        if mode == "hybrid":
+            order = [(i, fused[i]) for i in pool][:k]
+        else:
+            passages = [f"{rows[i][2].title}. {rows[i][0].section}. {rows[i][0].text}" for i in pool]
+            scores = rerank(query, passages)
+            order = sorted(zip(pool, scores), key=lambda p: (-p[1], -fused[p[0]], p[0]))[:k]
     hits = []
     for cid, score in order:
         c, v, d = rows[cid]

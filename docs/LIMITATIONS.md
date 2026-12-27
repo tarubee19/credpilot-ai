@@ -31,8 +31,9 @@ money, forecast or give investment advice.
 
 | Item | State |
 |---|---|
-| Container images, Docker Compose, HTTPS overlay | written, **never executed** |
-| GitHub Actions workflow | pushed; **result not checked** |
+| Container images, Docker Compose | built and started healthy once in remote CI; **never run locally** |
+| HTTPS overlay, backup and restore scripts | written, **never executed** |
+| GitHub Actions workflow | one run: frontend, security and image jobs passed; **backend job failed at lint** (fixed locally, not pushed) |
 | Anthropic and OpenAI providers | written, never run against the real service |
 | Cloud or production deployment | none |
 | Security audit | none |

@@ -2,8 +2,9 @@
 
 > Step-by-step commands: [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md). This file adds hosting notes.
 
-**Not deployed. The containers have never been built or run** (Docker is not installed on the build machine).
-The compose files parse, every `COPY` source exists and the shell scripts pass a syntax check. That is all.
+**Not deployed.** The compose stack was built and reached healthy once on GitHub's Linux runner (CI job `images`, run of
+19 December 2026, `/health/ready` answered). It has never been built or run on the development machine (Docker is not
+installed there), and the TLS overlay, backup and restore scripts have not been executed.
 Expect to fix something on first build.
 
 ## 1. Install Docker (your step; not done for you)

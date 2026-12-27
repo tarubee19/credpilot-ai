@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 NODE = next((ROOT / ".tools").glob("node-*"), None)
 TESTS = {"units": ["tests/test_units.py", "tests/test_public_adapters.py", "tests/test_pacing.py",
-                   "tests/test_ops.py"],
+                   "tests/test_ops.py", "tests/test_sql_paraphrase.py"],
          "workflow": ["tests/test_workflow.py", "tests/test_benchmark.py"],
          "api": ["tests/test_llm.py", "tests/test_api.py"],
          "accounts": ["tests/test_accounts.py"],

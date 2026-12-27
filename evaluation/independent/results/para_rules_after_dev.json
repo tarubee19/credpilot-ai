@@ -1,0 +1,83 @@
+{
+ "label": "rules_after",
+ "split": "dev",
+ "benchmark_version": "1.1",
+ "benchmark_sha256": "33c37ff3066cb8e563fdd71ae73c1548f6ddcfad73941deb8ef1686f89f183ab",
+ "commit": "65bdf95-dirty",
+ "generated_at": "2026-12-27T13:38:46+00:00",
+ "provider": "mock (rule-based)",
+ "cases": 114,
+ "passed": 114,
+ "accuracy": 1.0,
+ "accuracy_ci95": [
+  0.9674,
+  1.0
+ ],
+ "answerable": {
+  "n": 102,
+  "passed": 102,
+  "ci95": [
+   0.9637,
+   1.0
+  ]
+ },
+ "unsupported_correctly_declined": {
+  "n": 12,
+  "passed": 12
+ },
+ "sql_validity": 1.0,
+ "table_linking_accuracy_answerable": 1.0,
+ "by_subtype": {
+  "aggregate": {
+   "passed": 10,
+   "n": 10
+  },
+  "change": {
+   "passed": 8,
+   "n": 8
+  },
+  "group": {
+   "passed": 6,
+   "n": 6
+  },
+  "loan_balance": {
+   "passed": 6,
+   "n": 6
+  },
+  "lookup": {
+   "passed": 30,
+   "n": 30
+  },
+  "rating": {
+   "passed": 6,
+   "n": 6
+  },
+  "ratio_filter": {
+   "passed": 12,
+   "n": 12
+  },
+  "superlative": {
+   "passed": 14,
+   "n": 14
+  },
+  "topn": {
+   "passed": 8,
+   "n": 8
+  },
+  "unsupported": {
+   "passed": 12,
+   "n": 12
+  },
+  "watchlist": {
+   "passed": 2,
+   "n": 2
+  }
+ },
+ "failure_kinds": {
+  "refused": 0,
+  "wrong_result": 0,
+  "error": 0,
+  "answered_unsupported": 0
+ },
+ "failures": []
+}

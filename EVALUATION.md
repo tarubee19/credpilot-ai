@@ -282,3 +282,18 @@ a new held-out set.
 
 To run again: [evaluation/README.md](evaluation/README.md). All runners share the request cap in
 `evaluation/cache/requests.json`, and saved responses are replayed rather than sent again.
+
+## Final experiment phase (27 December 2026, rule mode, no new model requests)
+
+Full reports: [reports/final_cv_metrics.md](reports/final_cv_metrics.md) and the other `reports/final_*.md`.
+
+- **Text-to-SQL generalisation.** New paraphrase benchmark (v1.1, 114 dev + 114 frozen held-out questions). The rule parser was repaired
+  against the dev half (45 failures, 0 after); the frozen half moved only from 57 to 58 of 114, and the v1.0 test split from 17 to 21 of 51.
+  Repairs do not transfer to new vocabulary. Dev and validation (v1.0) did not regress (51/51, 27/27).
+- **Retrieval ablation** (`evaluation/rag_ablation.py`): on FinQA (883) BM25 alone has Recall@5 0.834, hybrid 0.824, hybrid+rerank 0.820, vector
+  0.797. On held-out document questions (39) hybrid+rerank 0.744, BM25 0.718, hybrid 0.615, vector 0.615; reranking over plain hybrid is
+  significant (+20.8%, CI +4% to +47%), over BM25 it is not.
+- **Policy metrics** (`evaluation/independent/policy_metrics.py`): held-out, 0 wrong statuses among 43 findings produced, 86 of 129 not produced.
+  Conflicts: 0 false positives, recall 11/20. Temporal: 22/22.
+- **Timing** (`evaluation/timing.py`): automated median 0.82 s, p90 1.25 s. No manual baseline; time saved is not measured.
+- **CI:** the first GitHub run's backend job failed at lint (import ordering, hidden locally by a PyPI package named `build`); fixed locally.

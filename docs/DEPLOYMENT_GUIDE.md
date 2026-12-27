@@ -3,7 +3,8 @@
 **Status: not deployed.** Commands are checked against the repository's files. Labels:
 
 - **Verified:** run on the Windows development machine.
-- **UNVERIFIED:** written and read through, never executed.
+- **UNVERIFIED:** written and read through, never executed. (Exception: the base Docker Compose stack was built and
+  started healthy once in GitHub CI; it has not been run on the development machine.)
 
 ## Prerequisites
 
@@ -63,7 +64,7 @@ and explicit `CREDPILOT_CORS_ORIGINS`. Keep keys in the host's secret store, nev
 For a live model, set `CREDPILOT_LLM_PROVIDER` and the matching key. On Gemini's free tier, submitted content
 may be used to improve Google's products: use synthetic or public data only.
 
-## Docker (UNVERIFIED)
+## Docker (built and started in remote CI; not run locally)
 
 ```bash
 cp .env.example .env      # set POSTGRES_PASSWORD (URL-safe), CREDPILOT_JWT_SECRET, CREDPILOT_DEMO_PASSWORD

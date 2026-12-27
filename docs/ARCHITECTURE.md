@@ -230,4 +230,4 @@ metrics, tracing, alerting, error reporting.
 - Without a model, unfamiliar wording often fails. With Gemini, document answers and numerical cases scored
   **lower** than rules on the held-out split ([evaluation](../README.md#evaluation)).
 - Document answers are extracted sentences, not composed prose.
-- Containers have never run, the CI result has not been checked, and nothing is deployed.
+- The compose stack came up healthy once in remote CI, the CI backend job has not yet passed, and nothing is deployed.

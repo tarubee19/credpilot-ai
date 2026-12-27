@@ -1,0 +1,13 @@
+{
+ "version": "1.1",
+ "seed": 5521,
+ "world_seed": 90210,
+ "sha256": {
+  "dev": "33c37ff3066cb8e563fdd71ae73c1548f6ddcfad73941deb8ef1686f89f183ab",
+  "test": "fa4d7bbc52b6d5bbcae3d4be1fe8d0657a6e161020bafccb7f06dd561d8142ae"
+ },
+ "cases": {
+  "dev": 114,
+  "test": 114
+ }
+}

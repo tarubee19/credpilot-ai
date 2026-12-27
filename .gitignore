@@ -22,3 +22,6 @@ node_modules/
 frontend/dist/
 evaluation/cache/
 build/
+
+# held-out benchmark answer keys (kept on this machine only)
+/evaluation/private/

@@ -3,8 +3,8 @@
 ## Honest assessment
 
 The application is **feature-complete for a local demonstration** and tested in rule-based mode. It is **not
-production-ready**: with a real model it passed 122 of 193 held-out cases, the containers have never run, the
-first CI result has not been checked, nothing is deployed, no person has reviewed the benchmark, and there has been no security audit.
+production-ready**: with a real model it passed 122 of 193 held-out cases, the CI backend job has not yet
+passed, nothing is deployed, no person has reviewed the benchmark, and there has been no security audit.
 
 ## Status by area
 
@@ -18,9 +18,9 @@ mixed PDFs; table-figure extraction; Gemini provider (live calls checked in the 
 paths tested against mocks and a local fake endpoint); React interface; secret scan; mypy and Ruff clean.
 
 ### Implemented but not executed
-Docker images, both compose files, nginx configuration as a container, TLS overlay, backup and restore
-scripts, `import-sec` in this session, Anthropic and OpenAI providers. The GitHub Actions workflow was pushed
-but its result has not been checked.
+TLS overlay, backup and restore scripts, `import-sec` in this session, Anthropic and OpenAI providers. The base compose
+stack was built and started healthy in GitHub CI (not locally); the CI backend job failed at lint (fixed locally, not
+pushed) so mypy, the tests and the benchmark have not run on Linux.
 
 ### Partially implemented
 | Area | What is missing |
@@ -33,8 +33,8 @@ but its result has not been checked.
 ### Blocked
 | Item | Blocker |
 |---|---|
-| Container build and tests | Docker is not installed (system install needs your approval) |
-| CI result | Not readable from this machine; check the Actions tab |
+| Container run on this machine | Docker is not installed (system install needs your approval) |
+| CI backend job | Failed at lint on the first run; fix is local, a push is needed to re-run |
 | Deployment | No host, domain or approval |
 
 ### Not implemented

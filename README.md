@@ -201,7 +201,8 @@ npm run dev                          # http://localhost:5173
 
 Sign in as `analyst@demo.local` (or `admin@demo.local`, `viewer@demo.local`). The password is in
 `var/demo_password.txt`, or set `CREDPILOT_DEMO_PASSWORD` before seeding. Development has been on Windows; CI
-is configured for Linux but has not run.
+runs on Linux: the first run passed the frontend, security and Docker image jobs; its backend job failed at lint
+(fixed locally, not yet pushed), so the backend tests have not run there.
 
 ### Configuration
 
@@ -231,7 +232,8 @@ python evaluation/e2e/run.py         # end-to-end scenarios
 python scripts/ci_local.py           # all local checks
 ```
 
-Docker and HTTPS files are provided but **have never been executed**:
+Docker Compose built and started healthy once on GitHub's Linux runner (CI job `images`); it has **not** been run on the
+development machine, and the HTTPS overlay and backup scripts have never been executed:
 [Deployment guide](docs/DEPLOYMENT_GUIDE.md).
 
 ## Example questions
@@ -278,7 +280,7 @@ Start at the [documentation index](docs/README.md): [Architecture](docs/ARCHITEC
 ## Scope and limitations
 
 Built to study how to make model-assisted financial analysis checkable, on synthetic and public data. Unfamiliar
-wording is its weakest point, document answers are extracted sentences, containers and CI have not been run,
+wording is its weakest point, document answers are extracted sentences, the CI backend job has not yet passed,
 nothing is deployed, and there has been no security audit. Full list: [Limitations](docs/LIMITATIONS.md).
 
 **Licence:** none chosen yet, so no reuse rights are granted. Third-party datasets keep their own licences

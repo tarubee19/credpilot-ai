@@ -40,8 +40,8 @@ reproduced, secret scan clean.
 
 ### 3. Configured but not executed
 
-Docker images, both compose files, nginx in a container, Caddy TLS overlay, `scripts/backup.sh` and
-`restore.sh`, the GitHub Actions workflow (pushed; result not checked).
+The Caddy TLS overlay, `scripts/backup.sh` and `restore.sh`. Docker images and the base compose stack were built and started
+healthy once in GitHub CI (not locally). The workflow's backend job failed at lint and has not been re-run.
 
 ### 4. Planned or incomplete
 

@@ -22,6 +22,10 @@ TERMS: dict[str, str] = {
     "total liabilities": "total_liabilities", "total equity": "total_equity",
     "shareholders equity": "total_equity", "revenue": "revenue", "sales": "revenue",
     "turnover": "revenue", "debt": "total_debt", "equity": "total_equity",
+    # Wording found missing on the paraphrase development set (see evaluation/independent/paraphrase.py).
+    "total sales": "revenue", "total borrowings": "total_debt", "bottom line": "net_income",
+    "profit for the year": "net_income", "cash flow from operations": "operating_cash_flow",
+    "capital spending": "capital_expenditure", "stock held": "inventory", "finance cost": "interest_expense",
 }
 
 NOTES = """Money columns are in millions of the row's currency. `financials` holds one current row per

@@ -28,3 +28,8 @@ Grouped from the Git history. No release has been tagged; the package version is
 
 ### Documentation
 - Technical documentation package, diagrams and this changelog.
+
+### Held-out paraphrase answer key kept private
+- The held-out paraphrase questions, expected answers and wording (`para_test.json`, the `test` wording) moved to the git-ignored
+  `evaluation/private/` and were removed from the unpushed history. `paraphrase.py` loads them only when the folder exists; the
+  public repository keeps the dev half, the manifest (sizes and SHA-256 of both halves) and aggregate held-out results.

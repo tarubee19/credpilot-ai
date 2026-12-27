@@ -287,7 +287,7 @@ To run again: [evaluation/README.md](evaluation/README.md). All runners share th
 
 Full reports: [reports/final_cv_metrics.md](reports/final_cv_metrics.md) and the other `reports/final_*.md`.
 
-- **Text-to-SQL generalisation.** New paraphrase benchmark (v1.1, 114 dev + 114 frozen held-out questions). The rule parser was repaired
+- **Text-to-SQL generalisation.** New paraphrase benchmark (v1.1, 114 dev + 114 frozen held-out questions; the held-out questions and answer key are kept private, only their hash and aggregate results are published). The rule parser was repaired
   against the dev half (45 failures, 0 after); the frozen half moved only from 57 to 58 of 114, and the v1.0 test split from 17 to 21 of 51.
   Repairs do not transfer to new vocabulary. Dev and validation (v1.0) did not regress (51/51, 27/27).
 - **Retrieval ablation** (`evaluation/rag_ablation.py`): on FinQA (883) BM25 alone has Recall@5 0.834, hybrid 0.824, hybrid+rerank 0.820, vector

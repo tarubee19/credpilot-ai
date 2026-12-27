@@ -26,7 +26,11 @@ No failure came from the validator, the executor or the database role.
 ## Paraphrase benchmark (new, version 1.1)
 `evaluation/independent/paraphrase.py`: same fictional world and the independent ground truth (`truth.py`), new wording,
 114 questions per half (102 answerable over 10 question types, 12 that must be declined). The held-out half was written first,
-frozen with a hash (`data/para_manifest.json`) and its per-case results are never written.
+frozen with a hash (`data/para_manifest.json`) and its per-case results are never written. **The held-out questions, expected
+answers and wording are not published**: they are kept in the git-ignored `evaluation/private/` on the author's machine, so no one
+can tune against them. The public repository has the generator for the dev half, the question counts per type, the manifest
+(sizes and SHA-256 of both halves) and the aggregate held-out results. The held-out half cannot be re-run from a fresh clone; a
+reviewer who needs it should ask the author for the private folder and check it against the manifest hash.
 
 | Rule-based parser | Before repair | After repair |
 |---|---|---|
@@ -63,9 +67,9 @@ model. Spider's official exact-match score was not computed.
 
 ## Reproduce
 ```bash
-python evaluation/independent/paraphrase.py build
+python evaluation/independent/paraphrase.py build              # dev half; the held-out half only if evaluation/private/ exists
 python evaluation/independent/paraphrase.py run --split dev  --label rules_after
-python evaluation/independent/paraphrase.py run --split test --label rules_after   # held-out; totals only
+python evaluation/independent/paraphrase.py run --split test --label rules_after   # held-out; totals only; needs the private folder
 python evaluation/independent/run.py --split test --label sqlfix --category sql
 pytest tests/test_sql_paraphrase.py
 ```

@@ -104,3 +104,17 @@ def test_rating_for_a_company_whose_name_contains_an_industry_word():
 def test_rating_for_an_industry_filters_through_the_companies_table():
     out = generate("What ratings do Retail companies have?", COMPANIES, INDUSTRIES)
     assert "select company_name from analytics.companies where industry = 'Retail'" in out
+
+
+def test_public_paraphrase_module_carries_no_held_out_wording():
+    """The held-out wording is private; without evaluation/private/ only the dev split can be built."""
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evaluation" / "independent"))
+    import paraphrase
+
+    assert set(paraphrase.TEMPLATES) <= {"dev", "test"}
+    source = Path(paraphrase.__file__).read_text(encoding="utf-8")
+    assert "def _load_private_wording" in source
+    assert paraphrase.make_cases("dev") and len(paraphrase.make_cases("dev")) == 114

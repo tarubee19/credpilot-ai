@@ -30,7 +30,7 @@ The production configuration's 0.820 reproduces the previously published figure.
 BM25 alone** (slightly worse, not significantly); it is better than vector only.
 
 ### FinQA with real local models
-NOT COMPLETED in this phase (the run did not finish).
+NOT COMPLETED. The run (fastembed bge-small embeddings and MiniLM cross-encoder on all 883 questions, CPU only) was stopped after about two hours with no result file. No number is reported for it. To run it (expect well over an hour): `CREDPILOT_EMBEDDING_PROVIDER=fastembed CREDPILOT_RERANKER=fastembed python evaluation/rag_ablation.py finqa`; `--limit 200` gives a seeded sample.
 
 ## Independent benchmark, document questions (default models)
 **Held-out (39):**

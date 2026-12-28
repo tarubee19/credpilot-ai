@@ -3,49 +3,53 @@
  "tasks": 59,
  "repeats": 3,
  "runs": 177,
- "mean_s": 0.894,
- "median_s": 0.824,
- "p90_s": 1.254,
+ "mean_s": 0.076,
+ "median_s": 0.071,
+ "p90_s": 0.102,
+ "p95_s": 0.109,
+ "max_s": 0.159,
+ "non_answered_runs": 0,
+ "peak_process_rss_mb": 209.3,
  "by_category": {
   "conflict": {
    "runs": 27,
-   "mean_s": 1.01,
-   "median_s": 0.906,
-   "p90_s": 1.138
+   "mean_s": 0.1,
+   "median_s": 0.101,
+   "p90_s": 0.11
   },
   "hybrid": {
    "runs": 30,
-   "mean_s": 0.999,
-   "median_s": 0.944,
-   "p90_s": 1.385
+   "mean_s": 0.094,
+   "median_s": 0.092,
+   "p90_s": 0.11
   },
   "numerical": {
    "runs": 30,
-   "mean_s": 0.906,
-   "median_s": 0.838,
-   "p90_s": 1.403
+   "mean_s": 0.068,
+   "median_s": 0.067,
+   "p90_s": 0.076
   },
   "rag": {
    "runs": 30,
-   "mean_s": 0.669,
-   "median_s": 0.706,
-   "p90_s": 0.842
+   "mean_s": 0.054,
+   "median_s": 0.052,
+   "p90_s": 0.061
   },
   "sql": {
    "runs": 30,
-   "mean_s": 0.779,
-   "median_s": 0.699,
-   "p90_s": 1.176
+   "mean_s": 0.063,
+   "median_s": 0.061,
+   "p90_s": 0.071
   },
   "temporal": {
    "runs": 30,
-   "mean_s": 1.013,
-   "median_s": 0.964,
-   "p90_s": 1.314
+   "mean_s": 0.08,
+   "median_s": 0.078,
+   "p90_s": 0.092
   }
  },
  "human_review_time": "not measured",
  "manual_baseline": "NOT MEASURED - template provided",
- "commit": "65bdf95-dirty",
- "generated_at": "2026-12-27T13:56:30+00:00"
+ "commit": "67f30bd-dirty",
+ "generated_at": "2026-12-28T04:06:48+00:00"
 }

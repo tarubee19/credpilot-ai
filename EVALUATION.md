@@ -295,5 +295,13 @@ Full reports: [reports/final_cv_metrics.md](reports/final_cv_metrics.md) and the
   significant (+20.8%, CI +4% to +47%), over BM25 it is not.
 - **Policy metrics** (`evaluation/independent/policy_metrics.py`): held-out, 0 wrong statuses among 43 findings produced, 86 of 129 not produced.
   Conflicts: 0 false positives, recall 11/20. Temporal: 22/22.
-- **Timing** (`evaluation/timing.py`): automated median 0.82 s, p90 1.25 s. No manual baseline; time saved is not measured.
+- **Timing** (`evaluation/timing.py`): automated median 0.07 s, p90 0.10 s (a first run on a busy machine gave 0.82 s; see reports/final_workflow_timing.md). No manual baseline; time saved is not measured.
 - **CI:** the first GitHub run's backend job failed at lint (import ordering, hidden locally by a PyPI package named `build`); fixed locally.
+
+### Second verification pass (28 December 2026)
+Every headline figure was re-checked against its raw file; the rule-mode benchmarks were re-run (SQL v1.0 51/51, 27/27, 21/51; paraphrase dev 114/114;
+**paraphrase held-out 58/114, using the private copy**), the OCR set and the timing run were repeated, and the full local CI passed (193 tests, 15/15 scenarios).
+New reports: `reports/final_repository_audit.md`, `final_application_audit.md`, `final_document_ingestion.md`, `final_performance_benchmark.md`,
+`final_regression_results.md`; `final_sql_benchmark.md` gained separate execution, table-linking and result-correctness measures and an error table.
+Timing median is now 0.07 s (the earlier 0.82 s run was on a busy machine, probably). No live model request was sent. The held-out paraphrase answer key is
+private (`evaluation/private/`, git-ignored). Manual-baseline protocol: `evaluation/results/MANUAL_BASELINE_PROTOCOL.md`.

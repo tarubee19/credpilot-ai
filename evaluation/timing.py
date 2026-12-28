@@ -1,7 +1,7 @@
 """Wall-clock time of complete CredPilot analyses (rule mode, local machine), per task, repeated.
 
 This measures the AUTOMATED side only. A manual baseline needs a person doing the same tasks with a clock;
-`evaluation/results/manual_baseline_template.csv` is the sheet to fill in. Until it is filled, no percentage of
+`evaluation/results/manual_baseline_template.csv` (see MANUAL_BASELINE_PROTOCOL.md) is the sheet to fill in. Until it is filled, no percentage of
 time saved can be computed, and none is reported.
 
     python evaluation/timing.py --repeats 5
@@ -42,6 +42,19 @@ def main():
     for category in ("hybrid", "numerical", "temporal", "conflict", "rag", "sql"):
         chosen += [c for c in cases if c["category"] == category][:args.per_category]
     service.run(ctx["org_id"], ctx["user_id"], chosen[0]["question"], today=date(2026, 12, 19))  # warm-up, discarded
+    import threading
+
+    import psutil
+
+    peak = {"rss_mb": 0.0, "stop": False}
+    proc = psutil.Process()
+
+    def sample():
+        while not peak["stop"]:
+            peak["rss_mb"] = max(peak["rss_mb"], proc.memory_info().rss / 2**20)
+            time.sleep(0.05)
+
+    threading.Thread(target=sample, daemon=True).start()
     rows = []
     for case in chosen:
         for repeat in range(args.repeats):
@@ -49,18 +62,12 @@ def main():
             r = service.run(ctx["org_id"], ctx["user_id"], case["question"], today=date(2026, 12, 19))
             rows.append({"task_id": case["id"], "category": case["category"], "repeat": repeat,
                          "seconds": round(time.perf_counter() - start, 4), "status": r["status"]})
+    peak["stop"] = True
     OUT.mkdir(exist_ok=True)
     with (OUT / "workflow_timing_raw.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    with (OUT / "manual_baseline_template.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["task_id", "question", "minutes_find_documents", "minutes_get_figures",
-                         "minutes_calculate", "minutes_compare_policy", "minutes_check_citations",
-                         "minutes_write_up", "person", "date"])
-        for case in chosen:
-            writer.writerow([case["id"], case["question"], "", "", "", "", "", "", "", ""])
     summary = {}
     for category in sorted({r["category"] for r in rows}):
         v = [r["seconds"] for r in rows if r["category"] == category]
@@ -70,7 +77,9 @@ def main():
     result = {"what": "automated wall-clock time per analysis, rule mode, one local machine, single user",
               "tasks": len(chosen), "repeats": args.repeats, "runs": len(rows),
               "mean_s": round(statistics.mean(allv), 3), "median_s": round(statistics.median(allv), 3),
-              "p90_s": round(pct(allv, 0.9), 3), "by_category": summary,
+              "p90_s": round(pct(allv, 0.9), 3), "p95_s": round(pct(allv, 0.95), 3),
+              "max_s": round(max(allv), 3), "non_answered_runs": sum(r["status"] not in ("answered", "abstained") for r in rows),
+              "peak_process_rss_mb": round(peak["rss_mb"], 1), "by_category": summary,
               "human_review_time": "not measured", "manual_baseline": "NOT MEASURED - template provided",
               "commit": subprocess.run(["git", "describe", "--always", "--dirty"], cwd=ROOT, capture_output=True,
                                        text=True).stdout.strip(),

@@ -32,3 +32,8 @@ Done locally and uncommitted until committed below: paraphrase SQL benchmark and
 timing harness, lint fix, `reports/final_*.md`. The repository's first CI run: frontend, security and image jobs passed, backend failed at
 lint (fixed locally, **not pushed**). Not done: manual-time baseline and manual-review reduction (need a person), Docker on this machine,
 live requests beyond the 775 cap. See [reports/final_cv_metrics.md](reports/final_cv_metrics.md).
+
+## 28 December 2026: second verification pass
+Re-verified results, re-ran rule-mode benchmarks, OCR and timing, completed the missing reports and the manual-baseline protocol, full local CI green.
+Still **not pushed** (6 local commits plus this phase). Open: manual timing and review baselines (people), human review of the answer-verification
+queue, Docker on this machine, real-scan OCR, a new held-out SQL set. See [reports/final_cv_metrics.md](reports/final_cv_metrics.md).

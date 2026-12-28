@@ -1,0 +1,1 @@
+case_id,case_source,participant_id,review_mode(manual_baseline|system_assisted),minutes_to_decide,minutes_verifying_evidence,decision(approve|reject|escalate),decision_matches_expected,corrections_made,wrongly_escalated,wrongly_auto_resolved,notes

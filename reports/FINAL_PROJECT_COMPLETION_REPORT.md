@@ -18,7 +18,7 @@ Things that need people or other infrastructure: manual baselines, human review,
 | Retrieval ablation, FinQA 883 and independent 39/22/39 | hybrid+rerank beats un-reranked hybrid, not BM25 | `final_rag_benchmark.md` |
 | Citation definitions and results | held-out precision 38% (rules), 43% (Gemini, n=7) | `final_citation_evaluation.md` |
 | Policy confusion matrices, conflict precision/recall | 0 wrong statuses of 43 produced; 86 of 129 not produced | `final_policy_accuracy.md`, `final_temporal_conflict_evaluation.md` |
-| Workflow timing, 177 runs | median 0.82 s, p90 1.25 s | `final_workflow_timing.md` |
+| Workflow timing, 177 runs | median 0.07 s, p90 0.10 s (re-run; first run 0.82 s, see timing report) | `final_workflow_timing.md` |
 | First GitHub CI run read through the public API | frontend, security, images passed; backend failed at lint | `final_security_and_deployment.md` |
 | Full local CI | all green (section 5) | this file |
 

@@ -33,3 +33,10 @@ Grouped from the Git history. No release has been tagged; the package version is
 - The held-out paraphrase questions, expected answers and wording (`para_test.json`, the `test` wording) moved to the git-ignored
   `evaluation/private/` and were removed from the unpushed history. `paraphrase.py` loads them only when the folder exists; the
   public repository keeps the dev half, the manifest (sizes and SHA-256 of both halves) and aggregate held-out results.
+
+### Second verification pass
+- Re-ran rule-mode SQL and paraphrase benchmarks (the held-out half from the private copy), OCR and timing; added `reports/final_repository_audit.md`,
+  `final_application_audit.md`, `final_document_ingestion.md`, `final_performance_benchmark.md`, `final_regression_results.md`.
+- `evaluation/timing.py` now records p95, maximum and peak memory and no longer rewrites the manual-baseline template; the template gained
+  the fields of a full protocol (`evaluation/results/MANUAL_BASELINE_PROTOCOL.md`, `manual_review_template.csv`).
+- CV bullet 1 corrected from "multi-agent" to a LangGraph-orchestrated workflow (`reports/final_cv_metrics.md`).

@@ -13,7 +13,7 @@
    "figures_wrong": [],
    "min_ocr_confidence": null,
    "warnings": [],
-   "seconds": 0.01
+   "seconds": 0.0
   },
   {
    "document": "scanned_prose",
@@ -29,7 +29,7 @@
    "warnings": [
     "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
    ],
-   "seconds": 9.68
+   "seconds": 2.69
   },
   {
    "document": "low_resolution",
@@ -45,7 +45,7 @@
    "warnings": [
     "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
    ],
-   "seconds": 7.48
+   "seconds": 0.71
   },
   {
    "document": "noisy_blurred",
@@ -61,7 +61,7 @@
    "warnings": [
     "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
    ],
-   "seconds": 8.49
+   "seconds": 1.06
   },
   {
    "document": "rotated_90",
@@ -77,7 +77,7 @@
    "warnings": [
     "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
    ],
-   "seconds": 27.81
+   "seconds": 2.39
   },
   {
    "document": "rotated_180",
@@ -93,7 +93,7 @@
    "warnings": [
     "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
    ],
-   "seconds": 27.31
+   "seconds": 2.59
   },
   {
    "document": "statements_digital",
@@ -107,7 +107,7 @@
    "figures_wrong": [],
    "min_ocr_confidence": null,
    "warnings": [],
-   "seconds": 0.02
+   "seconds": 0.0
   },
   {
    "document": "statements_scanned",
@@ -123,7 +123,7 @@
    "warnings": [
     "2 page(s) were read with OCR; verify figures and thresholds against the original before approving"
    ],
-   "seconds": 16.59
+   "seconds": 1.61
   },
   {
    "document": "report_mixed",
@@ -139,7 +139,7 @@
    "warnings": [
     "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
    ],
-   "seconds": 7.68
+   "seconds": 0.84
   },
   {
    "document": "policy_superseded",
@@ -153,7 +153,7 @@
    "figures_wrong": [],
    "min_ocr_confidence": null,
    "warnings": [],
-   "seconds": 0.02
+   "seconds": 0.0
   },
   {
    "document": "policy_current_scanned",
@@ -169,7 +169,7 @@
    "warnings": [
     "1 page(s) were read with OCR; verify figures and thresholds against the original before approving"
    ],
-   "seconds": 6.18
+   "seconds": 0.79
   }
  ],
  "note": "Synthetic, clean-font pages. Real scans (handwriting, skew, stamps, photos) will do worse."

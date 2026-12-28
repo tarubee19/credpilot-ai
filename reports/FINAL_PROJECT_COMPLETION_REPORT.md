@@ -1,6 +1,6 @@
 # Final project completion report
 
-Phase of 27 December 2026. Nothing was pushed. All figures are from files in this repository; every report below states its own
+Phases of 27 and 28 December 2026 (the second pass is section 16). Nothing was pushed. All figures are from files in this repository; every report below states its own
 caveats. **The project is not experimentally complete**: three of the five CV placeholders cannot be filled (see section 15).
 
 ## 1. Already complete at the start
@@ -80,3 +80,43 @@ python evaluation/rag_ablation.py finqa && python evaluation/rag_ablation.py ind
 python evaluation/independent/policy_metrics.py
 python evaluation/timing.py --repeats 3
 ```
+
+## 16. Second verification pass (28 December 2026)
+Re-verified headline numbers against raw files, re-ran the rule-mode benchmarks (including the private held-out paraphrase half: 58/114 again), OCR and timing,
+wrote the five missing reports, added the manual-baseline protocol and review template, corrected CV bullet 1 (the system is a LangGraph workflow, not multi-agent),
+ran the full local CI (193 tests, 15/15 scenarios) and checked a clean-checkout lint. Corrections found: the first timing run (0.82 s median) was
+slower than two later runs (0.07 s; probably a busy machine); one held-out re-run had one transient SQL error. No live model request was sent.
+
+## 17. Where each required topic is covered
+| Topic | Where |
+|---|---|
+| Overview, architecture, features, stack | `final_application_audit.md`, `README.md`, `docs/ARCHITECTURE.md` |
+| Database, LLM integration | `docs/ARCHITECTURE.md`, `final_llm_benchmark.md` |
+| Text-to-SQL | `final_sql_benchmark.md` |
+| RAG and retrieval | `final_rag_benchmark.md` |
+| Citation evaluation | `final_citation_evaluation.md` |
+| Financial calculations, hybrid reasoning | `final_hybrid_evaluation.md` |
+| Temporal policy reasoning, conflicts, policy accuracy | `final_temporal_conflict_evaluation.md`, `final_policy_accuracy.md` |
+| Human-in-the-loop | `final_human_review.md` |
+| OCR and ingestion | `final_document_ingestion.md` |
+| Security, CI, Docker | `final_security_and_deployment.md`, `final_regression_results.md` |
+| Performance, timing | `final_performance_benchmark.md`, `final_workflow_timing.md`, `final_manual_review_efficiency.md` |
+| CV metrics | `final_cv_metrics.md` |
+| Repository and GitHub status | `final_repository_audit.md` |
+
+## 18. Final status
+| Area | Status | Evidence | Remaining work |
+|---|---|---|---|
+| Application and workflow | Complete with limitations | 15/15 scenarios, 193 tests | browser UI run not repeated; no frontend unit tests |
+| Text-to-SQL | Complete with limitations | held-out 31/51 (Gemini), 21/51 and 58/114 (rules) | does not generalise to new wording; a new held-out set is needed |
+| Retrieval (hash embeddings) | Complete with limitations | ablation FinQA 883 and held-out 39 | real-model FinQA ablation did not finish |
+| Citation | Partially complete | precision 38% held-out (n=21) | improvement needs a new held-out set |
+| Hybrid and calculations | Complete with limitations | 26/26 calculations; hybrid decision-exact 33% rules, 50% Gemini | component-removal ablation not built |
+| Policy, temporal, conflicts | Complete with limitations | temporal 22/22; 86 of 129 findings not produced | wording coverage |
+| Human review (workflow) | Complete with limitations | tests and scenario 11 | no person has reviewed the 109-case queue |
+| Time saved, manual review reduction | Not measured | protocol and templates only | needs people |
+| OCR and ingestion | Complete with limitations | 11 synthetic documents | real scans not tested |
+| Security | Complete with limitations | tests, scans, 0 vulnerabilities | no external audit or pen test |
+| Docker and deployment | Requires external validation | GitHub image job passed once | not run locally; no deployment |
+| Remote CI | Partially complete | first run: backend red | push needed to re-run |
+| Live LLM evaluation | Complete with limitations | 731 of 775 requests | no further requests authorised |

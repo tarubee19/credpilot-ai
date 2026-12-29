@@ -128,13 +128,45 @@ Each set measures something different. **They are not combined into one score.**
 
 | Evaluation | Result | What it means, and does not |
 |---|---|---|
-| Automated tests | 160 passed, 1 skipped (the opt-in live test) | behaviour matches written expectations; not real-world financial correctness |
+| Automated tests | 193 passed, 0 failed (99 unit, 25 workflow, 40 API, 16 accounts, 13 documents) | behaviour matches written expectations; not real-world financial correctness |
 | End-to-end scenarios | 15 of 15, rule mode | the running server does what each scenario expects |
 | mypy | clean on 44 files (reduced from 59 errors) | static types only |
 | Independent benchmark | 489 synthetic cases | machine verified, not human reviewed, not blind |
 | FinQA retrieval, 883 questions | Recall@5 0.82 | **retrieval only**: how often the evidence is found, not answer accuracy |
 | Spider gold queries | all 1,034 execute in the adapter | checks the harness. **No model wrote them**; this is not Text-to-SQL accuracy |
 | OCR, generated pages | 0.99 to 1.00 character accuracy; 26 of 26 table figures | clean synthetic scans; real scans will do worse |
+
+### Results at a glance
+
+![Text-to-SQL accuracy](docs/figures/sql_accuracy.svg)
+
+![Held-out results by category](docs/figures/category_results.svg)
+
+| Retrieval on the independent benchmark | Retrieval on FinQA (real filings) |
+|---|---|
+| ![Recall at 5, independent benchmark](docs/figures/retrieval_recall.svg) | ![Recall at 5, FinQA](docs/figures/finqa_recall.svg) |
+
+Reading the charts: the SQL figures come from one live Gemini run and the author's own benchmark, so treat
+them as indicative. Reranking helps on the small synthetic benchmark and does nothing on real filings.
+Charts are generated from recorded results by `scripts/make_charts.py`; no number is estimated.
+
+### How a number gets into this repository
+
+```mermaid
+flowchart LR
+    A[Synthetic world<br/>fixed seed] --> B[Ground truth computed in Python<br/>truth.py, independent of the app]
+    B --> C{{Split}}
+    C -->|dev| D[Used to build and repair rules<br/>per-case results kept]
+    C -->|validation| E[Checked occasionally]
+    C -->|held-out test| F[Run once per system<br/>totals only, no per-case rows]
+    D --> G[Result file + commit hash<br/>+ benchmark SHA-256]
+    E --> G
+    F --> G
+    G --> H[Report states what it does<br/>and does not show]
+    P[(Private paraphrase answer key<br/>never committed)] -.-> F
+```
+
+Anything not measured is marked **NOT MEASURED** in [reports/final_cv_metrics.md](reports/final_cv_metrics.md).
 
 ### Independent benchmark, rule mode
 
@@ -173,6 +205,12 @@ the held-out split has none. Rules had been tuned on the development split.
 Small samples of external benchmarks: ConvFinQA turn accuracy 0.741 (25 dialogues), Spider result-set match
 0.78 (50 questions). Neither is comparable with published scores.
 [Full results and limitations](EVALUATION.md#live-gemini-benchmark).
+
+### In progress: QLoRA fine-tuning experiment
+
+[evaluation/finetune/](evaluation/finetune/) holds scripts to fine-tune Qwen2.5-Coder-1.5B (4-bit QLoRA, local
+GPU) on the Text-to-SQL prompt and compare it with the untuned model on the same held-out questions. The training
+set uses public dev wording only and excludes every instance in the held-out sets. **No result is reported yet.**
 
 Method and history: [Evaluation methodology](docs/EVALUATION_METHODOLOGY.md), [EVALUATION.md](EVALUATION.md).
 

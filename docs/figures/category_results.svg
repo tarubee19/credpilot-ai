@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="900" height="520" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="600" fill="#0f172a">Held-out benchmark by category</text>
+<text x="24" y="56" font-size="13" fill="#64748b">Cases passed per category, independent benchmark v1.0 test split</text>
+<rect x="150" y="68" width="12" height="12" fill="#2563eb"/><text x="168" y="79" font-size="12" fill="#0f172a">Live Gemini</text><rect x="270" y="68" width="12" height="12" fill="#94a3b8"/><text x="288" y="79" font-size="12" fill="#0f172a">Rule mode (no model)</text>
+<line x1="150" y1="92" x2="150" y2="464" stroke="#e2e8f0"/>
+<text x="150" y="86" font-size="11" fill="#64748b" text-anchor="middle">0%</text>
+<line x1="307.5" y1="92" x2="307.5" y2="464" stroke="#e2e8f0"/>
+<text x="307.5" y="86" font-size="11" fill="#64748b" text-anchor="middle">25%</text>
+<line x1="465.0" y1="92" x2="465.0" y2="464" stroke="#e2e8f0"/>
+<text x="465.0" y="86" font-size="11" fill="#64748b" text-anchor="middle">50%</text>
+<line x1="622.5" y1="92" x2="622.5" y2="464" stroke="#e2e8f0"/>
+<text x="622.5" y="86" font-size="11" fill="#64748b" text-anchor="middle">75%</text>
+<line x1="780" y1="92" x2="780" y2="464" stroke="#e2e8f0"/>
+<text x="780" y="86" font-size="11" fill="#64748b" text-anchor="middle">100%</text>
+<text x="138" y="126" font-size="13" fill="#0f172a" text-anchor="end">Text-to-SQL (n=51)</text>
+<rect x="150" y="106" width="382.9" height="16" rx="2" fill="#2563eb"/>
+<text x="538.9" y="118" font-size="12" fill="#0f172a">31/51</text>
+<rect x="150" y="125" width="210.0" height="16" rx="2" fill="#94a3b8"/>
+<text x="366.0" y="137" font-size="12" fill="#0f172a">17/51</text>
+<text x="138" y="178" font-size="13" fill="#0f172a" text-anchor="end">Retrieval + answers (n=39)</text>
+<rect x="150" y="158" width="48.5" height="16" rx="2" fill="#2563eb"/>
+<text x="204.5" y="170" font-size="12" fill="#0f172a">3/39</text>
+<rect x="150" y="177" width="129.2" height="16" rx="2" fill="#94a3b8"/>
+<text x="285.2" y="189" font-size="12" fill="#0f172a">8/39</text>
+<text x="138" y="230" font-size="13" fill="#0f172a" text-anchor="end">Numerical (n=26)</text>
+<rect x="150" y="210" width="557.3" height="16" rx="2" fill="#2563eb"/>
+<text x="713.3" y="222" font-size="12" fill="#0f172a">23/26</text>
+<rect x="150" y="229" width="630.0" height="16" rx="2" fill="#94a3b8"/>
+<text x="786.0" y="241" font-size="12" fill="#0f172a">26/26</text>
+<text x="138" y="282" font-size="13" fill="#0f172a" text-anchor="end">Hybrid policy (n=24)</text>
+<rect x="150" y="262" width="315.0" height="16" rx="2" fill="#2563eb"/>
+<text x="471.0" y="274" font-size="12" fill="#0f172a">12/24</text>
+<rect x="150" y="281" width="210.0" height="16" rx="2" fill="#94a3b8"/>
+<text x="366.0" y="293" font-size="12" fill="#0f172a">8/24</text>
+<text x="138" y="334" font-size="13" fill="#0f172a" text-anchor="end">Temporal (n=22)</text>
+<rect x="150" y="314" width="630.0" height="16" rx="2" fill="#2563eb"/>
+<text x="786.0" y="326" font-size="12" fill="#0f172a">22/22</text>
+<rect x="150" y="333" width="630.0" height="16" rx="2" fill="#94a3b8"/>
+<text x="786.0" y="345" font-size="12" fill="#0f172a">22/22</text>
+<text x="138" y="386" font-size="13" fill="#0f172a" text-anchor="end">Conflicts (n=9)</text>
+<rect x="150" y="366" width="630.0" height="16" rx="2" fill="#2563eb"/>
+<text x="786.0" y="378" font-size="12" fill="#0f172a">9/9</text>
+<rect x="150" y="385" width="350.0" height="16" rx="2" fill="#94a3b8"/>
+<text x="506.0" y="397" font-size="12" fill="#0f172a">5/9</text>
+<text x="138" y="438" font-size="13" fill="#0f172a" text-anchor="end">Abstention (n=22)</text>
+<rect x="150" y="418" width="630.0" height="16" rx="2" fill="#2563eb"/>
+<text x="786.0" y="430" font-size="12" fill="#0f172a">22/22</text>
+<rect x="150" y="437" width="458.2" height="16" rx="2" fill="#94a3b8"/>
+<text x="614.2" y="449" font-size="12" fill="#0f172a">16/22</text>
+<text x="24" y="502" font-size="11.5" fill="#64748b">Rule-mode SQL shown before the paraphrase repair (21/51 after). Totals: Gemini 122/193, rules 102/193.</text>
+</svg>

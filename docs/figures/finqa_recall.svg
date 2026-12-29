@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 308" width="900" height="308" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="900" height="308" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="600" fill="#0f172a">Retrieval Recall@5 on FinQA</text>
+<text x="24" y="56" font-size="13" fill="#64748b">883 public questions over real filings (SEC-derived text)</text>
+<line x1="270" y1="70" x2="270" y2="254" stroke="#e2e8f0"/>
+<text x="270" y="64" font-size="11" fill="#64748b" text-anchor="middle">0%</text>
+<line x1="390.0" y1="70" x2="390.0" y2="254" stroke="#e2e8f0"/>
+<text x="390.0" y="64" font-size="11" fill="#64748b" text-anchor="middle">25%</text>
+<line x1="510.0" y1="70" x2="510.0" y2="254" stroke="#e2e8f0"/>
+<text x="510.0" y="64" font-size="11" fill="#64748b" text-anchor="middle">50%</text>
+<line x1="630.0" y1="70" x2="630.0" y2="254" stroke="#e2e8f0"/>
+<text x="630.0" y="64" font-size="11" fill="#64748b" text-anchor="middle">75%</text>
+<line x1="750" y1="70" x2="750" y2="254" stroke="#e2e8f0"/>
+<text x="750" y="64" font-size="11" fill="#64748b" text-anchor="middle">100%</text>
+<text x="258" y="102" font-size="13" fill="#0f172a" text-anchor="end">BM25</text>
+<rect x="270" y="86" width="400.3" height="24" rx="3" fill="#94a3b8"/>
+<text x="678.3" y="103" font-size="13" font-weight="600" fill="#0f172a">83.4%</text>
+<text x="258" y="146" font-size="13" fill="#0f172a" text-anchor="end">Vector</text>
+<rect x="270" y="130" width="382.6" height="24" rx="3" fill="#94a3b8"/>
+<text x="660.6" y="147" font-size="13" font-weight="600" fill="#0f172a">79.7%</text>
+<text x="258" y="190" font-size="13" fill="#0f172a" text-anchor="end">Hybrid (RRF)</text>
+<rect x="270" y="174" width="395.5" height="24" rx="3" fill="#94a3b8"/>
+<text x="673.5" y="191" font-size="13" font-weight="600" fill="#0f172a">82.4%</text>
+<text x="258" y="234" font-size="13" fill="#0f172a" text-anchor="end">Hybrid + reranker</text>
+<rect x="270" y="218" width="393.6" height="24" rx="3" fill="#2563eb"/>
+<text x="671.6" y="235" font-size="13" font-weight="600" fill="#0f172a">82.0%</text>
+<text x="24" y="290" font-size="11.5" fill="#64748b">On real filings reranking gives no gain: all four methods are within 4 points. Source: reports/final_rag_benchmark.md.</text>
+</svg>

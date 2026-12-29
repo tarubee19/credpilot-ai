@@ -15,6 +15,8 @@ Grouped from the Git history. No release has been tagged; the package version is
 - Request cap, pacing, checkpoints and a daily limit for live runs.
 - Live Gemini results for the independent benchmark and ConvFinQA and Spider samples.
 - Paraphrase Text-to-SQL benchmark, retrieval ablation modes, policy metrics, timing harness and final reports.
+- Result charts (`docs/figures/`, `scripts/make_charts.py`), README results section and measurement-protocol flowchart.
+- QLoRA fine-tuning experiment scaffolding (`evaluation/finetune/`): training-set builder, local inference server, trainer and evaluator. No results yet.
 - Rule parser: more business wording, write/forecast/opinion requests declined, aggregate and ranking words no longer read inside column names.
 
 ### Accounts, documents and operations

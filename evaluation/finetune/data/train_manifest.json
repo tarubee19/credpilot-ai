@@ -1,0 +1,38 @@
+{
+ "seed": 4401,
+ "world_seed": 90210,
+ "examples": 850,
+ "available_by_family": {
+  "aggregate": 46,
+  "change": 32,
+  "group": 18,
+  "loan_balance": 34,
+  "lookup": 5814,
+  "rating": 30,
+  "ratio_filter": 104,
+  "superlative": 74,
+  "topn": 12
+ },
+ "used_by_family": {
+  "lookup": 500,
+  "superlative": 74,
+  "rating": 30,
+  "ratio_filter": 104,
+  "aggregate": 46,
+  "loan_balance": 34,
+  "topn": 12,
+  "change": 32,
+  "group": 18
+ },
+ "dropped": {
+  "held_out": 371,
+  "no_sql": 0,
+  "wrong_rows": 0,
+  "error": 0
+ },
+ "excluded_instances": {
+  "sql_strings": 162
+ },
+ "wording": "public dev wording only (v1.0 dev templates, paraphrase v1.1 dev templates)",
+ "labels": "rule-based generator, verified by execution against independent ground truth"
+}

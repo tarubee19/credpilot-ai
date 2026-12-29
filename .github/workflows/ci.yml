@@ -84,7 +84,10 @@ jobs:
         with: {python-version: "3.13", cache: pip}
       - run: python scripts/check_secrets.py
       - run: pip install -e ".[llm,ocr]" pip-audit
-      - run: pip-audit --skip-editable
+      # GHSA-rr9w-vmjp-9cg9 (Pillow ImageMath divide, published 2026-12-22): every Pillow release up to the
+      # newest (13.0.0) is affected and no fix exists. CredPilot never calls ImageMath. Remove this exception
+      # when a fixed Pillow is released (see SECURITY.md).
+      - run: pip-audit --skip-editable --ignore-vuln GHSA-rr9w-vmjp-9cg9
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm ci && npm audit --audit-level=high

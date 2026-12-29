@@ -50,3 +50,9 @@ Not audited or penetration-tested. Treat as a demonstration until reviewed.
 - A model summary is checked for numbers that are not in the verified statements, **not** for meaning: it
   could misstate which rule passed. It is labelled as model-written; the findings below it are authoritative.
 - Dependencies are lower-bounded, not locked (Python). The frontend has a lockfile.
+
+## Known dependency advisory
+
+| Advisory | Package | Status | Why it is accepted |
+|---|---|---|---|
+| GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) | Pillow 13.0.0 | no fixed release exists (13.0.0 is the newest) | the flaw is an integer overflow in `ImageMath` divide/modulo on crafted TIFFs; this code base never calls `ImageMath`. CI ignores this one identifier only; remove the exception when Pillow publishes a fix. |
